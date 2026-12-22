@@ -130,6 +130,48 @@
   var s = S[lang];
   var base = lang === 'ar' ? '/ar' : '';
 
+  // Refresh the next event even when there has been no new static deployment.
+  function canFeature(start, status, now) {
+    return Date.parse(start) > now && (status === 'proposed' || status === 'confirmed');
+  }
+  var homeTitle = $('next-title');
+  if (homeTitle) (function () {
+    var schedule = JSON.parse(homeTitle.dataset.schedule || '[]'), sub = $('next-sub');
+    function showNext() {
+      var now = Date.now();
+      var ev = schedule.filter(function (e) { return canFeature(e.startUtc, e.eventStatus, now); })
+        .sort(function (a, b) { return Date.parse(a.startUtc) - Date.parse(b.startUtc); })[0];
+      if (!ev) {
+        homeTitle.textContent = lang === 'ar' ? 'سنعلن عن الفعالية القادمة قريبًا' : 'Next event to be announced';
+        sub.textContent = '';
+        return;
+      }
+      var link = homeTitle.querySelector('a') || document.createElement('a');
+      link.href = ev.href;
+      link.textContent = ev.title;
+      if (!link.parentNode) homeTitle.replaceChildren(link);
+      var a = new Date(ev.startUtc), b = new Date(ev.endUtc);
+      sub.textContent = [fmt(a, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }),
+        fmtRange(a, b), ev.venue, ev.eventStatus === 'proposed' ? s.status.proposed : ''].filter(Boolean).join(' · ');
+    }
+    showNext();
+    setInterval(showNext, 60000);
+    api('/events').then(function (res) {
+      if (!res || !Array.isArray(res.events)) return;
+      schedule.forEach(function (e) {
+        var live = res.events.find(function (item) { return item.slug === e.slug; });
+        if (!live) return;
+        if (live.eventStatus) e.eventStatus = live.eventStatus;
+        if (live.venueKey !== undefined && live.venueKey !== e.venueKey) e.venue = '';
+        if (Date.parse(live.startUtc) < Date.parse(live.endUtc)) {
+          e.startUtc = live.startUtc;
+          e.endUtc = live.endUtc;
+        }
+      });
+      showNext();
+    }).catch(function () { /* Keep the bilingual programme if the API is unavailable. */ });
+  })();
+
   /* ═══════════════════ index ═══════════════════ */
   var index = $('ev-index');
   if (index) (function () {
@@ -188,6 +230,21 @@
       // upcoming ascending, past most-recent first
       Array.prototype.slice.call(up.children).sort(function (a, b) { return a.getAttribute('data-start') < b.getAttribute('data-start') ? -1 : 1; }).forEach(function (c) { up.appendChild(c); });
       Array.prototype.slice.call(past.children).sort(function (a, b) { return a.getAttribute('data-start') > b.getAttribute('data-start') ? -1 : 1; }).forEach(function (c) { past.appendChild(c); });
+      var feature = index.querySelector('.ev-feature');
+      if (!feature) return;
+      var next = Array.prototype.find.call(up.children, function (c) {
+        return canFeature(c.dataset.start, c.dataset.status, now);
+      });
+      feature.hidden = !next;
+      if (!next) return;
+      var title = next.querySelector('.evc-title').textContent;
+      feature.href = next.querySelector('.evc-cta').getAttribute('href');
+      feature.setAttribute('aria-label', title);
+      feature.querySelector('.ev-feature-title').textContent = title;
+      feature.querySelector('.pill').textContent = next.querySelector('.pill').textContent;
+      var art = feature.querySelector('img');
+      if (art.getAttribute('src') !== next.dataset.art) art.src = next.dataset.art;
+      art.alt = next.querySelector('.evc-img img').alt;
     }
     q.addEventListener('input', function () { state.q = q.value; apply(); });
     month.addEventListener('change', function () { state.month = month.value; apply(); });

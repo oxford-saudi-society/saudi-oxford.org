@@ -3,8 +3,9 @@
     "en": "Oxford Saudi Society",
     "ar": "الجمعية السعودية في أكسفورد"
   },
-  "domain": "https://stemmania.ai",
-  "email": "hello@oxsss.org",
+  "domain": "https://www.saudi-oxford.org",
+  "email": "hello@saudi-oxford.org",
+  "resendFrom": "hello@oxsss.org",
   "treasurerEmail": "treasurer@oxsss.org",
   "founded": "2008",
   "fees": {

@@ -102,7 +102,7 @@ function cardHtml(e, lang, urlFor) {
   const href = urlFor('event:' + e.slug, lang);
   const otherLang = lang === 'ar' ? 'en' : 'ar';
   const venueName = e.venue ? L(e.venue.name, lang) : '';
-  return `<article class="evc" data-slug="${esc(e.slug)}" data-start="${e.start.toISOString()}" data-end="${e.end.toISOString()}" data-month="${T.monthKey(e.start)}" data-cat="${esc(e.category)}" data-aud="${esc(e.audience)}" data-fee="${esc(e.price && e.price.status)}" data-booking="${e.bookingRequired ? '1' : '0'}" data-status="${esc(e.eventStatus)}" data-search="${esc((L(e.title, 'en') + ' ' + L(e.title, 'ar') + ' ' + venueName + ' ' + (e.venue ? L(e.venue.name, otherLang) : '')).toLowerCase())}">
+  return `<article class="evc" data-art="${esc(e.image.web)}" data-slug="${esc(e.slug)}" data-start="${e.start.toISOString()}" data-end="${e.end.toISOString()}" data-month="${T.monthKey(e.start)}" data-cat="${esc(e.category)}" data-aud="${esc(e.audience)}" data-fee="${esc(e.price && e.price.status)}" data-booking="${e.bookingRequired ? '1' : '0'}" data-status="${esc(e.eventStatus)}" data-search="${esc((L(e.title, 'en') + ' ' + L(e.title, 'ar') + ' ' + venueName + ' ' + (e.venue ? L(e.venue.name, otherLang) : '')).toLowerCase())}">
   <div class="evc-img"><img src="${esc(e.image.thumb)}" width="440" height="440" loading="lazy" decoding="async" alt="${esc(L(e.image.alt, lang))}"></div>
   <div class="evc-body">
     <div class="evc-top"><time class="pill" datetime="${e.start.toISOString()}">${esc(T.fmtPill(e.start, lang))}</time><span class="status s-${esc(e.eventStatus)}" data-status-label>${esc(statusText(e, lang))}</span></div>
@@ -119,7 +119,7 @@ function indexHtml(events, lang, urlFor, settings) {
   const u = UI[lang];
   const now = new Date();
   const upcoming = events.filter((e) => e.end >= now), past = events.filter((e) => e.end < now);
-  const featured = upcoming[0] || events[0];
+  const featured = nextEvent(events, lang)?.e;
   const months = [...new Map(events.map((e) => [T.monthKey(e.start), T.fmtMonth(e.start, lang)])).entries()];
   const cats = [...new Set(events.map((e) => e.category))];
   const chips = [['public', label('public', lang)], ['free', label('free', lang)], ['booking', lang === 'ar' ? 'تتطلب التسجيل' : 'Registration needed'], ['members', label('members', lang)]];
@@ -248,9 +248,9 @@ function jsonLd(e, lang, base, urlFor) {
 
 function nextEvent(events, lang) {
   const now = new Date();
-  const e = events.find((x) => x.end >= now) || null;
+  const e = events.find((x) => x.start > now && ['proposed', 'confirmed'].includes(x.eventStatus));
   if (!e) return null;
-  return { e, title: L(e.title, lang), sub: `${T.fmtDate(e.start, lang)} · ${T.fmtRange(e.start, e.end, lang)}${e.venue ? ' · ' + L(e.venue.name, lang) : ''}${e.eventStatus === 'proposed' ? (lang === 'ar' ? ' · مبدئي' : ' · proposed') : ''}` };
+  return { e, title: L(e.title, lang), sub: `${T.fmtDate(e.start, lang)} · ${T.fmtRange(e.start, e.end, lang)}${e.venue ? ' · ' + L(e.venue.name, lang) : ''}${e.eventStatus === 'proposed' ? ' · ' + label('proposed', lang) : ''}` };
 }
 
 module.exports = { loadEvents, indexHtml, detailHtml, icsFor, jsonLd, nextEvent, UI, CATEGORY, tagsOf, L };
