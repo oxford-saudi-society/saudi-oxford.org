@@ -28,8 +28,11 @@ test('C01/C03 seed: 11 published events, server states, Oxford clock → UTC (BS
   assert.equal(r.status, 200);
   assert.equal(r.body.events.length, 11);
   const by = Object.fromEntries(r.body.events.map((e) => [e.id, e]));
-  assert.equal(by['oss-005'].state, 'none');
-  assert.ok(Object.values(by).filter((e) => e.id !== 'oss-005').every((e) => e.state === 'interest'));
+  // The real programme ages. Closed dates must never accept registrations.
+  for (const e of r.body.events) {
+    const expected = Date.parse(e.endUtc) < Date.now() ? 'past' : e.id === 'oss-005' ? 'none' : 'interest';
+    assert.equal(e.state, expected, e.slug);
+  }
   assert.equal(by['oss-001'].startUtc, '2026-12-01T18:00:00.000Z'); // 18:00 GMT
   assert.equal(by['oss-010'].startUtc, '2027-10-10T13:00:00.000Z'); // 14:00 BST
   assert.equal(by['oss-011'].priceStatus, 'tbd'); // C18: dinner price not free
@@ -141,7 +144,9 @@ test('C11 last seat: 20 parallel signed-in bookings → exactly one confirmed, t
 });
 
 test('C12 members-only: unverified account gets 403 and is not registered; approved member can book', async () => {
-  await openEvent('oss-001', 20);
+  // The original December event is historical. Book a future instance in the test database only.
+  const day = new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10);
+  await openEvent('oss-001', 20, { startLocal: day + 'T18:00', endLocal: day + 'T21:00', confirm: true });
   const anon = await reg('winter-welcome-first-society-meeting', { name: 'Guest', email: 'guest@example.org' });
   assert.equal(anon.status, 403); assert.equal(anon.body.error, 'member_required');
   const cookie = await C.signIn('member@example.org');
@@ -301,11 +306,16 @@ test('C20b mail: with no provider configured, queued mail waits untouched; it is
   await processOutbox(db, 50);
   m = (await q(db, 'SELECT * FROM oss_mail_outbox WHERE id = $1', [m.id]))[0];
   assert.equal(m.status, 'sent'); assert.equal(m.attempts, 1);
-  // sender/reply-to defaults: the public address for both
+  // Capture uses the public address. Resend must retain its verified sender.
   const saved = { from: process.env.MAIL_FROM, reply: process.env.MAIL_REPLY_TO };
   delete process.env.MAIL_FROM; delete process.env.MAIL_REPLY_TO;
   assert.equal(senderAddress(), `Oxford Saudi Society <${SETTINGS.email}>`);
   assert.equal(replyToAddress(), SETTINGS.email);
+  process.env.MAIL_PROVIDER = 'resend';
+  assert.ok(SETTINGS.resendFrom);
+  assert.equal(senderAddress(), 'Oxford Saudi Society <' + SETTINGS.resendFrom + '>');
+  assert.equal(replyToAddress(), SETTINGS.email);
+  process.env.MAIL_PROVIDER = 'capture';
   process.env.MAIL_FROM = 'X <x@example.org>'; assert.equal(senderAddress(), 'X <x@example.org>');
   if (saved.from) process.env.MAIL_FROM = saved.from; else delete process.env.MAIL_FROM;
   if (saved.reply) process.env.MAIL_REPLY_TO = saved.reply;
