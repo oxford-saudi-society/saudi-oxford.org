@@ -24,7 +24,7 @@ const committees = readDir(path.join(SRC, 'content/committees')).sort((a, b) => 
 const events = EV.loadEvents();
 const faq = FAQ.load();
 const people = readDir(path.join(SRC, 'content/people')).filter((p) => p.name && p.published !== false).sort((a, b) => String(a.name).localeCompare(String(b.name)));
-const BASE = (settings.domain || 'https://oxsss.org').replace(/\/$/, '');
+const BASE = (settings.domain || 'https://www.saudi-oxford.org').replace(/\/$/, '');
 
 /* ── routes ────────────────────────────────────────────────────── */
 const ROUTES = [
@@ -154,9 +154,16 @@ function renderLang(lang) {
   // data-driven regions
   $('#ev-index').html(EV.indexHtml(events, lang, urlFor, settings));
   $('#faq-page').html(FAQ.pageHtml(faq, lang, urlFor, settings));
+  // Only the home page keeps this strip. Give it a local fallback between deployments.
+  const schedule = events.filter((e) => e.start > new Date()).map((e) => ({
+    slug: e.slug, href: urlFor('event:' + e.slug, lang), title: L(e.title, lang),
+    startUtc: e.start, endUtc: e.end, eventStatus: e.eventStatus, venueKey: e.venueKey,
+    venue: e.venue ? L(e.venue.name, lang) : ''
+  }));
+  $('#next-title').attr('data-schedule', JSON.stringify(schedule));
   const ne = EV.nextEvent(events, lang);
   if (ne) { $('#next-title').html(`<a href="${urlFor('event:' + ne.e.slug, lang)}">${esc(ne.title)}</a>`); $('#next-sub').text(ne.sub); }
-  else { $('#next-title').html(ph(s.nextPh)); $('#next-sub').html(ph(s.nextSubPh)); }
+  else { $('#next-title').text(lang === 'ar' ? 'سنعلن عن الفعالية القادمة قريبًا' : 'Next event to be announced'); $('#next-sub').empty(); }
   const cur = currentTerm();
   $('#about-committee').html((cur ? `<p class="lbl term-label">${s.termTitle(cur.term)}</p>` + committeeGrid(cur, lang) : '') + `<p style="margin-top:6px"><a href="${urlFor('past-committees', lang)}">${esc(s.pastLink)}</a></p>`);
   $('#committees-list').html(committeesHtml(lang));
@@ -191,7 +198,7 @@ function renderPage(langHtml, route, lang) {
   const keep = route.view || route.id;
   $('.view').each((i, el) => { const id = $(el).attr('id').replace('v-', ''); if (id === keep) $(el).removeClass('view on').addClass('page'); else $(el).remove(); });
   if (route.event) $('#event-detail').html(EV.detailHtml(route.event, lang, urlFor, settings));
-  if (keep !== 'events' && keep !== 'event') $('script[src="/js/events.js"]').remove();
+  if (!['home', 'events', 'event'].includes(keep)) $('script[src="/js/events.js"]').remove();
   // link rewriting: #route → /route/, in-page anchors of other views → that page
   const viewIds = {}; // not needed after removal; map known ids
   const idToRoute = { 'join-form-band': 'join', 'join-form': 'join', profile: 'community', 'join-member': 'join', 'join-volunteer': 'join' };
@@ -246,6 +253,9 @@ copyDir(path.join(SRC, 'js'), path.join(DIST, 'js'));
 copyDir(path.join(SRC, 'assets'), path.join(DIST, 'assets'));
 copyDir(path.join(ROOT, 'admin'), path.join(DIST, 'admin'));
 copyDir(path.join(SRC, 'apps'), path.join(DIST, ''));
+// RFC 8461 needs a direct 200 at this exact path. Keep a rewrite for hosts that skip dot directories.
+fs.mkdirSync(path.join(DIST, '.well-known'), { recursive: true });
+fs.copyFileSync(path.join(DIST, 'mta-sts.txt'), path.join(DIST, '.well-known/mta-sts.txt'));
 for (const e of events) { const dir = path.join(DIST, 'events', e.slug); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, 'event.ics'), EV.icsFor(e, BASE)); }
 if (fs.existsSync(path.join(SRC, 'assets/favicon.ico'))) fs.copyFileSync(path.join(SRC, 'assets/favicon.ico'), path.join(DIST, 'favicon.ico'));
 const urls = [];
@@ -261,11 +271,12 @@ for (const lang of ['en', 'ar']) {
 }
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n') + '\n</urlset>\n');
 fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: ${BASE}/sitemap.xml\n`);
-/* Other society domains forward to the primary domain, keeping the path (oxsss.org/join/ → stemmania.ai/join/). Host rules go first. */
+/* Other society domains forward to the primary domain, keeping the path (oxsss.org/join/ → www.saudi-oxford.org/join/). Host rules go first. */
 const PRIMARY = (settings.domain || '').replace(/\/$/, '');
 const OLD_HOSTS = ['oxsss.org', 'www.oxsss.org', 'ousss.org', 'www.ousss.org'];
 fs.writeFileSync(path.join(DIST, '_redirects'), [
   ...(PRIMARY ? OLD_HOSTS.flatMap((h) => [`https://${h}/*  ${PRIMARY}/:splat  301!`, `http://${h}/*  ${PRIMARY}/:splat  301!`]) : []),
+  '/.well-known/mta-sts.txt  /mta-sts.txt  200',
   '/committee  /admin/  302', '/ar  /ar/  301',
   '/ideas/*  /ideas/index.html  200', '/ar/ideas/*  /ar/ideas/index.html  200',
   '/account/*  /account/index.html  200', '/ar/account/*  /account/index.html  200',
@@ -296,6 +307,7 @@ fs.writeFileSync(path.join(DIST, '_redirects'), [
 fs.writeFileSync(path.join(DIST, '_headers'), [
   '/*', '  X-Frame-Options: DENY', '  X-Content-Type-Options: nosniff', '  Referrer-Policy: strict-origin-when-cross-origin',
   '  Permissions-Policy: camera=(self), microphone=(), geolocation=()',
+  '/.well-known/mta-sts.txt', '  Content-Type: text/plain; charset=utf-8', '  Cache-Control: public, max-age=300',
   '/assets/*', '  Cache-Control: public, max-age=31536000, immutable',
   // scripts and styles: browsers re-check with the server on every visit (cheap 304 when unchanged)
   '/css/*', '  Cache-Control: public, max-age=0, must-revalidate', '/js/*', '  Cache-Control: public, max-age=0, must-revalidate', '',
