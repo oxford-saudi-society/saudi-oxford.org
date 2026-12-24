@@ -76,16 +76,10 @@ const safeHttp = (u) => { try { const x = new URL(String(u || '').trim()); retur
 const linkedinUrl = (u) => { u = String(u || '').trim(); if (!u) return ''; if (!/^https?:\/\//i.test(u)) u = 'https://' + u; const s = safeHttp(u); if (!s) return ''; try { if (!/(^|\.)linkedin\.com$/i.test(new URL(s).hostname)) return ''; } catch (e) { return ''; } return s; };
 const isEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e || '').trim());
 const waDigits = (p) => { const d = String(p || '').replace(/[^\d]/g, ''); return d.length >= 8 && d.length <= 15 ? d : ''; };
-/* Society social accounts (settings.social): one handle everywhere; a platform is listed once its link is filled in. */
-const SOCIAL = [['instagram', 'Instagram', 'إنستغرام'], ['x', 'X', 'إكس'], ['tiktok', 'TikTok', 'تيك توك'], ['snapchat', 'Snapchat', 'سناب شات'], ['youtube', 'YouTube', 'يوتيوب'], ['linkedin', 'LinkedIn', 'لينكدإن'], ['facebook', 'Facebook', 'فيسبوك']];
+/* Society social accounts (settings.social): each platform with a link filled in is listed by name in the footer. */
+const SOCIAL = [['instagram', 'Instagram', 'إنستغرام'], ['x', 'X', 'إكس'], ['snapchat', 'Snapchat', 'سناب شات'], ['tiktok', 'TikTok', 'تيك توك'], ['youtube', 'YouTube', 'يوتيوب'], ['linkedin', 'LinkedIn', 'لينكدإن'], ['facebook', 'Facebook', 'فيسبوك']];
 const socialLinks = () => { const so = settings.social || {}; return SOCIAL.map(([k, en, ar]) => ({ k, en, ar, href: safeHttp(so[k]) })).filter((x) => x.href); };
-const socialHandle = () => String((settings.social && settings.social.handle) || '').replace(/^@+/, '').replace(/[^A-Za-z0-9._]/g, '');
-const socialHtml = (lang) => {
-  const h = socialHandle(); const tag = h ? ` <bdi dir="ltr">@${esc(h)}</bdi>` : '';
-  const items = socialLinks().map((x) => `<li><a href="${esc(x.href)}" target="_blank" rel="noopener me">${esc(lang === 'ar' ? x.ar : x.en)}${tag}</a></li>`);
-  if (h) items.push(`<li class="social-note">${lang === 'ar' ? `تجدوننا باسم <bdi dir="ltr">@${esc(h)}</bdi> على جميع المنصات` : `Find us as <bdi dir="ltr">@${esc(h)}</bdi> on every platform`}</li>`);
-  return items.join('\n          ');
-};
+const socialHtml = (lang) => socialLinks().map((x) => `<li><a href="${esc(x.href)}" target="_blank" rel="noopener me">${esc(lang === 'ar' ? x.ar : x.en)}</a></li>`).join('\n          ');
 const emailHtml = (lang) => settings.email ? `<a href="mailto:${esc(settings.email)}">${esc(settings.email)}</a>` : ph(S[lang].emailPh);
 const ICON = {
   link: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l2.8-2.8a3 3 0 0 0-4.2-4.2L6.4 7.8a3 3 0 0 0 0 4.2 1 1 0 1 1-1.4 1.4 5 5 0 0 1 0-7L7.8 3.6a5 5 0 0 1 7 7l-2.8 2.8a1 1 0 0 1-1.4 0zm2.8-2.8a1 1 0 0 1 0 1.4l-2.8 2.8a3 3 0 1 0 4.2 4.2l2.8-2.8a3 3 0 0 0 0-4.2 1 1 0 1 1 1.4-1.4 5 5 0 0 1 0 7l-2.8 2.8a5 5 0 0 1-7-7l2.8-2.8a1 1 0 0 1 1.4 0z"/></svg>',

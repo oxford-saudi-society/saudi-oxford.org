@@ -24,14 +24,13 @@
     "accountNumber": ""
   },
   "social": {
-    "handle": "oxfordsaudisoc",
     "instagram": "https://www.instagram.com/oxfordsaudisoc",
     "x": "https://x.com/oxfordsaudisoc",
-    "tiktok": "",
-    "snapchat": "",
-    "youtube": "",
-    "linkedin": "",
-    "facebook": ""
+    "snapchat": "https://www.snapchat.com/add/oxfordsaudisoc",
+    "tiktok": "https://www.tiktok.com/@oxfordsaudisoc",
+    "youtube": "https://www.youtube.com/@oxfordsaudisoc",
+    "linkedin": "https://www.linkedin.com/company/oxfordsaudisoc",
+    "facebook": "https://www.facebook.com/oxfordsaudisoc"
   },
   "privacy": {
     "version": "2026-11-10"
