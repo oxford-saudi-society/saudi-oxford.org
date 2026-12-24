@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 const { setupDb, makeClient, q } = await import('./helpers.mjs');
 
 let db, C, root, runJobs;
-const ADMIN = 'president@oxsss.org';
+const ADMIN = 'president@saudi-oxford.org';
 const JPEG = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(2000, 7)]);
 const PDF = Buffer.concat([Buffer.from('%PDF-1.4\n'), Buffer.alloc(2000, 32)]);
 const apply = (over) => C.call('POST', '/api/membership/apply', { body: Object.assign({ tier: 'saudi', confirm_saudi: true, sso: 'hert1234', name: 'Sara Example', email: 'sara@example.org', uniChoice: 'oxford', college: 'Hertford College', status: 'doctoral', consent_privacy: true, lang: 'en' }, over || {}) });
@@ -26,8 +26,8 @@ test('proof of nationality: applicant uploads, only the committee can open it, a
   const up = await upload(sara, JPEG); assert.equal(up.status, 200, JSON.stringify(up.body));
   assert.equal(up.body.member.nationalityStatus, 'submitted'); assert.ok(up.body.member.evidence.uploadedAt);
   assert.deepEqual(Object.keys(up.body.member.evidence), ['uploadedAt'], 'the applicant never sees who opened it');
-  assert.match(C.lastMail('membership@oxsss.org', 'membership_committee').subject, /Proof of nationality uploaded/);
-  assert.doesNotMatch(JSON.stringify(C.lastMail('membership@oxsss.org', 'membership_committee')), /\/9j\/|base64/, 'the document is never put in an email');
+  assert.match(C.lastMail('membership@saudi-oxford.org', 'membership_committee').subject, /Proof of nationality uploaded/);
+  assert.doesNotMatch(JSON.stringify(C.lastMail('membership@saudi-oxford.org', 'membership_committee')), /\/9j\/|base64/, 'the document is never put in an email');
   // nobody but staff can fetch it
   assert.equal((await C.call('GET', `/api/admin/membership/${no}/evidence`)).status, 401);
   assert.equal((await C.call('GET', `/api/admin/membership/${no}/evidence`, { cookie: sara })).status, 403);

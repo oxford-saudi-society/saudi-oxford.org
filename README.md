@@ -1,9 +1,9 @@
-# oxsss.org — the Oxford Saudi Society website
+# saudi-oxford.org — the Oxford Saudi Society website
 
 This folder **is** the website. Every page, name, event and setting lives here, in plain files, with a full history of changes. Nothing about the site depends on any one person or any one computer.
 
-- Live site: https://stemmania.ai (English) · https://stemmania.ai/ar/ (Arabic) (also https://saudi-oxford.netlify.app; oxsss.org and ousss.org forward here while oxsss.org is too new for university network filters). Society email stays on @oxsss.org.
-- Committee desk (membership & events, sign-in by email link): https://stemmania.ai/admin/events/ · Website editor (page content, sign-in with GitHub): https://stemmania.ai/admin/
+- Live site: https://www.saudi-oxford.org (English) · https://www.saudi-oxford.org/ar/ (Arabic) (also https://saudi-oxford.netlify.app; the society's other domains forward here). Society email is on @saudi-oxford.org. Automatic emails are still sent from hello@oxsss.org, the address verified with Resend, until saudi-oxford.org is verified there; replies go to hello@saudi-oxford.org.
+- Committee desk (membership & events, sign-in by email link): https://www.saudi-oxford.org/admin/events/ · Website editor (page content, sign-in with GitHub): https://www.saudi-oxford.org/admin/
 - Hosting, functions and database: Netlify · Content storage: GitHub · Email sending: Resend · Mailboxes: Google Workspace · Ideas board: Canny
 
 ## How it works, in one paragraph
@@ -41,7 +41,7 @@ netlify.toml                   tells Netlify how to build
 
 ## Editing content (committee)
 
-Go to **https://oxsss.org/admin/** and sign in with GitHub. You see four sections:
+Go to **https://www.saudi-oxford.org/admin/** and sign in with GitHub. You see four sections:
 
 | Section | What it changes | Typical job |
 |---|---|---|

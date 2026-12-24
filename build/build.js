@@ -76,6 +76,16 @@ const safeHttp = (u) => { try { const x = new URL(String(u || '').trim()); retur
 const linkedinUrl = (u) => { u = String(u || '').trim(); if (!u) return ''; if (!/^https?:\/\//i.test(u)) u = 'https://' + u; const s = safeHttp(u); if (!s) return ''; try { if (!/(^|\.)linkedin\.com$/i.test(new URL(s).hostname)) return ''; } catch (e) { return ''; } return s; };
 const isEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e || '').trim());
 const waDigits = (p) => { const d = String(p || '').replace(/[^\d]/g, ''); return d.length >= 8 && d.length <= 15 ? d : ''; };
+/* Society social accounts (settings.social): one handle everywhere; a platform is listed once its link is filled in. */
+const SOCIAL = [['instagram', 'Instagram', 'إنستغرام'], ['x', 'X', 'إكس'], ['tiktok', 'TikTok', 'تيك توك'], ['snapchat', 'Snapchat', 'سناب شات'], ['youtube', 'YouTube', 'يوتيوب'], ['linkedin', 'LinkedIn', 'لينكدإن'], ['facebook', 'Facebook', 'فيسبوك']];
+const socialLinks = () => { const so = settings.social || {}; return SOCIAL.map(([k, en, ar]) => ({ k, en, ar, href: safeHttp(so[k]) })).filter((x) => x.href); };
+const socialHandle = () => String((settings.social && settings.social.handle) || '').replace(/^@+/, '').replace(/[^A-Za-z0-9._]/g, '');
+const socialHtml = (lang) => {
+  const h = socialHandle(); const tag = h ? ` <bdi dir="ltr">@${esc(h)}</bdi>` : '';
+  const items = socialLinks().map((x) => `<li><a href="${esc(x.href)}" target="_blank" rel="noopener me">${esc(lang === 'ar' ? x.ar : x.en)}${tag}</a></li>`);
+  if (h) items.push(`<li class="social-note">${lang === 'ar' ? `تجدوننا باسم <bdi dir="ltr">@${esc(h)}</bdi> على جميع المنصات` : `Find us as <bdi dir="ltr">@${esc(h)}</bdi> on every platform`}</li>`);
+  return items.join('\n          ');
+};
 const emailHtml = (lang) => settings.email ? `<a href="mailto:${esc(settings.email)}">${esc(settings.email)}</a>` : ph(S[lang].emailPh);
 const ICON = {
   link: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l2.8-2.8a3 3 0 0 0-4.2-4.2L6.4 7.8a3 3 0 0 0 0 4.2 1 1 0 1 1-1.4 1.4 5 5 0 0 1 0-7L7.8 3.6a5 5 0 0 1 7 7l-2.8 2.8a1 1 0 0 1-1.4 0zm2.8-2.8a1 1 0 0 1 0 1.4l-2.8 2.8a3 3 0 1 0 4.2 4.2l2.8-2.8a3 3 0 0 0 0-4.2 1 1 0 1 1 1.4-1.4 5 5 0 0 1 0 7l-2.8 2.8a5 5 0 0 1-7-7l2.8-2.8a1 1 0 0 1 1.4 0z"/></svg>',
@@ -176,6 +186,7 @@ function renderLang(lang) {
     const k = $(el).attr('data-price'); const v = settings.fees && settings.fees[k];
     if (settings.fees && settings.fees.confirmed && v != null) $(el).removeClass('ph').text('£' + v); else $(el).text('[£' + (v == null ? '' : v) + ']');
   });
+  $('[data-social="list"]').replaceWith(socialHtml(lang));
   $('[data-setting="email-link"]').each((i, el) => { if (settings.email) $(el).removeClass('ph').attr('href', 'mailto:' + settings.email).text(settings.email); });
   $('[data-setting="treasurer-link"]').each((i, el) => { const v = settings.treasurerEmail || settings.email; if (v) $(el).removeClass('ph').attr('href', 'mailto:' + v).text(v); });
   $('[data-setting="membership-link"]').each((i, el) => { const v = settings.membershipEmail || settings.email; if (v) $(el).removeClass('ph').attr('href', 'mailto:' + v).text(v); });
@@ -238,6 +249,7 @@ function renderPage(langHtml, route, lang) {
     `<meta property="og:locale" content="${lang === 'ar' ? 'ar_SA' : 'en_GB'}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta name="theme-color" content="#002147">`,
+    `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: settings.siteName.en, alternateName: settings.siteName.ar, url: BASE + '/', logo: BASE + '/assets/seal-880.webp', email: settings.email || undefined, sameAs: socialLinks().map((x) => x.href) }).replace(/</g, '\\u003c')}</script>`,
   ].join('\n');
   $('head').html($('head').html().replace('<!--PAGEMETA-->', meta.replace(/\n\n+/g, '\n') + (route.event ? '\n' + EV.jsonLd(route.event, lang, BASE, urlFor) : '')));
   $('body').attr('data-page', route.id);
@@ -273,7 +285,7 @@ fs.writeFileSync(path.join(DIST, 'sitemap.xml'), '<?xml version="1.0" encoding="
 fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: ${BASE}/sitemap.xml\n`);
 /* Other society domains forward to the primary domain, keeping the path (oxsss.org/join/ → www.saudi-oxford.org/join/). Host rules go first. */
 const PRIMARY = (settings.domain || '').replace(/\/$/, '');
-const OLD_HOSTS = ['oxsss.org', 'www.oxsss.org', 'ousss.org', 'www.ousss.org'];
+const OLD_HOSTS = ['oxsss.org', 'www.oxsss.org', 'oxsss.com', 'www.oxsss.com', 'oxsss.co.uk', 'www.oxsss.co.uk', 'ousss.org', 'www.ousss.org'];
 fs.writeFileSync(path.join(DIST, '_redirects'), [
   ...(PRIMARY ? OLD_HOSTS.flatMap((h) => [`https://${h}/*  ${PRIMARY}/:splat  301!`, `http://${h}/*  ${PRIMARY}/:splat  301!`]) : []),
   '/.well-known/mta-sts.txt  /mta-sts.txt  200',

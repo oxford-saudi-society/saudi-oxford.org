@@ -6,8 +6,8 @@ process.env.OSS_TEST_NO_SECRET = '1';
 const { setupDb, makeClient, q } = await import('./helpers.mjs');
 
 let db, C, root;
-const ADMIN = 'president@oxsss.org'; // from settings.adminEmails
-const COMMITTEE = 'membership@oxsss.org'; // settings.committeeNotifyEmail
+const ADMIN = 'president@saudi-oxford.org'; // from settings.adminEmails
+const COMMITTEE = 'membership@saudi-oxford.org'; // settings.committeeNotifyEmail
 const NO = /^OSS-\d{4}-\d{4,}$/;
 /* A Saudi doctoral student at the University of Oxford, unless a test says otherwise. */
 const BASE = { tier: 'saudi', confirm_saudi: true, name: 'Applicant One', nameAr: 'مقدم الطلب', email: 'one@example.org', status: 'doctoral', uniChoice: 'oxford', college: 'Hertford College', sso: 'hert1234', phone: '+966 50 000 0000', consent_privacy: true, consent_news: true, lang: 'en' };

@@ -6,7 +6,7 @@
   "domain": "https://www.saudi-oxford.org",
   "email": "hello@saudi-oxford.org",
   "resendFrom": "hello@oxsss.org",
-  "treasurerEmail": "treasurer@oxsss.org",
+  "treasurerEmail": "treasurer@saudi-oxford.org",
   "founded": "2008",
   "fees": {
     "student": 10,
@@ -24,9 +24,14 @@
     "accountNumber": ""
   },
   "social": {
-    "x": "https://x.com/SaudisOxford",
-    "facebook": "https://www.facebook.com/p/Saudi-Student-Club-in-Oxford-100079995280324/",
-    "linkedin": "https://www.linkedin.com/in/saudi-students-club-in-oxford-336458233/"
+    "handle": "oxfordsaudisoc",
+    "instagram": "https://www.instagram.com/oxfordsaudisoc",
+    "x": "https://x.com/oxfordsaudisoc",
+    "tiktok": "",
+    "snapchat": "",
+    "youtube": "",
+    "linkedin": "",
+    "facebook": ""
   },
   "privacy": {
     "version": "2026-11-10"
@@ -43,12 +48,12 @@
     "en": "A student community in Oxford",
     "ar": "مجتمع طلابي في أكسفورد"
   },
-  "membershipEmail": "membership@oxsss.org",
-  "presidentEmail": "president@oxsss.org",
-  "committeeNotifyEmail": "membership@oxsss.org",
+  "membershipEmail": "membership@saudi-oxford.org",
+  "presidentEmail": "president@saudi-oxford.org",
+  "committeeNotifyEmail": "membership@saudi-oxford.org",
   "adminEmails": [
-    "president@oxsss.org",
-    "tech@oxsss.org",
+    "president@saudi-oxford.org",
+    "tech@saudi-oxford.org",
     "saudioxfordsoc@gmail.com"
   ],
   "nationalityUpload": false

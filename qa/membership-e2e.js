@@ -129,7 +129,7 @@ const OX = { selects: { 'f-uni-choice': 'oxford' } };
   ok(sent && sent.tier === 'saudi' && sent.status === 'alumni' && sent.uniChoice === 'oxford' && sent.gradYear === '2019' && sent.confirm_saudi === true && !('college' in sent) && !('sso' in sent) && !('hospital' in sent) && !('feeCode' in sent) && !('freeAssess' in sent), 'answers that stopped applying (college, SSO) are not sent ' + JSON.stringify(Object.keys(sent || {})));
   ok(/^OSS-\d{4}-0001$/.test(a1.no) && a1.q === '1' && a1.stage.trim() === 'Application received' && /Application received/i.test(a1.text) && /secretary will email you later/.test(a1.text) && /Free/.test(a1.text), 'first applicant: number, place 1, "Application received" ' + JSON.stringify([a1.no, a1.q, a1.stage]));
   await shot(d, 'j-en-done', true);
-  ok(/Status: Application received/.test(lastMail('hassan@example.org', 'membership_received').text) && /Saudi Oxford Community Membership · Oxford university alumnus/.test(lastMail('membership@oxsss.org', 'membership_committee').text), 'confirmation and committee emails carry the category and status');
+  ok(/Status: Application received/.test(lastMail('hassan@example.org', 'membership_received').text) && /Saudi Oxford Community Membership · Oxford university alumnus/.test(lastMail('membership@saudi-oxford.org', 'membership_committee').text), 'confirmation and committee emails carry the category and status');
 
   // ── mailing list: an email address and the opt-in; not a membership ─────────────────────────────────────
   await phone.goto(BASE + '/ar/join/'); await phone.waitForTimeout(300); await toStep3(phone, { tier: 'mailing', interests: ['cultural', 'careers'] });
@@ -147,7 +147,7 @@ const OX = { selects: { 'f-uni-choice': 'oxford' } };
   ok(!vol.done && same(vol.errs, ['place']) && await d.textContent('#submit-label') === 'Send volunteer registration', 'volunteer: the preferred place is needed; the button says "Send volunteer registration"');
   await fill(d, { selects: { 'f-place': 'both' } }); await d.click('#submit-btn'); await d.waitForTimeout(1500); vol = await done(d);
   ok(vol.done && /Volunteer registration received/i.test(vol.text) && /Event organisation, Photography and media coverage/.test(vol.text) && /does not make you a member/.test(vol.text) && !vol.no, 'volunteer registered: areas shown, not a membership');
-  ok(/New volunteer registration — Vera Volunteer/.test((lastMail('membership@oxsss.org', 'volunteer_committee') || {}).subject || ''), 'the committee is told');
+  ok(/New volunteer registration — Vera Volunteer/.test((lastMail('membership@saudi-oxford.org', 'volunteer_committee') || {}).subject || ''), 'the committee is told');
 
   // ── free-membership assessment ───────────────────────────────────────────────────────────────────────────
   await d.goto(BASE + '/join/'); await d.waitForTimeout(300);

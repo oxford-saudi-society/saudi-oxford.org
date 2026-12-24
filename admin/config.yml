@@ -32,9 +32,9 @@ collections:
         fields:
           - { label: "Society email (shown on the site)", name: "email", widget: "string", required: false, hint: "e.g. hello@saudi-oxford.org" }
           - { label: "Verified Resend sender", name: "resendFrom", widget: "hidden", default: "hello@oxsss.org" }
-          - { label: "Treasurer email (membership fee queries)", name: "treasurerEmail", widget: "string", required: false, hint: "e.g. treasurer@oxsss.org" }
-          - { label: "Membership email (applications, proof of nationality)", name: "membershipEmail", widget: "string", required: false, hint: "e.g. membership@oxsss.org" }
-          - { label: "President email", name: "presidentEmail", widget: "string", required: false, hint: "e.g. president@oxsss.org" }
+          - { label: "Treasurer email (membership fee queries)", name: "treasurerEmail", widget: "string", required: false, hint: "e.g. treasurer@saudi-oxford.org" }
+          - { label: "Membership email (applications, proof of nationality)", name: "membershipEmail", widget: "string", required: false, hint: "e.g. membership@saudi-oxford.org" }
+          - { label: "President email", name: "presidentEmail", widget: "string", required: false, hint: "e.g. president@saudi-oxford.org" }
           - { label: "Where new membership applications are announced (committee inbox)", name: "committeeNotifyEmail", widget: "string", required: false }
           - { label: "Committee desk super admins (their email signs in as super admin)", name: "adminEmails", widget: "list", required: false }
           - { label: "Founded (year)", name: "founded", widget: "string", required: false }
@@ -63,9 +63,14 @@ collections:
             name: "social"
             widget: "object"
             fields:
-              - { label: "X (full link)", name: "x", widget: "string", required: false }
-              - { label: "Facebook (full link)", name: "facebook", widget: "string", required: false }
-              - { label: "LinkedIn (full link)", name: "linkedin", widget: "string", required: false }
+              - { label: "Username used on every platform (without @)", name: "handle", widget: "string", required: false, hint: "e.g. oxfordsaudisoc" }
+              - { label: "Instagram (full link)", name: "instagram", widget: "string", required: false, hint: "e.g. https://www.instagram.com/oxfordsaudisoc" }
+              - { label: "X (full link)", name: "x", widget: "string", required: false, hint: "e.g. https://x.com/oxfordsaudisoc" }
+              - { label: "TikTok (full link)", name: "tiktok", widget: "string", required: false, hint: "Leave empty until the account exists" }
+              - { label: "Snapchat (full link)", name: "snapchat", widget: "string", required: false, hint: "Leave empty until the account exists" }
+              - { label: "YouTube (full link)", name: "youtube", widget: "string", required: false, hint: "Leave empty until the account exists" }
+              - { label: "LinkedIn (full link)", name: "linkedin", widget: "string", required: false, hint: "Leave empty until the account exists" }
+              - { label: "Facebook (full link)", name: "facebook", widget: "string", required: false, hint: "Leave empty until the account exists" }
           - label: "Privacy notice"
             name: "privacy"
             widget: "object"
