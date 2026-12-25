@@ -189,7 +189,7 @@ function detailHtml(e, lang, urlFor, settings) {
   return `
   <nav class="crumbs" aria-label="${esc(lang === 'ar' ? 'مسار الصفحة' : 'Breadcrumb')}"><a href="${urlFor('home', lang)}">${esc(u.crumbHome)}</a><span>/</span><a href="${urlFor('events', lang)}">${esc(u.crumbEvents)}</a><span>/</span><span aria-current="page">${esc(L(e.title, lang))}</span></nav>
   <div class="ev-detail" data-slug="${esc(e.slug)}" data-status="${esc(e.eventStatus)}" data-mode="${esc(e.registrationMode)}" data-aud="${esc(e.audience)}" data-start="${e.start.toISOString()}" data-end="${e.end.toISOString()}" data-cta="${cta.key}">
-    <figure class="ev-art"><img src="${esc(e.image.web)}" width="1080" height="1080" alt="${esc(L(e.image.alt, lang))}" fetchpriority="high"></figure>
+    <figure class="ev-art"><img src="${esc(e.image.web)}" width="1080" height="1080" alt="${esc(L(e.image.alt, lang))}" fetchpriority="high"><figcaption><a href="${urlFor('photo-credits', lang)}">${lang === 'ar' ? 'الصورة' : 'Photo'}: ${esc(L(e.image.alt, lang).replace(/\.$/, ''))}. <bdi>${esc(e.image.credit)}</bdi></a></figcaption></figure>
     <div class="ev-info">
       <div class="evc-top"><time class="pill" datetime="${e.start.toISOString()}">${esc(T.fmtPill(e.start, lang))}</time></div>
       <h1 class="ev-title">${esc(L(e.title, lang))}</h1>

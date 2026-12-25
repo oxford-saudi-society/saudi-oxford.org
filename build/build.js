@@ -27,6 +27,7 @@ const faq = FAQ.load();
 const optional = (f, d) => { const p = path.join(SRC, 'content', f); return fs.existsSync(p) ? readJson(p) : d; };
 const photos = optional('gallery.json', { photos: [] }).photos || [];
 const partnerList = optional('partners.json', { partners: [] }).partners || [];
+const photoCredits = optional('photo-credits.json', { photos: [] }).photos || [];
 const hasPhotos = SEC.shots(photos).length > 0;
 const welcomeNote = optional('welcome.json', { welcome: {} }).welcome || {};
 const people = readDir(path.join(SRC, 'content/people')).filter((p) => p.name && p.published !== false).sort((a, b) => String(a.name).localeCompare(String(b.name)));
@@ -45,6 +46,7 @@ const ROUTES = [
   { id: 'faq', path: 'faq', title: { en: 'Student guide: studying and living in Oxford', ar: 'دليل الطالب: الدراسة والحياة في أكسفورد' }, desc: { en: 'Practical answers for Saudi students in Oxford: Safir and the Cultural Bureau, arrival and transport, housing, University services, daily life, prayer and health, and the Society itself.', ar: 'إجابات عملية للطلبة السعوديين في أكسفورد: سفير والملحقية، الوصول والتنقل، السكن، الخدمات الجامعية، الحياة اليومية، الصلاة والصحة، والجمعية نفسها.' } },
   { id: 'privacy', path: 'privacy', title: { en: 'Privacy notice', ar: 'إشعار الخصوصية' }, desc: { en: 'How the Oxford Saudi Society handles your information.', ar: 'كيف تتعامل الجمعية السعودية في أكسفورد مع بياناتك.' } },
   { id: 'terms', path: 'terms', title: { en: 'Terms of use', ar: 'شروط الاستخدام' }, desc: { en: 'Terms of use for the Oxford Saudi Society website.', ar: 'شروط استخدام موقع الجمعية السعودية في أكسفورد.' } },
+  { id: 'photo-credits', path: 'photo-credits', title: { en: 'Photo credits', ar: 'حقوق الصور' }, desc: { en: 'The photographers behind the pictures on the Oxford Saudi Society website, and the licences they chose.', ar: 'المصورون الذين نعرض صورهم في موقع الجمعية السعودية في أكسفورد، ورخص استخدامها.' } },
   { id: 'past-committees', path: 'committees', title: { en: 'Committees', ar: 'مجالس إدارة الجمعية' }, desc: { en: 'The people who have served on the committees of the Oxford Saudi Society.', ar: 'من تولّى قيادة الجمعية السعودية في أكسفورد عبر الأعوام.' } },
   { id: 'gallery', path: 'gallery', nav: 'about', title: { en: 'Photos', ar: 'الصور' }, desc: { en: 'Photos from Oxford Saudi Society events and gatherings.', ar: 'صور من فعاليات الجمعية السعودية في أكسفورد ولقاءاتها.' } },
   { id: 'partners', path: 'partners', nav: 'about', title: { en: 'Partner with us', ar: 'الشراكات' }, desc: { en: 'Ways to work with the Oxford Saudi Society: support an event, share your expertise, host us or reach students.', ar: 'طرق التعاون مع الجمعية السعودية في أكسفورد: ادعم فعالية، أو شارك خبرتك، أو استضفنا، أو تواصل مع الطلبة.' } },
@@ -193,6 +195,7 @@ function renderLang(lang) {
   $('#home-people').html(SEC.credits(cur, lang, roleOf, partnerList));
   $('#home-gallery').html(SEC.galleryHome(photos, lang)); $('#gallery-grid').html(SEC.gallery(photos, lang));
   $('#partners-grid').html(SEC.partners(partnerList, lang));
+  $('#credit-list').html(SEC.photoCredits(photoCredits, lang));
   $('#welcome').html(SEC.welcome(welcomeNote, lang));
   // a block with nothing to show leaves the page, heading and all; the photos page is only linked once it holds a photo
   $('[data-block]').each((i, el) => { if (!$('#' + $(el).attr('data-block')).children().length) $(el).remove(); else $(el).removeAttr('data-block'); });
@@ -326,7 +329,7 @@ fs.writeFileSync(path.join(DIST, '_redirects'), [
   $('meta[name="robots"]').remove(); $('head').append('<meta name="robots" content="noindex">');
   $('[aria-current]').removeAttr('aria-current');
   $('.lang a').each((i, el) => { $(el).attr('href', $(el).attr('lang') === 'ar' || /^\/ar\//.test($(el).attr('href') || '') ? '/ar/' : '/'); });
-  $('main').html(`<div class="page"><section class="band head on-green"><div class="head-img"><img src="/assets/brand/winter.webp" alt="" width="1080" height="1080"></div><div class="wrap"><div class="sec-head"><h1>This page has wandered off</h1><p class="lede">The address may have changed, or the link may be old.</p><p class="lede" lang="ar" dir="rtl">هذه الصفحة غير موجودة. ربما تغيّر العنوان أو أن الرابط قديم.</p><p class="cta-row"><a class="btn btn-w" href="/">Back to the home page</a><a class="btn btn-s" href="/ar/" lang="ar">الصفحة الرئيسية</a></p></div></div></section></div>`);
+  $('main').html(`<div class="page"><section class="band head on-green"><div class="head-img"><img src="/assets/photos/oxford-skyline.webp" srcset="/assets/photos/oxford-skyline-960.webp 960w, /assets/photos/oxford-skyline.webp 1920w" sizes="100vw" width="1920" height="915" alt="" style="object-position:20% 60%"></div><div class="wrap"><div class="sec-head"><h1>This page has wandered off</h1><p class="lede">The address may have changed, or the link may be old.</p><p class="lede" lang="ar" dir="rtl">هذه الصفحة غير موجودة. ربما تغيّر العنوان أو أن الرابط قديم.</p><p class="cta-row"><a class="btn btn-w" href="/">Back to the home page</a><a class="btn btn-s" href="/ar/" lang="ar">الصفحة الرئيسية</a></p></div></div></section></div>`);
   fs.writeFileSync(path.join(DIST, '404.html'), $.html());
 }
 /* Cache-busting: every page asks for /js/x.js?v=<content hash> and /css/x.css?v=<hash>, so a new deploy

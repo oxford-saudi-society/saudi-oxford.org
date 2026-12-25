@@ -101,6 +101,9 @@
     if (m) { m.open = false; m.querySelector('summary').focus(); }
   });
 
+  /* ── home: hold the opening picture on whichever city is showing ─────────────── */
+  if ($('hold')) $('hold').addEventListener('click', function () { this.setAttribute('aria-pressed', String(this.closest('.open').classList.toggle('held'))); });
+
   /* ── home: scenes that crossfade on one screen, and the strip of frames ─────────────── */
   (function () {
     var reel = $('reel'), strip = $('up-list');

@@ -35,7 +35,7 @@ function pageHtml(data, lang, urlFor, settings) {
   const reviewed = data.updated ? new Intl.DateTimeFormat(lang === 'ar' ? 'ar-SA-u-ca-gregory-nu-arab' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' }).format(new Date(data.updated + 'T12:00:00Z')) : '';
   const hero = `
   <section class="band head on-navy faq-head">
-    <div class="head-img"><img src="/assets/brand/autumn.webp" alt="" width="1080" height="735"></div>
+    <div class="head-img"><img src="/assets/photos/parks-autumn.webp" srcset="/assets/photos/parks-autumn-960.webp 960w, /assets/photos/parks-autumn.webp 1920w" sizes="100vw" width="1920" height="1440" alt="" style="object-position:50% 45%"></div>
     <div class="wrap">
       <div class="sec-head">
         <h1>${esc(u.h1)}</h1>

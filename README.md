@@ -17,7 +17,10 @@ src/content/settings.json      fees, payment links, bank details, email, social 
 src/content/events/*.json      one file per event (titles, copy, artwork, proposed date and venue)
 src/content/venues.json        the venues events can use
 src/content/faq.json           the FAQ: sections → questions (EN + AR) with official reference links; edited in the desk under FAQ
-src/assets/events/             event artwork (web 1080px + thumbs 440px)
+src/assets/photos/             real photographs used across the site (1920 px + 960 px; events/ holds square crops, 1080 + 440 px).
+                               Photographers and licences: src/content/photo-credits.json → /photo-credits/. Add a line there for every photo added.
+src/assets/flags/              the Saudi and UK flags: always whole, upright, never a button or with text over them
+src/assets/events/             the earlier event posters supplied by the committee (kept, no longer shown)
 netlify/functions/api.mjs      the events API (/api/*): interest, bookings, tickets, check-in, committee desk
 netlify/functions/jobs.mjs     every 10 minutes: send queued email, expire waitlist offers, reminders, data-retention deletions
 netlify/lib/                   the API's code (database, auth, mail templates, events logic, desk operations)
@@ -32,7 +35,6 @@ src/content/roles.json         the list of committee roles (rarely changes)
 src/content/gallery.json       event photos (photos in src/assets/gallery/); the Photos page appears once there is one
 src/content/partners.json      partner names, logos and links (logos in src/assets/partners/)
 src/content/welcome.json       the President's welcome; shown only when "approved" is true
-src/assets/brand/              the full-screen pictures used across the design (one per season, plus social, culture, majlis, research and Eid)
 src/template.html              the page design and all fixed wording (English + Arabic side by side)
 src/css/site.css               the look ("one evening in Oxford": night background, one lamplight accent, Aref Ruqaa titles, Sofia Sans and IBM Plex Sans Arabic for reading; events.css, faq.css and apps.css build on it)
 src/js/site.js                 the join form, the directory filter, the menu, the home page motion

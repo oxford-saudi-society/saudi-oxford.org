@@ -65,4 +65,7 @@ function credits(term, lang, roleOf, partnerList) {
   return h;
 }
 
-module.exports = { SHOW, galleryHome, shots, BUST, slot, gallery, partners, welcome, guide, upcoming, credits, num };
+/* who took each photograph and under which licence */
+const photoCredits = (list, lang) => list.map((p) => `<li><b>${esc(L(p.title, lang))}</b><span><bdi>${esc(p.by)}</bdi> · ${p.licenceUrl ? `<a href="${esc(p.licenceUrl)}" target="_blank" rel="license noopener"><bdi>${esc(p.licence)}</bdi></a>` : (lang === 'ar' ? 'ملكية عامة' : esc(p.licence))} · <a href="${esc(p.source)}" target="_blank" rel="noopener">${lang === 'ar' ? 'المصدر' : 'Source'}</a></span></li>`).join('');
+
+module.exports = { SHOW, galleryHome, shots, BUST, slot, gallery, partners, welcome, guide, upcoming, credits, photoCredits, num };
