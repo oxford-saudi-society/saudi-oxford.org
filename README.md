@@ -2,13 +2,13 @@
 
 This folder **is** the website. Every page, name, event and setting lives here, in plain files, with a full history of changes. Nothing about the site depends on any one person or any one computer.
 
-- Live site: https://www.saudi-oxford.org (English) · https://www.saudi-oxford.org/ar/ (Arabic) (also https://saudi-oxford.netlify.app; the society's other domains forward here). Society email is on @saudi-oxford.org. Automatic emails are still sent from hello@oxsss.org, the address verified with Resend, until saudi-oxford.org is verified there; replies go to hello@saudi-oxford.org.
+- Live site: https://www.saudi-oxford.org (English; the Arabic version is stored but switched off, see *Arabic* below) (also https://saudi-oxford.netlify.app; the society's other domains forward here). Society email is on @saudi-oxford.org. Automatic emails are still sent from hello@oxsss.org, the address verified with Resend, until saudi-oxford.org is verified there; replies go to hello@saudi-oxford.org.
 - Committee desk (membership & events, sign-in by email link): https://www.saudi-oxford.org/admin/events/ · Website editor (page content, sign-in with GitHub): https://www.saudi-oxford.org/admin/
 - Hosting, functions and database: Netlify · Content storage: GitHub · Email sending: Resend · Mailboxes: Google Workspace · Ideas board: Canny
 
 ## How it works, in one paragraph
 
-The site is a *static* site: a small program (`build/build.js`) reads the content files in `src/content/` and the page template in `src/template.html`, and writes finished web pages into `dist/` — one page per section, in English and in Arabic. Netlify runs that program automatically every time something in this repository changes, and serves the result worldwide with HTTPS. The committee never touches the program; they edit content through the desk at `/admin/`, which saves into `src/content/` behind the scenes, which triggers a rebuild, which updates the live site about a minute later.
+The site is a *static* site: a small program (`build/build.js`) reads the content files in `src/content/` and the page template in `src/template.html`, and writes finished web pages into `dist/` — one page per section, in English. Netlify runs that program automatically every time something in this repository changes, and serves the result worldwide with HTTPS. The committee never touches the program; they edit content through the desk at `/admin/`, which saves into `src/content/` behind the scenes, which triggers a rebuild, which updates the live site about a minute later.
 
 ## What lives where
 
@@ -19,7 +19,7 @@ src/content/venues.json        the venues events can use
 src/content/faq.json           the FAQ: sections → questions (EN + AR) with official reference links; edited in the desk under FAQ
 src/assets/photos/             real photographs used across the site (1920 px + 960 px; events/ holds square crops, 1080 + 440 px).
                                Photographers and licences: src/content/photo-credits.json → /photo-credits/. Add a line there for every photo added.
-src/assets/flags/              the Saudi and UK flags: always whole, upright, never a button or with text over them
+src/assets/flags/              sa-gb.svg is the joined flag icon on the home page; the Saudi inscription and sword stay whole and upright. sa.svg and gb.svg are its sources
 src/assets/events/             the earlier event posters supplied by the committee (kept, no longer shown)
 netlify/functions/api.mjs      the events API (/api/*): interest, bookings, tickets, check-in, committee desk
 netlify/functions/jobs.mjs     every 10 minutes: send queued email, expire waitlist offers, reminders, data-retention deletions
@@ -62,7 +62,9 @@ Go to **https://www.saudi-oxford.org/admin/** and sign in with GitHub. The main 
 
 Photos, partner logos and the President's welcome stay off the public site until they are filled in, so visitors never see an empty box. `npm run preview` and the review link on a pull request show them as labelled placeholders; `npm run preview:launch` shows exactly what visitors will see.
 
-Click **Publish** in the desk; the live site updates within about a minute. Everything is written in both languages — fill in the Arabic fields too.
+Click **Publish** in the desk; the live site updates within about a minute. The site is English only for now, so the Arabic fields are optional and are not shown.
+
+**Arabic.** Every translation is still in the project. *Settings → Show the Arabic version* (`"arabic": true` in `src/content/settings.json`) brings back the /ar/ pages, the language buttons and the Arabic lines. While it is off, old /ar/ addresses open the English page. The bilingual tests need `ARABIC=1 npm run build` first; `qa/english-only.js` tests the English-only build.
 
 To give a new committee member access: add them as a collaborator on the GitHub repository (Settings → Collaborators) with *Write* access. Remove them when they leave the committee.
 

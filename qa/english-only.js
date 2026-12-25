@@ -1,0 +1,27 @@
+/* The English-only site (settings.arabic off): no Arabic on any page, no language buttons, old /ar/ addresses still work,
+   the committee cards and the two community sections are there. Run against qa/dev-server.mjs on a build without ARABIC=1. */
+const { chromium } = require('playwright');
+const BASE = 'http://127.0.0.1:8788';
+let n = 0, bad = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL ' + m); } };
+(async () => {
+  const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+  const pages = ['/', '/about/', '/events/', '/events/eid-al-fitr-celebration/', '/community/', '/committees/', '/ideas/', '/join/', '/partners/', '/contact/', '/faq/', '/photo-credits/', '/privacy/', '/terms/', '/account/', '/t/not-a-ticket', '/admin/events/', '/404.html'];
+  for (const [w, h] of [[1280, 800], [360, 740]]) {
+    const p = await (await b.newContext({ viewport: { width: w, height: h } })).newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
+    for (const u of pages) {
+      await p.goto(BASE + u, { waitUntil: 'load' }); await p.waitForTimeout(250);
+      const m = await p.evaluate(() => { document.querySelectorAll('.faq-a').forEach((x) => x.remove()); return { ar: (/.{0,20}[\u0600-\u06FF].{0,20}/.exec(document.body.innerText) || [''])[0], btn: document.querySelectorAll('.lang, #ar').length, lang: document.documentElement.lang, wide: document.documentElement.scrollWidth - innerWidth }; });
+      ok(!m.ar, `${w}${u} shows Arabic: ${m.ar}`); ok(!m.btn, `${w}${u} still has language buttons`); ok(m.lang === 'en', `${w}${u} lang`); ok(m.wide <= 1, `${w}${u} is ${m.wide}px too wide`);
+    }
+    ok(!errs.length, `${w} script errors: ${errs.join(' | ')}`);
+    const menu = await p.goto(BASE + '/').then(() => p.evaluate(() => { const r = document.querySelector(innerWidth < 1000 ? 'header .menu' : 'header nav.main').getBoundingClientRect(); return innerWidth - r.right; }));
+    ok(menu < 80, `${w} the menu should sit at the right edge, ${menu}px away`);
+  }
+  const p = await b.newPage();
+  for (const [from, to] of [['/ar', '/'], ['/ar/', '/'], ['/ar/events/eid-al-fitr-celebration/', '/events/eid-al-fitr-celebration/'], ['/ar/join/?type=mailing', '/join/?type=mailing']]) { await p.goto(BASE + from); ok(p.url() === BASE + to, `${from} opens ${p.url()}`); }
+  await p.goto(BASE + '/'); ok(await p.locator('.mate').count() === 7 && await p.locator('.mate .face').count() === 7, 'seven committee cards, each with a portrait space');
+  ok(await p.locator('.flags img').count() === 2 && await p.evaluate(() => [...document.querySelectorAll('.flags')].every((f) => f.children.length === 1 && f.firstChild.naturalWidth)), 'one joined flag in each place');
+  await p.goto(BASE + '/community/'); ok((await p.locator('.dir-band h2').allInnerTexts()).join() === 'Current students,Alumni', 'community sections');
+  await p.goto(BASE + '/join/'); ok(await p.locator('#f-name-ar').count() === 0, 'no Arabic name field'); ok(await p.locator('[data-f="name"]').count() === 1, 'name field stays');
+  console.log(`${n} checks, ${bad} failures`); await b.close(); process.exit(bad ? 1 : 0);
+})();

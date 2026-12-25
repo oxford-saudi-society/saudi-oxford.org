@@ -48,24 +48,33 @@ const upcoming = (events, lang, urlFor) => events.filter((e) => e.start > new Da
   return `<li class="up-item${i ? '' : ' on'}" data-slug="${esc(e.slug)}"><a href="${urlFor('event:' + e.slug, lang)}"><img src="${esc(e.image.thumb)}" srcset="${esc(e.image.thumb)} 440w, ${esc(e.image.web)} 1080w" sizes="(max-width:860px) 76vw, 480px" width="1080" height="1080" loading="lazy" alt=""><span class="cap"><b>${esc(L(e.title, lang))}</b><span><time datetime="${e.start.toISOString()}">${esc(f({ weekday: 'long', day: 'numeric', month: 'long' }))}</time><small>${esc(place)}</small></span><span class="go btn btn-s" aria-hidden="true">${lang === 'ar' ? 'التفاصيل' : 'Event details'}</span></span></a></li>`;
 }).join('');
 
-/* home: the committee as end credits, each name in both languages; partners join the roll once they are named */
-function credits(term, lang, roleOf, partnerList) {
-  const other = lang === 'ar' ? 'en' : 'ar', attr = (l) => `lang="${l}" dir="${l === 'ar' ? 'rtl' : 'ltr'}"`;
-  const row = (label, name, alt) => `<dt>${esc(label)}</dt><dd class="lead-name">${name}</dd><dd class="other-name" ${attr(other)}>${alt}</dd>`;
-  let last = null, h = '';
-  ((term && term.members) || []).filter((m) => m.name).forEach((m) => {
-    const r = roleOf(m.role), label = r ? L(r, lang) : (m.role || ''), en = esc(m.name), ar = esc(m.nameAr || '');
-    if (last !== null && label !== last && r && r.cat !== 'exec') h += '<div class="gap"></div>';
-    h += row(label === last ? '' : label, lang === 'ar' ? (ar || en) : en, lang === 'ar' ? (ar ? en : '') : ar);
-    last = label;
-  });
-  const by = lang === 'ar' ? 'بالشراكة مع' : 'In partnership with', named = partnerList.filter((p) => p.name);
-  if (named.length) h += '<div class="gap"></div>' + named.map((p, i) => row(i ? '' : by, esc(p.name), '')).join('');
-  else if (SHOW) h += '<div class="gap"></div>' + row(by, `<span class="ph">${lang === 'ar' ? '[اسم الشريك]' : '[Partner name]'}</span>`, '');
-  return h;
+/* home: the committee, each with a portrait (a silhouette until there is a photo); partners are named underneath once there are any */
+function team(term, lang, roleOf, partnerList) {
+  const members = ((term && term.members) || []).filter((m) => m.name), isExec = (m) => (roleOf(m.role) || {}).cat === 'exec';
+  const card = (m) => {
+    const name = (lang === 'ar' && m.nameAr) || m.name;
+    return `<li class="mate"><div class="face">${m.photo ? `<img src="${esc(m.photo)}" alt="" loading="lazy">` : BUST + (SHOW ? `<span class="ph">[${esc(U[lang].photo)}]</span>` : '')}</div><b>${esc(name)}</b><span>${esc(L(roleOf(m.role), lang) || m.role)}</span></li>`;
+  };
+  const row = (list, cls) => list.length ? `<ul class="mates ${cls}">${list.map(card).join('')}</ul>` : '';
+  const named = partnerList.filter((p) => p.name).map((p) => esc(p.name));
+  const by = named.length ? named.join(' · ') : SHOW ? `<span class="ph">${lang === 'ar' ? '[اسم الشريك]' : '[Partner name]'}</span>` : '';
+  return row(members.filter(isExec), 'leads') + row(members.filter((m) => !isExec(m)), '') + (by ? `<p class="with">${lang === 'ar' ? 'بالشراكة مع' : 'In partnership with'} <b>${by}</b></p>` : '');
+}
+
+/* community: one section for current students, one for alumni; name, degree, LinkedIn */
+const GROUPS = ['student', 'alumni'];
+function directory(people, group, lang, linkedinUrl) {
+  const D = { en: { degree: '[Degree]', li: 'LinkedIn', liPh: '[LinkedIn link]', on: 'on LinkedIn', none: 'Nobody is listed here yet. You could be the first.' }, ar: { degree: '[الدرجة العلمية]', li: 'لينكدإن', liPh: '[رابط لينكدإن]', on: 'على لينكدإن', none: 'لا أحد في هذا القسم بعد. كن أول اسم فيه.' } }[lang];
+  const list = people.filter((p) => p.group === group);
+  if (!list.length && SHOW) return Array(3).fill(`<li class="pcard blank"><b class="nm"><span class="ph">${esc(U[lang].name)}</span></b><span class="deg"><span class="ph">${esc(D.degree)}</span></span><span class="li"><span class="ph">${esc(D.liPh)}</span></span></li>`).join('');
+  if (!list.length) return `<li class="none">${esc(D.none)}</li>`;
+  return list.map((p) => {
+    const deg = L(p.degree, lang), url = linkedinUrl(p.linkedin);
+    return `<li class="pcard" data-search="${esc([p.name, deg].join(' ').toLowerCase())}"><b class="nm" dir="auto">${esc(p.name)}</b>${deg ? `<span class="deg" dir="auto">${esc(deg)}</span>` : ''}${url ? `<a class="li" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(p.name + ' ' + D.on)}">${esc(D.li)}</a>` : ''}</li>`;
+  }).join('');
 }
 
 /* who took each photograph and under which licence */
 const photoCredits = (list, lang) => list.map((p) => `<li><b>${esc(L(p.title, lang))}</b><span><bdi>${esc(p.by)}</bdi> · ${p.licenceUrl ? `<a href="${esc(p.licenceUrl)}" target="_blank" rel="license noopener"><bdi>${esc(p.licence)}</bdi></a>` : (lang === 'ar' ? 'ملكية عامة' : esc(p.licence))} · <a href="${esc(p.source)}" target="_blank" rel="noopener">${lang === 'ar' ? 'المصدر' : 'Source'}</a></span></li>`).join('');
 
-module.exports = { SHOW, galleryHome, shots, BUST, slot, gallery, partners, welcome, guide, upcoming, credits, photoCredits, num };
+module.exports = { SHOW, galleryHome, shots, BUST, slot, gallery, partners, welcome, guide, upcoming, team, GROUPS, directory, photoCredits, num };

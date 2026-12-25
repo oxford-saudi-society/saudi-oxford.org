@@ -28,6 +28,7 @@ const server = http.createServer(async (req, res) => {
     await Promise.allSettled(waits);
     return;
   }
+  if (/^\/ar(\/|$)/.test(url.pathname) && !fs.existsSync(path.join(DIST, 'ar'))) { res.writeHead(302, { Location: (url.pathname.slice(3) || '/') + url.search }); return res.end(); }
   let p = decodeURIComponent(url.pathname);
   const shell = SHELLS.find(([re]) => re.test(p));
   let f = shell ? path.join(DIST, shell[1]) : path.join(DIST, p);

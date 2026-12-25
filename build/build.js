@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Oxford Saudi Society — static site build.
-   Reads src/template.html + src/content/*, writes dist/ with one page per route in English and Arabic.
+   Reads src/template.html + src/content/*, writes dist/ with one page per route, in English and, when settings.arabic is on, in Arabic.
    No framework: cheerio for HTML, plain Node. Run: npm run build */
 'use strict';
 const fs = require('fs');
@@ -20,6 +20,18 @@ const readDir = (dir) => fs.existsSync(dir)
   ? fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => readJson(path.join(dir, f)))
   : [];
 const settings = readJson(path.join(SRC, 'content/settings.json'));
+/* The Arabic version is stored but switched off (settings.arabic). ARABIC=1 or ARABIC=0 overrides it for one build; the bilingual tests use that. */
+const ARABIC = process.env.ARABIC ? process.env.ARABIC === '1' : settings.arabic === true;
+const LANGS = ARABIC ? ['en', 'ar'] : ['en'];
+const AR_RUN = /[\u0600-\u06FF\u200c-\u200f]+/g;
+/* English-only pages: no language buttons, no second-language lines, no Arabic form field or font */
+function englishOnly($) {
+  $('.lang, .fa, [data-f="name_ar"], [lang="ar"]').remove();
+  $('[data-search]').each((i, el) => { $(el).attr('data-search', $(el).attr('data-search').replace(AR_RUN, ' ').replace(/\s+/g, ' ').trim()); });
+  $('link[href*="IBM+Plex+Sans+Arabic"]').each((i, el) => { $(el).attr('href', $(el).attr('href').replace(/family=IBM\+Plex\+Sans\+Arabic:[^&]*&/, '')); });
+  $('noscript').each((i, el) => { $(el).html($(el).html().replace(/ data-ar="[^"]*"/g, '').replace(/ data-ar=&quot;.*?&quot;/g, '')); }); // parsed as plain text, so its translations are still attached
+  $('html').attr('data-langs', 'en');
+}
 const roles = readJson(path.join(SRC, 'content/roles.json'));
 const committees = readDir(path.join(SRC, 'content/committees')).sort((a, b) => String(b.term).localeCompare(String(a.term)));
 const events = EV.loadEvents();
@@ -31,6 +43,7 @@ const photoCredits = optional('photo-credits.json', { photos: [] }).photos || []
 const hasPhotos = SEC.shots(photos).length > 0;
 const welcomeNote = optional('welcome.json', { welcome: {} }).welcome || {};
 const people = readDir(path.join(SRC, 'content/people')).filter((p) => p.name && p.published !== false).sort((a, b) => String(a.name).localeCompare(String(b.name)));
+for (const p of people) if (!SEC.GROUPS.includes(p.group)) console.warn(`people: ${p.name} is neither a current student nor an alumnus, so the Community page does not list them`);
 const BASE = (settings.domain || 'https://www.saudi-oxford.org').replace(/\/$/, '');
 
 /* ── routes ────────────────────────────────────────────────────── */
@@ -68,57 +81,29 @@ const urlFor = (routeId, lang) => {
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const L = (obj, lang) => (obj && typeof obj === 'object') ? (obj[lang] || obj.en || '') : (obj || '');
 const ph = (text) => `<span class="ph">${esc(text)}</span>`;
-const GROUPS = { student: ['Current student', 'طالب حالي'], alumni: ['Alumni', 'خريج'], associate: ['Working in Oxford', 'يعمل في أكسفورد'], brookes: ['Oxford Brookes', 'أكسفورد بروكس'] };
 const CATS = { exec: ['Executive', 'اللجنة التنفيذية'], events: ['Events', 'لجنة الفعاليات'], media: ['Media, PR & Outreach', 'الإعلام والعلاقات العامة'], other: ['Committee', 'اللجنة'] };
 const TAGS = { free: ['Free', 'مجاناً'], open: ['All welcome', 'الكل مرحّب به'], booking: ['Booking', 'التسجيل مطلوب'], members: ['Members', 'للأعضاء'] };
 const S = {
   en: { namePh: '[Name]', termTitle: (t) => `<bdi dir="ltr">${esc(t)}</bdi> Committee`, nMembers: (n) => `${n} members`, tracing: 'Years we are still tracing', helpH: 'Did you serve on a committee?',
         trace: (email) => `We are still tracing the committees of these years. If you served on one, or know who did, email ${email} and we will add the names.`,
-        pastLink: 'Every committee since the Society began', dirEmpty: 'Be the first name on the list.', book: 'Book a place',
+        pastLink: 'Every committee since the Society began', book: 'Book a place',
         weekPh: '[Week]', datePh: '[Date]', venuePh: '[Venue]', nextPh: '[Event name]', nextSubPh: '[Date and time] · [Venue]', emailPh: '[hello@address]' },
   ar: { namePh: '[الاسم]', termTitle: (t) => `لجنة <bdi dir="ltr">${esc(t)}</bdi>`, nMembers: (n) => `${n} أعضاء`, tracing: 'أعوام ما زلنا نوثّقها', helpH: 'هل كنت عضواً في إحدى اللجان؟',
         trace: (email) => `ما زلنا نوثّق أسماء أعضاء اللجان في هذه الأعوام. إن كنت عضواً في إحداها أو تعرف أعضاءها، راسلنا على ${email} لنضيف الأسماء.`,
-        pastLink: 'كل المجالس منذ تأسيس الجمعية', dirEmpty: 'كن أول اسم في الدليل.', book: 'احجز مقعداً',
+        pastLink: 'كل المجالس منذ تأسيس الجمعية', book: 'احجز مقعداً',
         weekPh: '[الأسبوع]', datePh: '[التاريخ]', venuePh: '[المكان]', nextPh: '[اسم الفعالية]', nextSubPh: '[التاريخ والوقت] · [المكان]', emailPh: '[hello@address]' },
 };
 const roleOf = (id) => roles.find((r) => r.id === id) || null;
 const initials = (name) => { const w = String(name || '').trim().split(/\s+/).map((x) => x.replace(/^(al-|ال)/i, '')).filter(Boolean); return (w.length > 1 ? [w[0], w[w.length - 1]] : w).map((x) => x.charAt(0)).join(/[؀-ۿ]/.test(name) ? ' ' : '').toUpperCase(); };
 const safeHttp = (u) => { try { const x = new URL(String(u || '').trim()); return (x.protocol === 'https:' || x.protocol === 'http:') ? x.href : ''; } catch (e) { return ''; } };
 const linkedinUrl = (u) => { u = String(u || '').trim(); if (!u) return ''; if (!/^https?:\/\//i.test(u)) u = 'https://' + u; const s = safeHttp(u); if (!s) return ''; try { if (!/(^|\.)linkedin\.com$/i.test(new URL(s).hostname)) return ''; } catch (e) { return ''; } return s; };
-const isEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e || '').trim());
-const waDigits = (p) => { const d = String(p || '').replace(/[^\d]/g, ''); return d.length >= 8 && d.length <= 15 ? d : ''; };
 /* Society social accounts (settings.social): each platform with a link filled in is listed by name in the footer. */
 const SOCIAL = [['instagram', 'Instagram', 'إنستغرام'], ['x', 'X', 'إكس'], ['snapchat', 'Snapchat', 'سناب شات'], ['tiktok', 'TikTok', 'تيك توك'], ['youtube', 'YouTube', 'يوتيوب'], ['linkedin', 'LinkedIn', 'لينكدإن'], ['facebook', 'Facebook', 'فيسبوك']];
 const socialLinks = () => { const so = settings.social || {}; return SOCIAL.map(([k, en, ar]) => ({ k, en, ar, href: safeHttp(so[k]) })).filter((x) => x.href); };
 const socialHtml = (lang) => socialLinks().map((x) => `<li><a href="${esc(x.href)}" target="_blank" rel="noopener me">${esc(lang === 'ar' ? x.ar : x.en)}</a></li>`).join('\n          ');
 const emailHtml = (lang) => settings.email ? `<a href="mailto:${esc(settings.email)}">${esc(settings.email)}</a>` : ph(S[lang].emailPh);
-const ICON = {
-  link: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l2.8-2.8a3 3 0 0 0-4.2-4.2L6.4 7.8a3 3 0 0 0 0 4.2 1 1 0 1 1-1.4 1.4 5 5 0 0 1 0-7L7.8 3.6a5 5 0 0 1 7 7l-2.8 2.8a1 1 0 0 1-1.4 0zm2.8-2.8a1 1 0 0 1 0 1.4l-2.8 2.8a3 3 0 1 0 4.2 4.2l2.8-2.8a3 3 0 0 0 0-4.2 1 1 0 1 1 1.4-1.4 5 5 0 0 1 0 7l-2.8 2.8a5 5 0 0 1-7-7l2.8-2.8a1 1 0 0 1 1.4 0z"/></svg>',
-  mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 3.2V17h16V8.2l-8 5.3-8-5.3zM5.6 7l6.4 4.3L18.4 7H5.6z"/></svg>',
-  chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3zm0 2a7 7 0 1 1-3.6 13l-.4-.2-2.3.6.6-2.2-.3-.4A7 7 0 0 1 12 5z"/></svg>',
-};
 
 /* ── renderers ─────────────────────────────────────────────────── */
-function personCard(p, lang) {
-  const g = GROUPS[p.group] || GROUPS.student;
-  const photo = p.photo ? String(p.photo) : '';
-  const search = [p.name, p.nameAr, L(p.headline, lang), p.college, p.years, L(p.bio, lang), (p.interests || []).join(' ')].join(' ').toLowerCase();
-  let h = `<article class="pcard" data-group="${esc(p.group || '')}" data-search="${esc(search)}">`;
-  h += `<div class="top"><div class="avatar">${photo ? `<img src="${esc(photo)}" alt="" loading="lazy" width="64" height="64">` : esc(initials(p.name))}</div><div>`;
-  h += `<div class="nm" dir="auto">${esc(p.name)}</div>`;
-  if (p.nameAr) h += `<div class="nm-ar">${esc(p.nameAr)}</div>`;
-  h += `<span class="badge ${esc(p.group || '')}">${esc(g[lang === 'ar' ? 1 : 0])}</span></div></div>`;
-  const hl = L(p.headline, lang); if (hl) h += `<p class="hl" dir="auto">${esc(hl)}</p>`;
-  const meta = [p.college, p.years].filter(Boolean).join(' · '); if (meta) h += `<p class="meta" dir="auto">${esc(meta)}</p>`;
-  const bio = L(p.bio, lang); if (bio) h += `<p class="bio" dir="auto">${esc(bio)}</p>`;
-  if (p.interests && p.interests.length) h += `<div class="tags">${p.interests.map((x) => `<span>${esc(x)}</span>`).join('')}</div>`;
-  const links = []; const li = linkedinUrl(p.linkedin);
-  if (li) links.push(`<a class="lnk in" href="${esc(li)}" target="_blank" rel="noopener">${ICON.link}LinkedIn</a>`);
-  (p.emails || []).forEach((e) => { if (isEmail(e)) links.push(`<a class="lnk em" href="mailto:${esc(e)}">${ICON.mail}<span dir="ltr">${esc(e)}</span></a>`); });
-  (p.phones || []).forEach((x) => { const d = waDigits(x); if (d) links.push(`<a class="lnk wa" href="https://wa.me/${d}" target="_blank" rel="noopener">${ICON.chat}<span dir="ltr">${esc(x)}</span></a>`); });
-  if (links.length) h += `<div class="links">${links.join('')}</div>`;
-  return h + '</article>';
-}
 function memberCard(m, lang) {
   const name = m.name || '', shown = name ? (lang === 'ar' && m.nameAr ? m.nameAr : name) : '';
   const r = roleOf(m.role); const role = r ? r[lang] || r.en : (m.role || '');
@@ -192,7 +177,7 @@ function renderLang(lang) {
   $('[id="guide-total"], #fig-guide').text(SEC.num(answers, lang)); $('[id="guide-total"]').removeAttr('id');
   $('#fig-events').text(SEC.num(events.length, lang));
   if (lang === 'ar') $('.hero-name').attr({ lang: 'en', dir: 'ltr' });
-  $('#home-people').html(SEC.credits(cur, lang, roleOf, partnerList));
+  $('#home-people').html(SEC.team(cur, lang, roleOf, partnerList));
   $('#home-gallery').html(SEC.galleryHome(photos, lang)); $('#gallery-grid').html(SEC.gallery(photos, lang));
   $('#partners-grid').html(SEC.partners(partnerList, lang));
   $('#credit-list').html(SEC.photoCredits(photoCredits, lang));
@@ -202,12 +187,8 @@ function renderLang(lang) {
   if (!hasPhotos) $('a[href="#gallery"]').each((i, el) => { const li = $(el).closest('li'); (li.length ? li : $(el)).remove(); });
   $('a[href="#join"][data-type]').each((i, el) => { $(el).attr('href', urlFor('join', lang) + '?type=' + $(el).attr('data-type')).removeAttr('data-type'); });
   $('[data-mail]').each((i, el) => { if (settings.email) $(el).attr('href', 'mailto:' + settings.email); $(el).removeAttr('data-mail'); });
-  $('#dir-grid').html(people.map((p) => personCard(p, lang)).join(''));
-  if (!people.length && SEC.SHOW) $('#dir-ph').html(`<div class="dir-grid ghost" aria-hidden="true">${[['student', '[College · Degree]', '[الكلية · الدرجة]'], ['alumni', '[College · Years]', '[الكلية · الأعوام]'], ['associate', '[Role · Employer]', '[المنصب · جهة العمل]']].map(([g, en, ar]) => `<div class="pcard"><div class="top"><div class="avatar">${SEC.BUST}</div><div><div class="nm">${esc(s.namePh)}</div><span class="badge ${g}">${esc(GROUPS[g][lang === 'ar' ? 1 : 0])}</span></div></div><p class="meta">${esc(lang === 'ar' ? ar : en)}</p></div>`).join('')}</div>`);
-  else $('#dir-ph').remove();
-  if (!people.length) { $('#dir-empty').removeAttr('hidden').text(s.dirEmpty); $('#dir-tools').attr('hidden', ''); } else $('#dir-empty').attr('hidden', '').text('');
-  const counts = { all: people.length }; Object.keys(GROUPS).forEach((g) => { counts[g] = people.filter((p) => p.group === g).length; });
-  $('#dir-filters .cnt').each((i, el) => { const c = counts[$(el).attr('data-cnt')]; $(el).text(c ? String(c) : ''); });
+  SEC.GROUPS.forEach((g) => { $('#dir-' + g).html(SEC.directory(people, g, lang, linkedinUrl)); });
+  if (people.length > 12) $('#dir-tools').removeAttr('hidden'); // a search box is only worth its space once the list is long
   // settings-driven placeholders
   $('[data-price]').each((i, el) => {
     const k = $(el).attr('data-price'); const v = settings.fees && settings.fees[k];
@@ -263,23 +244,22 @@ function renderPage(langHtml, route, lang) {
   const canonical = BASE + urlFor(route.id, lang);
   const meta = [
     `<link rel="canonical" href="${canonical}">`,
-    `<link rel="alternate" hreflang="en" href="${BASE + urlFor(route.id, 'en')}">`,
-    `<link rel="alternate" hreflang="ar" href="${BASE + urlFor(route.id, 'ar')}">`,
-    `<link rel="alternate" hreflang="x-default" href="${BASE + urlFor(route.id, 'en')}">`,
+    ...(ARABIC ? [['en', 'en'], ['ar', 'ar'], ['x-default', 'en']].map(([h, l]) => `<link rel="alternate" hreflang="${h}" href="${BASE + urlFor(route.id, l)}">`) : []),
     `<meta property="og:type" content="website">`,
     `<meta property="og:site_name" content="${esc(siteName)}">`,
     `<meta property="og:title" content="${esc(title)}">`,
     `<meta property="og:description" content="${esc(route.desc[lang])}">`,
     `<meta property="og:url" content="${canonical}">`,
-    `<meta property="og:image" content="${BASE}${route.og || '/assets/og.png'}">`,
+    `<meta property="og:image" content="${BASE}${route.og || '/assets/og.jpg'}">`,
     route.event ? `<meta property="og:image:alt" content="${esc(L(route.event.image.alt, lang))}">` : '',
     `<meta property="og:locale" content="${lang === 'ar' ? 'ar_SA' : 'en_GB'}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta name="theme-color" content="#0B090D">`,
-    `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: settings.siteName.en, alternateName: settings.siteName.ar, url: BASE + '/', logo: BASE + '/assets/seal-880.webp', email: settings.email || undefined, sameAs: socialLinks().map((x) => x.href) }).replace(/</g, '\\u003c')}</script>`,
+    `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: settings.siteName.en, alternateName: ARABIC ? settings.siteName.ar : undefined, url: BASE + '/', logo: BASE + '/assets/seal-880.webp', email: settings.email || undefined, sameAs: socialLinks().map((x) => x.href) }).replace(/</g, '\\u003c')}</script>`,
   ].join('\n');
   $('head').html($('head').html().replace('<!--PAGEMETA-->', meta.replace(/\n\n+/g, '\n') + (route.event ? '\n' + EV.jsonLd(route.event, lang, BASE, urlFor) : '')));
   $('body').attr('data-page', route.id);
+  if (!ARABIC) englishOnly($);
   return '<!DOCTYPE html>\n' + $.html().replace(/^<!DOCTYPE html>\s*/i, '');
 }
 
@@ -297,8 +277,9 @@ fs.mkdirSync(path.join(DIST, '.well-known'), { recursive: true });
 fs.copyFileSync(path.join(DIST, 'mta-sts.txt'), path.join(DIST, '.well-known/mta-sts.txt'));
 for (const e of events) { const dir = path.join(DIST, 'events', e.slug); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, 'event.ics'), EV.icsFor(e, BASE)); }
 if (fs.existsSync(path.join(SRC, 'assets/favicon.ico'))) fs.copyFileSync(path.join(SRC, 'assets/favicon.ico'), path.join(DIST, 'favicon.ico'));
+if (!ARABIC) for (const f of ['account', 't', 'admin/events']) { const p = path.join(DIST, f, 'index.html'), $ = cheerio.load(fs.readFileSync(p, 'utf8')); englishOnly($); fs.writeFileSync(p, $.html()); }
 const urls = [];
-for (const lang of ['en', 'ar']) {
+for (const lang of LANGS) {
   const langHtml = renderLang(lang);
   for (const route of ROUTES) {
     const html = renderPage(langHtml, route, lang);
@@ -316,11 +297,10 @@ const OLD_HOSTS = ['oxsss.org', 'www.oxsss.org', 'oxsss.com', 'www.oxsss.com', '
 fs.writeFileSync(path.join(DIST, '_redirects'), [
   ...(PRIMARY ? OLD_HOSTS.flatMap((h) => [`https://${h}/*  ${PRIMARY}/:splat  301!`, `http://${h}/*  ${PRIMARY}/:splat  301!`]) : []),
   '/.well-known/mta-sts.txt  /mta-sts.txt  200',
-  '/committee  /admin/  302', '/ar  /ar/  301',
-  '/ideas/*  /ideas/index.html  200', '/ar/ideas/*  /ar/ideas/index.html  200',
-  '/account/*  /account/index.html  200', '/ar/account/*  /account/index.html  200',
-  '/t/*  /t/index.html  200', '/ar/t/*  /t/index.html  200',
-  '/admin/events/*  /admin/events/index.html  200', '/ar/admin/events/*  /admin/events/index.html  200', '',
+  '/committee  /admin/  302',
+  // without the Arabic version its old addresses open the same page in English (302: it may come back)
+  ...(ARABIC ? ['/ar  /ar/  301', '/ar/ideas/*  /ar/ideas/index.html  200', '/ar/account/*  /account/index.html  200', '/ar/t/*  /t/index.html  200', '/ar/admin/events/*  /admin/events/index.html  200'] : ['/ar  /  302', '/ar/*  /:splat  302']),
+  '/ideas/*  /ideas/index.html  200', '/account/*  /account/index.html  200', '/t/*  /t/index.html  200', '/admin/events/*  /admin/events/index.html  200', '',
 ].join('\n'));
 /* 404: the site's own header and footer around one bilingual message (Netlify serves this file for any unknown address) */
 {
@@ -330,6 +310,7 @@ fs.writeFileSync(path.join(DIST, '_redirects'), [
   $('[aria-current]').removeAttr('aria-current');
   $('.lang a').each((i, el) => { $(el).attr('href', $(el).attr('lang') === 'ar' || /^\/ar\//.test($(el).attr('href') || '') ? '/ar/' : '/'); });
   $('main').html(`<div class="page"><section class="band head on-green"><div class="head-img"><img src="/assets/photos/oxford-skyline.webp" srcset="/assets/photos/oxford-skyline-960.webp 960w, /assets/photos/oxford-skyline.webp 1920w" sizes="100vw" width="1920" height="915" alt="" style="object-position:20% 60%"></div><div class="wrap"><div class="sec-head"><h1>This page has wandered off</h1><p class="lede">The address may have changed, or the link may be old.</p><p class="lede" lang="ar" dir="rtl">هذه الصفحة غير موجودة. ربما تغيّر العنوان أو أن الرابط قديم.</p><p class="cta-row"><a class="btn btn-w" href="/">Back to the home page</a><a class="btn btn-s" href="/ar/" lang="ar">الصفحة الرئيسية</a></p></div></div></section></div>`);
+  if (!ARABIC) englishOnly($);
   fs.writeFileSync(path.join(DIST, '404.html'), $.html());
 }
 /* Cache-busting: every page asks for /js/x.js?v=<content hash> and /css/x.css?v=<hash>, so a new deploy

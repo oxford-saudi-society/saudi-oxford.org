@@ -3,6 +3,7 @@
     "en": "Oxford Saudi Society",
     "ar": "الجمعية السعودية في أكسفورد"
   },
+  "arabic": false,
   "domain": "https://www.saudi-oxford.org",
   "email": "hello@saudi-oxford.org",
   "resendFrom": "hello@oxsss.org",

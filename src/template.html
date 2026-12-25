@@ -73,7 +73,7 @@
       <div class="place"><span aria-hidden="true" data-ar="أكسفورد">Oxford</span><span aria-hidden="true" data-ar="الرياض">Riyadh</span><button type="button" id="hold" aria-pressed="false" aria-label="Pause the changing picture" data-ar-aria="إيقاف تبدّل الصورة"></button></div>
     </div>
     <div class="open-bar">
-      <p class="flags"><img src="/assets/flags/sa.svg" width="51" height="34" alt="Flag of Saudi Arabia" data-ar-alt="علم المملكة العربية السعودية"><img src="/assets/flags/gb.svg" width="57" height="34" alt="Flag of the United Kingdom" data-ar-alt="علم المملكة المتحدة"></p>
+      <p class="flags"><img src="/assets/flags/sa-gb.svg" width="72" height="40" alt="The flags of Saudi Arabia and the United Kingdom, joined as one" data-ar-alt="علما المملكة العربية السعودية والمملكة المتحدة في علم واحد"></p>
       <div class="next">
         <span class="next-k" data-ar="القادم:">Next:</span> <h2 class="strip-big" id="next-title"><span class="ph">[Event name]</span></h2>
         <p><span id="next-sub"><span class="ph">[Date and time] · [Venue]</span></span><span id="next-count" hidden></span></p>
@@ -155,8 +155,8 @@
   <section class="band credits">
     <div class="wrap">
       <div class="sec-row"><h2 class="big-h" data-ar="القائمون على الجمعية">The people behind it</h2><a class="more" href="#about" data-ar="تعرّف على اللجنة">Meet the committee</a></div>
-      <dl class="roll" id="home-people"></dl>
-      <p class="flags big"><img src="/assets/flags/sa.svg" width="84" height="56" alt="Flag of Saudi Arabia" data-ar-alt="علم المملكة العربية السعودية"><img src="/assets/flags/gb.svg" width="93" height="56" alt="Flag of the United Kingdom" data-ar-alt="علم المملكة المتحدة"></p>
+      <div id="home-people"></div>
+      <p class="flags big"><img src="/assets/flags/sa-gb.svg" width="115" height="64" alt="The flags of Saudi Arabia and the United Kingdom, joined as one" data-ar-alt="علما المملكة العربية السعودية والمملكة المتحدة في علم واحد"></p>
       <p class="thanks" data-ar="وكل عضو كان معنا منذ عام <span class='ph' data-setting='founded'>[السنة]</span>.">And every member since <span class="ph" data-setting="founded">[year]</span>.</p>
     </div>
   </section>
@@ -620,30 +620,23 @@
     <div class="wrap">
       <div class="sec-head">
         <h1 data-ar="تعرّفوا على بعضكم">Find each other</h1>
-        <p class="lede" data-ar="دليل عام لأعضاء مجتمعنا الذين اختاروا الظهور فيه: طلبة أكسفورد الحاليون، والخريجون، والسعوديون العاملون في أكسفورد، وطلبة أكسفورد بروكس — ليعرض كلٌّ منهم عمله واهتماماته ويتواصل الآخرون معه.">A public directory of the people in our community who have chosen to be in it: current Oxford students, alumni, Saudis working in Oxford, and Oxford Brookes students — each showing their work and interests so others can get in touch.</p>
+        <p class="lede" data-ar="طلبة أكسفورد الحاليون وخريجوها ممن اختاروا الظهور هنا، مع تخصصاتهم وروابط حساباتهم في لينكدإن.">Current students and alumni who have chosen to be listed, with what they study and a way to connect on LinkedIn.</p>
       </div>
     </div>
     <div class="head-img"><img src="/assets/photos/jeddah-majlis.webp" srcset="/assets/photos/jeddah-majlis-960.webp 960w, /assets/photos/jeddah-majlis.webp 1920w" sizes="100vw" width="1920" height="1447" alt="" style="object-position:50% 60%"></div>
   </section>
 
-  <section class="band">
+  <section class="band dir-band">
     <div class="wrap">
-      <div class="dir-tools" id="dir-tools">
-        <div class="chips" id="dir-filters" role="tablist" aria-label="Filter" data-ar-aria="تصفية">
-          <button type="button" class="chip on" data-g="all"><span data-ar="الكل">All</span> <span class="cnt" data-cnt="all"></span></button>
-          <button type="button" class="chip" data-g="student"><span data-ar="طلبة حاليون">Current students</span> <span class="cnt" data-cnt="student"></span></button>
-          <button type="button" class="chip" data-g="alumni"><span data-ar="خريجون">Alumni</span> <span class="cnt" data-cnt="alumni"></span></button>
-          <button type="button" class="chip" data-g="associate"><span data-ar="يعملون في أكسفورد">Working in Oxford</span> <span class="cnt" data-cnt="associate"></span></button>
-          <button type="button" class="chip" data-g="brookes"><span data-ar="أكسفورد بروكس">Oxford Brookes</span> <span class="cnt" data-cnt="brookes"></span></button>
-        </div>
-        <div class="f dir-search">
-          <label class="lbl" for="dir-q"><span data-ar="بحث">Search</span></label>
-          <input id="dir-q" type="text" placeholder="Search by name, field or college" data-ar-ph="ابحث بالاسم أو التخصص أو الكلية" autocomplete="off">
-        </div>
+      <div class="f dir-search" id="dir-tools" hidden>
+        <label class="lbl" for="dir-q"><span data-ar="بحث">Search</span></label>
+        <input id="dir-q" type="text" placeholder="Search by name or degree" data-ar-ph="ابحث بالاسم أو الدرجة العلمية" autocomplete="off">
+        <p id="dir-empty" class="small" aria-live="polite" hidden></p>
       </div>
-      <div id="dir-grid" class="dir-grid" aria-live="polite"></div>
-      <div id="dir-ph"></div>
-      <p id="dir-empty" class="dir-empty" hidden></p>
+      <h2 class="wide-h" id="students" data-ar="الطلبة الحاليون">Current students</h2>
+      <ul class="dir-grid" id="dir-student"></ul>
+      <h2 class="wide-h" id="alumni" data-ar="الخريجون">Alumni</h2>
+      <ul class="dir-grid" id="dir-alumni"></ul>
       <p class="small after" data-ar="للانضمام إلى الدليل أو تحديث بياناتك، راسل اللجنة على <a class='ph' data-setting='email-link' href='#'>[hello@address]</a> وستضيفك خلال أيام قليلة.">To be listed, or to update your entry, email the committee at <a class="ph" data-setting="email-link" href="#">[hello@address]</a> and we will add you within a few days.</p>
     </div>
   </section>
@@ -652,8 +645,8 @@
     <div class="wrap">
       <h2 class="wide-h" data-ar="كيف تظهر في الدليل">How to be listed</h2>
       <ol class="values three">
-        <li><h3 data-ar="راسلنا">Write to us</h3><p data-ar="أرسل اسمك وكليتك أو جهة عملك، وسطراً عمّا تعمل عليه.">Send your name, your college or workplace, and a line about what you work on.</p></li>
-        <li><h3 data-ar="اختر ما يظهر">Choose what shows</h3><p data-ar="أنت تقرّر إن كنت تودّ إضافة صورة أو رابط لينكدإن أو وسيلة تواصل. لا ننشر شيئاً دون موافقتك.">You decide whether to add a photo, LinkedIn or a way to reach you. Nothing goes up without your consent.</p></li>
+        <li><h3 data-ar="راسلنا">Write to us</h3><p data-ar="أرسل اسمك ودرجتك العلمية ورابط حسابك في لينكدإن، واذكر إن كنت طالباً حالياً أو خريجاً.">Send your name, your degree and your LinkedIn link, and say whether you are a current student or an alumnus.</p></li>
+        <li><h3 data-ar="اختر ما يظهر">Choose what shows</h3><p data-ar="رابط لينكدإن اختياري، ولا ننشر شيئاً دون موافقتك.">The LinkedIn link is optional, and nothing goes up without your consent.</p></li>
         <li><h3 data-ar="غيّره متى شئت">Change it any time</h3><p data-ar="اطلب تعديل ملفك أو إزالته في أي وقت.">Ask us to edit or remove your entry whenever you like.</p></li>
       </ol>
       <p class="cta-row"><a class="btn btn-p" data-mail="directory" href="#contact" data-ar="اطلب إضافتك">Ask to be listed</a><a class="btn btn-s" href="#join" data-ar="انضم إلى الجمعية">Join the Society</a></p>
@@ -753,7 +746,7 @@
       <h2 data-ar="إثبات الجنسية للعضوية المجانية">Proof of nationality for free membership</h2>
       <p data-ar="عضوية السعوديين في أكسفورد مجانية للسعوديين الذين تربطهم بأكسفورد صلة دراسية أو سريرية أو بحثية أو مهنية، لذلك قد يراسلك أمين سر مجلس إدارة الجمعية بعد تقديم طلبك ليطلب مستنداً واحداً — صفحة الصورة في جواز السفر، أو الهوية الوطنية، أو تأكيد الابتعاث — للتحقق من الأهلية فقط. يصلك الطلب من عنوان بريد ينتهي بـ ‎@saudi-oxford.org‎، فأرسل المستند بالرد على تلك الرسالة فقط، ولا ترسله قبل أن يُطلب منك. لا يطّلع عليه سوى أعضاء اللجنة المكلّفين بالتحقق، وتُحذف الرسالة ومرفقها فور اكتمال التحقق. نحتفظ بنتيجة التحقق فقط، ولا نحتفظ بالمستند ولا برقمه.">The Saudi Oxford Community Membership is free for Saudi nationals with an educational, clinical, research or professional connection to Oxford, so after you apply the committee’s secretary may email you to ask for one document — the photo page of a passport, a national ID or a scholarship confirmation — purely to check eligibility. The request comes from an address ending in @saudi-oxford.org; send the document only in reply to that email, and never before you are asked. Only the committee members who carry out the check see it, and the email and its attachment are deleted as soon as the check is done. We keep only the result of the check — never the document or its number.</p>
       <h2 data-ar="دليل المجتمع">The community directory</h2>
-      <p data-ar="الظهور في دليل المجتمع اختياري بالكامل، وتضيف اللجنة كل ملف بموافقة صاحبه الصريحة. كل ما يظهر في الملف — الاسم والنبذة والصورة وأي بريد أو رقم — يُنشر علناً على هذا الموقع، ويمكنك طلب تعديله أو حذفه في أي وقت بمراسلتنا.">Appearing in the community directory is entirely optional, and the committee adds each profile only with that person's explicit consent. Everything shown in a profile — name, bio, photo and any email or number — is published openly on this site, and you can ask for it to be changed or removed at any time by emailing us.</p>
+      <p data-ar="الظهور في دليل المجتمع اختياري بالكامل، وتضيف اللجنة كل ملف بموافقة صاحبه الصريحة. كل ما يظهر في الملف — الاسم والدرجة العلمية ورابط لينكدإن — يُنشر علناً على هذا الموقع، ويمكنك طلب تعديله أو حذفه في أي وقت بمراسلتنا.">Appearing in the community directory is entirely optional, and the committee adds each profile only with that person's explicit consent. Everything shown in a profile — name, degree and LinkedIn link — is published openly on this site, and you can ask for it to be changed or removed at any time by emailing us.</p>
       <h2 data-ar="لوحة الأفكار">The ideas board</h2>
       <p data-ar="تُدار لوحة الأفكار عبر خدمة Canny، وهي مزوّد مستقل. للنشر أو التصويت أو التعليق تسجّل الدخول لدى Canny (بحساب جوجل أو بالبريد الإلكتروني)، فيعالج Canny اسمك وبريدك وما تكتبه وفق سياسة الخصوصية الخاصة به. القراءة لا تتطلب تسجيل دخول. ترى اللجنة أسماء المشاركين وبريدهم داخل Canny لإدارة اللوحة فقط.">The ideas board is run on Canny, an independent provider. To post, vote or comment you sign in with Canny (Google or email), and Canny processes your name, email and what you write under its own privacy policy. Reading needs no sign-in. The committee sees contributors' names and emails inside Canny only to run the board.</p>
       <h2 data-ar="لماذا نستخدمها والأساس القانوني">Why we use it, and our lawful bases</h2>
