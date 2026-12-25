@@ -1,7 +1,8 @@
 /* Shared helpers for the account, ticket and committee-desk apps. Sets window.OSS. */
 (function () {
   'use strict';
-  var ar = /^\/ar(\/|$)/.test(location.pathname) || new URLSearchParams(location.search).get('lang') === 'ar';
+  var multi = document.documentElement.getAttribute('data-langs') !== 'en'; // the build marks an English-only site
+  var ar = multi && (/^\/ar(\/|$)/.test(location.pathname) || new URLSearchParams(location.search).get('lang') === 'ar');
   var lang = ar ? 'ar' : 'en';
   document.documentElement.lang = lang; document.documentElement.dir = ar ? 'rtl' : 'ltr';
   var TZ = 'Europe/London', LOCALE = { en: 'en-GB', ar: 'ar-SA-u-ca-gregory-nu-arab' };
@@ -30,9 +31,9 @@
   function header(active) {
     var C = { en: { events: 'Events', account: 'My account', desk: 'Committee desk', home: 'Home', toggle: 'ع', toggleAria: 'العربية' }, ar: { events: 'الفعاليات', account: 'حسابي', desk: 'مكتب اللجنة', home: 'الرئيسية', toggle: 'EN', toggleAria: 'English' } }[lang];
     var other = ar ? location.pathname.replace(/^\/ar/, '') || '/' : '/ar' + location.pathname;
-    return '<header class="site"><div class="wrap bar"><a class="brand" href="' + base + '/"><img src="/assets/seal-880.webp" alt=""><span><span class="bn">' + (ar ? 'الجمعية السعودية' : 'Oxford Saudi Society') + '</span><br><span class="bs">' + (ar ? 'مجتمع طلابي في أكسفورد' : 'A student community in Oxford') + '</span></span></a>' +
+    return '<header class="site"><div class="wrap bar"><a class="brand" href="' + base + '/"><img src="/assets/seal-200.webp" alt=""><span><span class="bn">' + (ar ? 'الجمعية السعودية' : 'Oxford Saudi Society') + '</span><br><span class="bs">' + (ar ? 'مجتمع طلابي في أكسفورد' : 'A student community in Oxford') + '</span></span></a>' +
       '<nav class="main" aria-label="Primary"><a href="' + base + '/"' + (active === 'home' ? ' class="on" aria-current="page"' : '') + '><span>' + C.home + '</span></a><a href="' + base + '/events/"' + (active === 'events' ? ' class="on" aria-current="page"' : '') + '><span>' + C.events + '</span></a><a href="' + base + '/account/"' + (active === 'account' ? ' class="on" aria-current="page"' : '') + '><span>' + C.account + '</span></a>' + (active === 'desk' ? '<a href="' + base + '/admin/events/" class="on" aria-current="page"><span>' + C.desk + '</span></a>' : '') + '</nav>' +
-      '<div class="lang" role="group" aria-label="Language"><a id="en" lang="en"' + (ar ? ' href="' + esc(other + location.search) + '"' : ' class="on" href="' + esc(location.pathname + location.search) + '" aria-current="true"') + '>EN</a><a id="ar" lang="ar"' + (ar ? ' class="on" href="' + esc(location.pathname + location.search) + '" aria-current="true"' : ' href="' + esc(other + location.search) + '"') + '>ع</a></div></div></header>';
+      (!multi ? '' : '<div class="lang" role="group" aria-label="Language"><a id="en" lang="en"' + (ar ? ' href="' + esc(other + location.search) + '"' : ' class="on" href="' + esc(location.pathname + location.search) + '" aria-current="true"') + '>EN</a><a id="ar" lang="ar"' + (ar ? ' class="on" href="' + esc(location.pathname + location.search) + '" aria-current="true"' : ' href="' + esc(other + location.search) + '"') + '>ع</a></div>') + '</div></header>';
   }
   function confirmDialog(title, text, okLabel) {
     return new Promise(function (resolve) {
@@ -45,5 +46,5 @@
       d.showModal();
     });
   }
-  window.OSS = { lang: lang, ar: ar, base: base, $: $, esc: esc, L: L, fmtLong: fmtLong, fmtShort: fmtShort, fmtTime: fmtTime, fmtRange: fmtRange, fmtStamp: fmtStamp, num: num, toLocalInput: toLocalInput, api: api, t: t, header: header, confirm: confirmDialog };
+  window.OSS = { multi: multi, lang: lang, ar: ar, base: base, $: $, esc: esc, L: L, fmtLong: fmtLong, fmtShort: fmtShort, fmtTime: fmtTime, fmtRange: fmtRange, fmtStamp: fmtStamp, num: num, toLocalInput: toLocalInput, api: api, t: t, header: header, confirm: confirmDialog };
 })();

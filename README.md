@@ -2,13 +2,13 @@
 
 This folder **is** the website. Every page, name, event and setting lives here, in plain files, with a full history of changes. Nothing about the site depends on any one person or any one computer.
 
-- Live site: https://www.saudi-oxford.org (English) · https://www.saudi-oxford.org/ar/ (Arabic) (also https://saudi-oxford.netlify.app; the society's other domains forward here). Society email is on @saudi-oxford.org. Automatic emails are still sent from hello@oxsss.org, the address verified with Resend, until saudi-oxford.org is verified there; replies go to hello@saudi-oxford.org.
+- Live site: https://www.saudi-oxford.org (English; the Arabic version is stored but switched off, see *Arabic* below) (also https://saudi-oxford.netlify.app; the society's other domains forward here). Society email is on @saudi-oxford.org. Automatic emails are still sent from hello@oxsss.org, the address verified with Resend, until saudi-oxford.org is verified there; replies go to hello@saudi-oxford.org.
 - Committee desk (membership & events, sign-in by email link): https://www.saudi-oxford.org/admin/events/ · Website editor (page content, sign-in with GitHub): https://www.saudi-oxford.org/admin/
 - Hosting, functions and database: Netlify · Content storage: GitHub · Email sending: Resend · Mailboxes: Google Workspace · Ideas board: Canny
 
 ## How it works, in one paragraph
 
-The site is a *static* site: a small program (`build/build.js`) reads the content files in `src/content/` and the page template in `src/template.html`, and writes finished web pages into `dist/` — one page per section, in English and in Arabic. Netlify runs that program automatically every time something in this repository changes, and serves the result worldwide with HTTPS. The committee never touches the program; they edit content through the desk at `/admin/`, which saves into `src/content/` behind the scenes, which triggers a rebuild, which updates the live site about a minute later.
+The site is a *static* site: a small program (`build/build.js`) reads the content files in `src/content/` and the page template in `src/template.html`, and writes finished web pages into `dist/` — one page per section, in English. Netlify runs that program automatically every time something in this repository changes, and serves the result worldwide with HTTPS. The committee never touches the program; they edit content through the desk at `/admin/`, which saves into `src/content/` behind the scenes, which triggers a rebuild, which updates the live site about a minute later.
 
 ## What lives where
 
@@ -17,7 +17,10 @@ src/content/settings.json      fees, payment links, bank details, email, social 
 src/content/events/*.json      one file per event (titles, copy, artwork, proposed date and venue)
 src/content/venues.json        the venues events can use
 src/content/faq.json           the FAQ: sections → questions (EN + AR) with official reference links; edited in the desk under FAQ
-src/assets/events/             event artwork (web 1080px + thumbs 440px)
+src/assets/photos/             real photographs used across the site (1920 px + 960 px; events/ holds square crops, 1080 + 440 px).
+                               Photographers and licences: src/content/photo-credits.json → /photo-credits/. Add a line there for every photo added.
+src/assets/flags/              sa-gb.svg is the joined flag icon on the home page; the Saudi inscription and sword stay whole and upright. sa.svg and gb.svg are its sources
+src/assets/events/             the earlier event posters supplied by the committee (kept, no longer shown)
 netlify/functions/api.mjs      the events API (/api/*): interest, bookings, tickets, check-in, committee desk
 netlify/functions/jobs.mjs     every 10 minutes: send queued email, expire waitlist offers, reminders, data-retention deletions
 netlify/lib/                   the API's code (database, auth, mail templates, events logic, desk operations)
@@ -29,19 +32,23 @@ docs/EVENTS_OPERATIONS.md      how the events system works and how the committee
 src/content/people/*.json      one file per community-directory profile (photos in src/assets/people/)
 src/content/committees/*.json  one file per committee year (2025-26.json, 2024-25.json …); "current": true marks the sitting committee
 src/content/roles.json         the list of committee roles (rarely changes)
+src/content/gallery.json       event photos (photos in src/assets/gallery/); the Photos page appears once there is one
+src/content/partners.json      partner names, logos and links (logos in src/assets/partners/)
+src/content/welcome.json       the President's welcome; shown only when "approved" is true
 src/template.html              the page design and all fixed wording (English + Arabic side by side)
-src/css/site.css               the look (dark liquid-glass design, brand colours and type)
-src/js/site.js                 the join form, the directory filter, the menu
+src/css/site.css               the look ("one evening in Oxford": night background, one lamplight accent, Aref Ruqaa titles, Sofia Sans and IBM Plex Sans Arabic for reading; events.css, faq.css and apps.css build on it)
+src/js/site.js                 the join form, the directory filter, the menu, the home page motion
 src/assets/                    seal, share image, favicons, directory photos
 admin/                         the committee desk (Decap CMS) and its configuration
 build/build.js                 turns src/ into dist/
+build/sections.js              the photo, partner, welcome, guide and "What's on" blocks
 build/check.js                 checks the built site (links, translations, forms) — run before launch changes
 netlify.toml                   tells Netlify how to build
 ```
 
 ## Editing content (committee)
 
-Go to **https://www.saudi-oxford.org/admin/** and sign in with GitHub. You see four sections:
+Go to **https://www.saudi-oxford.org/admin/** and sign in with GitHub. The main sections are:
 
 | Section | What it changes | Typical job |
 |---|---|---|
@@ -49,8 +56,15 @@ Go to **https://www.saudi-oxford.org/admin/** and sign in with GitHub. You see f
 | **Events** | the Events page and the "Next event" box on the home page | each term: add the programme, set *Order*, untick *Published* when it's over |
 | **Community directory** | public profiles | add a person **only with their consent** (tick the consent box); upload a square photo |
 | **Committees** | the About page grid and the Committees history page | each new year: *New committee year* → term `2027–28` → tick *This is the current committee* → add names |
+| **Photos, partners & welcome** | the Photos page, partner logos, the President's welcome | after an event: add photos, **only with consent** |
 
-Click **Publish** in the desk; the live site updates within about a minute. Everything is written in both languages — fill in the Arabic fields too.
+### Blocks that wait for content
+
+Photos, partner logos and the President's welcome stay off the public site until they are filled in, so visitors never see an empty box. `npm run preview` and the review link on a pull request show them as labelled placeholders; `npm run preview:launch` shows exactly what visitors will see.
+
+Click **Publish** in the desk; the live site updates within about a minute. The site is English only for now, so the Arabic fields are optional and are not shown.
+
+**Arabic.** Every translation is still in the project. *Settings → Show the Arabic version* (`"arabic": true` in `src/content/settings.json`) brings back the /ar/ pages, the language buttons and the Arabic lines. While it is off, old /ar/ addresses open the English page. The bilingual tests need `ARABIC=1 npm run build` first; `qa/english-only.js` tests the English-only build.
 
 To give a new committee member access: add them as a collaborator on the GitHub repository (Settings → Collaborators) with *Write* access. Remove them when they leave the committee.
 
@@ -89,6 +103,7 @@ The form on `/join/` sends to the Society's own membership system (`/api/members
 
 ```
 npm install
+npm run preview   # the site on http://localhost:3000, refreshed on every save
 npm run build     # writes dist/
 npm run check     # verifies links, translations, forms
 ```

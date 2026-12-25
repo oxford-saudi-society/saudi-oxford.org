@@ -1,57 +1,57 @@
 {
- "id": "oss-007",
- "slug": "eid-al-adha-celebration",
- "order": 7,
- "title": {
-  "en": "Eid al-Adha Celebration",
-  "ar": "العيد يجمعنا — معايدة عيد الأضحى المبارك"
- },
- "description": {
-  "en": "An Eid al-Adha community celebration to exchange greetings and enjoy traditional Saudi hospitality. The date remains provisional pending the adopted lunar-calendar announcement.",
-  "ar": "معايدة عيد الأضحى المبارك، نجتمع فيها لتبادل التهاني والاحتفاء بالعيد في أجواء أسرية واجتماعية. الموعد المقترح قابل للتعديل بحسب الإعلان المعتمد."
- },
- "agenda": {
-  "en": [
-   "Eid greetings",
-   "shared community programme",
-   "hospitality."
-  ],
-  "ar": [
-   "تبادل التهاني",
-   "برنامج اجتماعي",
-   "ضيافة العيد."
-  ]
- },
- "category": "religion",
- "startLocal": "2027-05-17T18:00:00",
- "endLocal": "2027-05-17T21:00:00",
- "timezone": "Europe/London",
- "venueKey": "noa-main-hall",
- "audience": "public",
- "price": {
-  "status": "free",
-  "currency": "GBP",
-  "amountMinor": 0
- },
- "bookingRequired": true,
- "registrationMode": "interest_only",
- "eventStatus": "proposed",
- "visibility": "published_as_proposal",
- "capacity": null,
- "waitlistEnabled": false,
- "dateNotice": {
-  "en": "Date and venue are provisional and not yet confirmed.",
-  "ar": "التاريخ والمكان مبدئيان ولم يُؤكَّدا بعد."
- },
- "image": {
-  "web": "/assets/events/web/event-07-eid-al-adha-celebration.webp",
-  "thumb": "/assets/events/thumbs/event-07-eid-al-adha-celebration.webp",
-  "alt": {
-   "en": "Event artwork: Eid al-Adha Celebration.",
-   "ar": "صورة فعالية: العيد يجمعنا — معايدة عيد الأضحى المبارك."
+  "id": "oss-007",
+  "slug": "eid-al-adha-celebration",
+  "order": 7,
+  "title": {
+    "en": "Eid al-Adha Celebration",
+    "ar": "العيد يجمعنا — معايدة عيد الأضحى المبارك"
   },
-  "credit": "Event artwork supplied by the committee.",
-  "approved": true
- },
- "published": true
+  "description": {
+    "en": "Celebrate Eid al-Adha with greetings and traditional Saudi hospitality. The date may move once Eid is officially announced.",
+    "ar": "نجتمع لتبادل التهاني والاحتفاء بعيد الأضحى المبارك في أجواء أسرية وضيافة سعودية. قد يتغيّر الموعد بحسب الإعلان الرسمي عن العيد."
+  },
+  "agenda": {
+    "en": [
+      "Eid greetings",
+      "Activities for everyone",
+      "Saudi hospitality"
+    ],
+    "ar": [
+      "تبادل التهاني",
+      "برنامج اجتماعي",
+      "ضيافة العيد"
+    ]
+  },
+  "category": "religion",
+  "startLocal": "2027-05-17T18:00:00",
+  "endLocal": "2027-05-17T21:00:00",
+  "timezone": "Europe/London",
+  "venueKey": "noa-main-hall",
+  "audience": "public",
+  "price": {
+    "status": "free",
+    "currency": "GBP",
+    "amountMinor": 0
+  },
+  "bookingRequired": true,
+  "registrationMode": "interest_only",
+  "eventStatus": "proposed",
+  "visibility": "published_as_proposal",
+  "capacity": null,
+  "waitlistEnabled": false,
+  "dateNotice": {
+    "en": "Date and venue are provisional and not yet confirmed.",
+    "ar": "التاريخ والمكان مبدئيان ولم يُؤكَّدا بعد."
+  },
+  "image": {
+    "web": "/assets/photos/events/jeddah-rawashin.webp",
+    "thumb": "/assets/photos/events/jeddah-rawashin-440.webp",
+    "alt": {
+      "en": "Carved wooden windows in Historic Jeddah.",
+      "ar": "رواشين جدة التاريخية."
+    },
+    "credit": "xiquinhosilva, CC BY 4.0",
+    "approved": true
+  },
+  "published": true
 }

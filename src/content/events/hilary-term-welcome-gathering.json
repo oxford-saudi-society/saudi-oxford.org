@@ -1,57 +1,57 @@
 {
- "id": "oss-002",
- "slug": "hilary-term-welcome-gathering",
- "order": 2,
- "title": {
-  "en": "Hilary Term Welcome Gathering",
-  "ar": "اللقاء الترحيبي ببداية فصل هيلاري"
- },
- "description": {
-  "en": "A friendly start to Hilary Term, connecting current students and new friends and introducing the society’s term activities.",
-  "ar": "لقاء تعارفي بمناسبة بداية فصل هيلاري، يجمع الطلبة والأصدقاء ويستعرض أبرز أنشطة الجمعية لهذا الفصل."
- },
- "agenda": {
-  "en": [
-   "Meet and greet",
-   "term preview",
-   "informal networking."
-  ],
-  "ar": [
-   "التعارف",
-   "استعراض فعاليات الفصل",
-   "تواصل بين الحضور."
-  ]
- },
- "category": "community",
- "startLocal": "2027-01-20T18:30:00",
- "endLocal": "2027-01-20T20:30:00",
- "timezone": "Europe/London",
- "venueKey": "noa-annexe",
- "audience": "public",
- "price": {
-  "status": "free",
-  "currency": "GBP",
-  "amountMinor": 0
- },
- "bookingRequired": true,
- "registrationMode": "interest_only",
- "eventStatus": "proposed",
- "visibility": "published_as_proposal",
- "capacity": null,
- "waitlistEnabled": false,
- "dateNotice": {
-  "en": "Date and venue are provisional and not yet confirmed.",
-  "ar": "التاريخ والمكان مبدئيان ولم يُؤكَّدا بعد."
- },
- "image": {
-  "web": "/assets/events/web/event-02-hilary-term-welcome-gathering.webp",
-  "thumb": "/assets/events/thumbs/event-02-hilary-term-welcome-gathering.webp",
-  "alt": {
-   "en": "Event artwork: Hilary Term Welcome Gathering.",
-   "ar": "صورة فعالية: اللقاء الترحيبي ببداية فصل هيلاري."
+  "id": "oss-002",
+  "slug": "hilary-term-welcome-gathering",
+  "order": 2,
+  "title": {
+    "en": "Hilary Term Welcome Gathering",
+    "ar": "اللقاء الترحيبي ببداية فصل هيلاري"
   },
-  "credit": "Event artwork supplied by the committee.",
-  "approved": true
- },
- "published": true
+  "description": {
+    "en": "Start Hilary Term with coffee, dates and good company. Meet current students and new friends, and hear what the Society has planned for the term.",
+    "ar": "نبدأ فصل هيلاري بقهوة سعودية وتمر ورفقة طيبة. لقاء يجمع الطلبة والأصدقاء، ونستعرض فيه أبرز أنشطة الجمعية لهذا الفصل."
+  },
+  "agenda": {
+    "en": [
+      "Meet and greet",
+      "A look at the term ahead",
+      "Coffee and conversation"
+    ],
+    "ar": [
+      "التعارف",
+      "استعراض فعاليات الفصل",
+      "قهوة وحوار"
+    ]
+  },
+  "category": "community",
+  "startLocal": "2027-01-20T18:30:00",
+  "endLocal": "2027-01-20T20:30:00",
+  "timezone": "Europe/London",
+  "venueKey": "noa-annexe",
+  "audience": "public",
+  "price": {
+    "status": "free",
+    "currency": "GBP",
+    "amountMinor": 0
+  },
+  "bookingRequired": true,
+  "registrationMode": "interest_only",
+  "eventStatus": "proposed",
+  "visibility": "published_as_proposal",
+  "capacity": null,
+  "waitlistEnabled": false,
+  "dateNotice": {
+    "en": "Date and venue are provisional and not yet confirmed.",
+    "ar": "التاريخ والمكان مبدئيان ولم يُؤكَّدا بعد."
+  },
+  "image": {
+    "web": "/assets/photos/events/all-souls-snow.webp",
+    "thumb": "/assets/photos/events/all-souls-snow-440.webp",
+    "alt": {
+      "en": "All Souls College and Radcliffe Square in snow, Oxford.",
+      "ar": "كلية أول سولز وساحة رادكليف تحت الثلج في أكسفورد."
+    },
+    "credit": "Bill Tyne, CC BY-SA 2.0",
+    "approved": true
+  },
+  "published": true
 }

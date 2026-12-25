@@ -87,8 +87,9 @@ collections:
             widget: "object"
             fields:
               - { label: "Site token (Cloudflare → Web Analytics → Manage site → JS snippet)", name: "cloudflareToken", widget: "string", required: false, hint: "Leave empty to collect nothing" }
-          - { label: "Site name", name: "siteName", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string" } ] }
-          - { label: "Subtitle under the name (header and home page)", name: "subtitle", widget: "object", fields: [ { label: "English", name: "en", widget: "string", default: "A student community in Oxford" }, { label: "Arabic", name: "ar", widget: "string", default: "مجتمع طلابي في أكسفورد" } ] }
+          - { label: "Show the Arabic version of the site", name: "arabic", widget: "boolean", default: false, required: false, hint: "Off: English only. The Arabic wording stays stored." }
+          - { label: "Site name", name: "siteName", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }
+          - { label: "Subtitle under the name (header and home page)", name: "subtitle", widget: "object", fields: [ { label: "English", name: "en", widget: "string", default: "A student community in Oxford" }, { label: "Arabic", name: "ar", widget: "string", required: false, default: "مجتمع طلابي في أكسفورد" } ] }
           - { label: "Domain", name: "domain", widget: "hidden", default: "https://www.saudi-oxford.org" }
 
   - name: "events"
@@ -107,8 +108,8 @@ collections:
       - { label: "Stable ID (never change after publishing, e.g. oss-012)", name: "id", widget: "string", pattern: ["^oss-[0-9]{3}$", "format oss-000"] }
       - { label: "Short name for the link (letters and hyphens)", name: "slug", widget: "string", pattern: ["^[a-z0-9-]+$", "lowercase letters, digits and hyphens only"] }
       - { label: "Order in the programme", name: "order", widget: "number", value_type: "int", default: 99 }
-      - { label: "Title", name: "title", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string" } ] }
-      - { label: "Description", name: "description", widget: "object", fields: [ { label: "English", name: "en", widget: "text" }, { label: "Arabic", name: "ar", widget: "text" } ] }
+      - { label: "Title", name: "title", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }
+      - { label: "Description", name: "description", widget: "object", fields: [ { label: "English", name: "en", widget: "text" }, { label: "Arabic", name: "ar", widget: "text", required: false } ] }
       - { label: "Agenda", name: "agenda", widget: "object", required: false, fields: [ { label: "English (one item per line)", name: "en", widget: "list", required: false }, { label: "Arabic (one item per line)", name: "ar", widget: "list", required: false } ] }
       - { label: "Category", name: "category", widget: "select", options: [ { label: "Community", value: "community" }, { label: "Culture", value: "culture" }, { label: "Culture & religion", value: "culture-religion" }, { label: "Religion", value: "religion" }, { label: "Academic & careers", value: "academic-careers" }, { label: "Sports", value: "sports" } ] }
       - { label: "Start (Oxford local time)", name: "startLocal", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss", date_format: "DD MMM YYYY", time_format: "HH:mm", picker_utc: false }
@@ -129,14 +130,14 @@ collections:
       - { label: "Visibility", name: "visibility", widget: "select", options: [ { label: "Published as a proposal", value: "published_as_proposal" }, { label: "Published", value: "published" }, { label: "Hidden", value: "hidden" } ], default: "published_as_proposal" }
       - { label: "Capacity (leave empty until the venue confirms)", name: "capacity", widget: "number", value_type: "int", required: false }
       - { label: "Waitlist when full", name: "waitlistEnabled", widget: "boolean", default: false }
-      - { label: "Date notice", name: "dateNotice", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string" } ] }
+      - { label: "Date notice", name: "dateNotice", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }
       - label: "Image (square)"
         name: "image"
         widget: "object"
         fields:
           - { label: "Display image (1080×1080 webp under /assets/events/web/)", name: "web", widget: "image", media_folder: "/src/assets/events/web", public_folder: "/assets/events/web" }
           - { label: "Thumbnail (440×440 webp under /assets/events/thumbs/)", name: "thumb", widget: "image", media_folder: "/src/assets/events/thumbs", public_folder: "/assets/events/thumbs" }
-          - { label: "Alt text", name: "alt", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string" } ] }
+          - { label: "Alt text", name: "alt", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }
           - { label: "Credit", name: "credit", widget: "string", required: false }
           - { label: "Review note", name: "reviewNote", widget: "string", required: false }
           - { label: "Artwork approved by the committee", name: "approved", widget: "boolean", default: false }
@@ -151,22 +152,22 @@ collections:
         file: "src/content/faq.json"
         fields:
           - { label: "Last reviewed (YYYY-MM-DD)", name: "updated", widget: "string", hint: "Shown at the foot of the page" }
-          - { label: "Introduction", name: "intro", widget: "object", fields: [ { label: "English", name: "en", widget: "text" }, { label: "Arabic", name: "ar", widget: "text" } ] }
+          - { label: "Introduction", name: "intro", widget: "object", fields: [ { label: "English", name: "en", widget: "text" }, { label: "Arabic", name: "ar", widget: "text", required: false } ] }
           - label: "Sections"
             name: "sections"
             widget: "list"
             summary: "{{fields.title.en}}"
             fields:
               - { label: "Section id (letters, digits, dashes — used in links)", name: "id", widget: "string", pattern: ["^[a-z0-9-]+$", "lower-case letters, digits and dashes only"] }
-              - { label: "Title", name: "title", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string" } ] }
+              - { label: "Title", name: "title", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }
               - label: "Questions"
                 name: "items"
                 widget: "list"
                 summary: "{{fields.q.en}}"
                 fields:
                   - { label: "Question id (letters, digits, dashes — the link people share)", name: "id", widget: "string", pattern: ["^[a-z0-9-]+$", "lower-case letters, digits and dashes only"] }
-                  - { label: "Question", name: "q", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string" } ] }
-                  - { label: "Answer", name: "a", widget: "object", hint: "Plain text. A link is written as [words](https://…) or [words](#ideas) for a site page.", fields: [ { label: "English", name: "en", widget: "text" }, { label: "Arabic", name: "ar", widget: "text" } ] }
+                  - { label: "Question", name: "q", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }
+                  - { label: "Answer", name: "a", widget: "object", hint: "Plain text. A link is written as [words](https://…) or [words](#ideas) for a site page.", fields: [ { label: "English", name: "en", widget: "text" }, { label: "Arabic", name: "ar", widget: "text", required: false } ] }
                   - { label: "Official references", name: "refs", widget: "list", required: false, summary: "{{fields.label}}", fields: [ { label: "Label (e.g. SACB: financial guarantees)", name: "label", widget: "string" }, { label: "Label in Arabic (keep official names as they are)", name: "labelAr", widget: "string", required: false }, { label: "Link (https://…)", name: "url", widget: "string", pattern: ["^https://", "must start with https://"] } ] }
 
   - name: "venues"
@@ -181,7 +182,7 @@ collections:
             widget: "object"
             fields: &venuefields
               - { label: "Key", name: "key", widget: "hidden" }
-              - { label: "Name", name: "name", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string" } ] }
+              - { label: "Name", name: "name", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }
               - { label: "Type", name: "type", widget: "select", options: ["indoor", "outdoor"] }
               - { label: "Booking status", name: "bookingStatus", widget: "select", options: [ { label: "Not requested / unconfirmed", value: "not_requested_or_unconfirmed" }, { label: "Permission not checked", value: "permission_not_checked" }, { label: "Requested", value: "requested" }, { label: "Confirmed", value: "confirmed" } ] }
               - { label: "Official booking page", name: "officialBookingUrl", widget: "string", required: false }
@@ -195,6 +196,7 @@ collections:
   - name: "people"
     label: "Community directory"
     label_singular: "Profile"
+    description: "People listed on the Community page, under Current students or Alumni."
     folder: "src/content/people"
     create: true
     format: "json"
@@ -203,17 +205,9 @@ collections:
     summary: "{{name}} · {{group}}"
     fields:
       - { label: "Full name", name: "name", widget: "string" }
-      - { label: "Name in Arabic", name: "nameAr", widget: "string", required: false }
-      - { label: "Group", name: "group", widget: "select", options: [ { label: "Current University of Oxford student", value: "student" }, { label: "Oxford alumni", value: "alumni" }, { label: "Working in Oxford", value: "associate" }, { label: "Oxford Brookes", value: "brookes" } ] }
-      - { label: "College, department or employer", name: "college", widget: "string", required: false }
-      - { label: "Headline", name: "headline", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }
-      - { label: "Years at Oxford (e.g. 2019–2023)", name: "years", widget: "string", required: false }
-      - { label: "About (up to 400 characters)", name: "bio", widget: "object", fields: [ { label: "English", name: "en", widget: "text", required: false }, { label: "Arabic", name: "ar", widget: "text", required: false } ] }
-      - { label: "Interests / keywords", name: "interests", widget: "list", required: false, allow_add: true, field: { label: "Keyword", name: "keyword", widget: "string" } }
+      - { label: "Section", name: "group", widget: "select", options: [ { label: "Current student", value: "student" }, { label: "Alumni", value: "alumni" } ] }
+      - { label: "Degree (e.g. DPhil in Engineering Science)", name: "degree", widget: "string" }
       - { label: "LinkedIn link", name: "linkedin", widget: "string", required: false }
-      - { label: "Contact emails (up to 2)", name: "emails", widget: "list", required: false, max: 2, field: { label: "Email", name: "email", widget: "string" } }
-      - { label: "WhatsApp numbers (up to 2, with country code)", name: "phones", widget: "list", required: false, max: 2, field: { label: "Number", name: "phone", widget: "string" } }
-      - { label: "Photo (square)", name: "photo", widget: "image", required: false, allow_multiple: false }
       - { label: "Consent to public listing received (email or in writing)", name: "consentPublic", widget: "boolean", default: false, hint: "Do not publish without it." }
       - { label: "Published", name: "published", widget: "boolean", default: true }
 
@@ -240,3 +234,51 @@ collections:
           - { label: "Name", name: "name", widget: "string", required: false }
           - { label: "Name in Arabic", name: "nameAr", widget: "string", required: false }
           - { label: "College", name: "college", widget: "string", required: false }
+          - { label: "Portrait (4:5, at least 800 px wide)", name: "photo", widget: "image", required: false, allow_multiple: false, hint: "With the member's consent. Until there is one, their initials are shown." }
+
+  - name: "pages"
+    label: "Photos, partners & welcome"
+    description: "Each block appears on the site by itself once it is filled in. Until then visitors do not see it."
+    files:
+      - name: "gallery"
+        label: "Photos"
+        file: "src/content/gallery.json"
+        media_folder: "/src/assets/gallery"
+        public_folder: "/assets/gallery"
+        fields:
+          - label: "Photos"
+            name: "photos"
+            widget: "list"
+            summary: "{{fields.caption.en}}"
+            hint: "The Photos page opens with the first photo; the home page shows a block of six once there are six."
+            fields:
+              - { label: "Photo (about 1600 px wide, under 500 KB)", name: "photo", widget: "image", required: false, allow_multiple: false, hint: "Only with the consent of the people in it." }
+              - { label: "Caption", name: "caption", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }
+              - { label: "Shape", name: "shape", widget: "select", required: false, default: "", options: [ { label: "Normal", value: "" }, { label: "Wide", value: "wide" }, { label: "Tall", value: "tall" } ] }
+      - name: "partners"
+        label: "Partners"
+        file: "src/content/partners.json"
+        media_folder: "/src/assets/partners"
+        public_folder: "/assets/partners"
+        fields:
+          - label: "Partners"
+            name: "partners"
+            widget: "list"
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Name", name: "name", widget: "string", required: false }
+              - { label: "Logo (SVG or PNG)", name: "logo", widget: "image", required: false, allow_multiple: false, hint: "Only with the partner's written agreement." }
+              - { label: "Website (https://…)", name: "url", widget: "string", required: false }
+      - name: "welcome"
+        label: "President's welcome"
+        file: "src/content/welcome.json"
+        fields:
+          - label: "Welcome"
+            name: "welcome"
+            widget: "object"
+            fields:
+              - { label: "Approved by the President (shows it on the About page)", name: "approved", widget: "boolean", default: false }
+              - { label: "Text", name: "text", widget: "object", fields: [ { label: "English", name: "en", widget: "text", required: false }, { label: "Arabic", name: "ar", widget: "text", required: false } ] }
+              - { label: "Name", name: "name", widget: "string", required: false }
+              - { label: "Name in Arabic", name: "nameAr", widget: "string", required: false }
+              - { label: "Portrait (4:5)", name: "photo", widget: "image", required: false, allow_multiple: false }

@@ -28,7 +28,7 @@ const link = (to, kind) => { const m = lastMail(to, kind); const r = m && /https
   // Oxford SSO username: Arabic label and placeholder, always optional, 4 letters + 4 digits when given
   let so = await phone.evaluate(() => { const i = document.getElementById('f-sso'), f = i.closest('.f'); return { label: f.querySelector('.lbl span').textContent, ph: i.placeholder, phColor: getComputedStyle(i, '::placeholder').color, inkColor: getComputedStyle(i).color, emptyDir: getComputedStyle(i).direction, required: i.required }; });
   ok(so.label === 'اسم المستخدم الجامعي في أكسفورد (SSO) — اختياري' && so.ph === 'مثال: abcd1234' && so.emptyDir === 'rtl' && !so.required, 'Arabic label and placeholder, shown right-to-left, optional ' + JSON.stringify(so));
-  ok(so.phColor !== so.inkColor && /0\.3\d*\)$/.test(so.phColor), 'placeholder is a subtle grey, lighter than typed text: ' + so.phColor + ' vs ' + so.inkColor);
+  ok(so.phColor !== so.inkColor && (() => { const sum = (c) => c.match(/\d+/g).slice(0, 3).reduce((t, x) => t + Number(x), 0); return sum(so.phColor) < sum(so.inkColor) - 150; })(), 'placeholder is a subtle grey, dimmer than typed text on the dark field: ' + so.phColor + ' vs ' + so.inkColor);
   await centre(phone, '#f-sso');
   await phone.tap('#f-sso'); await phone.keyboard.type('HE rt-12'); await phone.waitForTimeout(100);
   so = await phone.evaluate(() => { const i = document.getElementById('f-sso'); return { v: i.value, dir: getComputedStyle(i).direction, phGone: !i.matches(':placeholder-shown') }; });
@@ -40,7 +40,7 @@ const link = (to, kind) => { const m = lastMail(to, kind); const r = m && /https
   // college field: the suggestions are the page's own list, styled like the field (not the browser's built-in one)
   await centre(phone, '#f-college'); await phone.tap('#f-college'); await phone.waitForTimeout(200); await phone.keyboard.type('hert'); await phone.waitForTimeout(200);
   const cb = await phone.evaluate(() => { const l = document.getElementById('college-list'), i = document.getElementById('f-college'), ls = getComputedStyle(l), is = getComputedStyle(i); return { native: i.hasAttribute('list'), open: !l.hidden, items: Array.from(l.children).map((x) => x.textContent), sameRadius: ls.borderRadius === is.borderRadius, sameFont: ls.fontSize === is.fontSize && ls.fontFamily === is.fontFamily, dark: ls.backgroundColor, sameWidth: Math.abs(l.getBoundingClientRect().width - i.getBoundingClientRect().width) < 1 }; });
-  ok(!cb.native && cb.open && cb.items.length === 1 && cb.items[0] === 'Hertford College' && cb.sameRadius && cb.sameFont && cb.sameWidth && /rgba?\(6, 22, 46/.test(cb.dark), 'college suggestions use the field\'s own style ' + JSON.stringify(cb));
+  ok(!cb.native && cb.open && cb.items.length === 1 && cb.items[0] === 'Hertford College' && cb.sameRadius && cb.sameFont && cb.sameWidth && cb.dark === 'rgb(30, 25, 32)', 'college suggestions use the field\'s own style ' + JSON.stringify(cb));
   await phone.keyboard.press('ArrowDown'); await phone.keyboard.press('Enter'); await phone.waitForTimeout(150);
   ok(await phone.evaluate(() => document.getElementById('f-college').value === 'Hertford College' && document.getElementById('college-list').hidden && !document.getElementById('join-form').hidden), 'a suggestion can be chosen from the keyboard without sending the form');
   await tick(phone, '#f-confirm-saudi'); await tick(phone, '#f-consent'); await centre(phone, '#submit-btn'); await phone.click('#submit-btn'); await phone.waitForTimeout(1500);
@@ -110,7 +110,7 @@ const link = (to, kind) => { const m = lastMail(to, kind); const r = m && /https
   // ── ideas page: one board button, live message, no "pending" text
   await desk.goto(BASE + '/ideas/'); await desk.waitForTimeout(500);
   d = await desk.evaluate(() => ({ btns: Array.from(document.querySelectorAll('a')).filter((x) => /canny\.io/.test(x.href) && x.offsetParent).map((x) => x.textContent.trim()), text: document.getElementById('main').innerText }));
-  ok(d.btns.length === 1 && /Open the ideas board/.test(d.btns[0]) && /The ideas board is live\. Share your ideas, vote and join the discussion\./.test(d.text) && !/as soon as the committee connects it/.test(d.text), 'ideas board: live message and exactly one button ' + JSON.stringify(d.btns));
+  ok(d.btns.length === 1 && /Open the ideas board/.test(d.btns[0]) && /Got an idea\? Put it to the vote\./.test(d.text) && !/as soon as the committee connects it/.test(d.text), 'ideas board: live message and exactly one button ' + JSON.stringify(d.btns));
 
   ok(errors.length === 0, 'no page errors ' + JSON.stringify(errors));
   console.log(n + ' checks, ' + fails + ' failures');

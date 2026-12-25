@@ -6,6 +6,7 @@ const path = require('path');
 const cheerio = require('cheerio');
 const DIST = path.join(__dirname, '..', 'dist');
 
+const ARABIC = fs.existsSync(path.join(DIST, 'ar')); // the Arabic version is optional (settings.arabic)
 const pages = [];
 (function walk(dir) { for (const f of fs.readdirSync(dir)) { const p = path.join(dir, f); if (fs.statSync(p).isDirectory()) walk(p); else if (f === 'index.html' && !p.includes(path.sep + 'admin' + path.sep) && !/[\\/](account|t)[\\/]index\.html$/.test(p)) pages.push(p); } })(DIST); // app shells (/account, /t, /admin) render client-side
 
@@ -30,7 +31,12 @@ for (const page of pages) {
   c(($('html').attr('dir') === 'rtl') === isAr, 'html dir does not match language');
   c($('title').text().trim().length > 0, 'missing <title>');
   c($('link[rel="canonical"]').length === 1, 'missing canonical');
-  c($('link[rel="alternate"][hreflang]').length === 3, 'expected 3 hreflang links');
+  c($('link[rel="alternate"][hreflang]').length === (ARABIC ? 3 : 0), 'wrong number of hreflang links');
+  if (!ARABIC) {
+    c($('.lang').length === 0 && $('[lang="ar"]').length === 0, 'language buttons or Arabic lines left on an English-only page');
+    const $x = cheerio.load($.html()); $x('.faq-a').remove(); // guide answers quote the Arabic button names of the Safir portal
+    c(!/[\u0600-\u06FF]/.test($x.html()), 'Arabic text left on an English-only page: ' + (/.{0,40}[\u0600-\u06FF].{0,40}/.exec($x.html()) || [''])[0]);
+  }
   c($('meta[property="og:image"]').length === 1 && exists($('meta[property="og:image"]').attr('content').replace(/^https?:\/\/[^/]+/, '')), 'og:image missing or not built');
   const ids = new Set(); $('[id]').each((i, el) => ids.add($(el).attr('id')));
   $('a[href]').each((i, el) => {
@@ -67,6 +73,7 @@ for (const page of pages) {
     c($('.evc-img img[alt]').length === 11 && $('.evc-img img').toArray().every((el) => $(el).attr('width') === $(el).attr('height')), 'event cards need square images with alt text');
     c($('#ev-q').length === 1 && $('.ev-chips .chip').length === 4 && $('#ev-clear').length === 1, 'events filters incomplete');
   }
+  if (route === 'community') c($('#dir-student').children().length > 0 && $('#dir-alumni').children().length > 0, 'community needs its Current students and Alumni sections');
   if (route === 'faq') {
     const faqData = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'src/content/faq.json'), 'utf8'));
     const want = faqData.sections.reduce((n, sec) => n + sec.items.length, 0);
@@ -89,8 +96,9 @@ for (const page of pages) {
     c($('form#join-form[data-netlify]').length === 0, 'join form must not also be a Netlify form');
     c($('form#join-form input[name="website"]').length === 1, 'honeypot missing');
   }
-  c($('#en').attr('href') && $('#ar').attr('href') && exists($('#en').attr('href')) && exists($('#ar').attr('href')), 'language switch links broken');
+  if (ARABIC) c($('#en').attr('href') && $('#ar').attr('href') && exists($('#en').attr('href')) && exists($('#ar').attr('href')), 'language switch links broken');
 }
+if (!ARABIC) { checks++; if (!/^\/ar\/\*\s+\/:splat\s+302$/m.test(fs.readFileSync(path.join(DIST, '_redirects'), 'utf8'))) fails.push('_redirects: old Arabic addresses must open the English page'); }
 for (const f of ['sitemap.xml', 'robots.txt', '_redirects', '_headers', 'favicon.ico', 'admin/index.html', 'admin/config.yml']) { checks++; if (!fs.existsSync(path.join(DIST, f))) fails.push(`missing ${f}`); }
 // every page (app shells included) must load scripts/styles by content-versioned URL, matching the file shipped
 (function walk(dir) {

@@ -87,7 +87,7 @@ function tagsOf(e, lang) {
   t.push({ k: bk, text: label(bk, lang) });
   return t;
 }
-const tagsHtml = (e, lang) => `<ul class="tags etags" aria-label="${esc(UI[lang].tagsAria)}">${tagsOf(e, lang).map((t) => `<li data-k="${t.k}">${esc(t.text)}</li>`).join('')}</ul>`;
+const tagsHtml = (e, lang, card) => `<ul class="tags etags" aria-label="${esc(UI[lang].tagsAria)}">${tagsOf(e, lang).filter((t) => !(card && t.k === 'booking_later')).map((t) => `<li data-k="${t.k}">${esc(t.text)}</li>`).join('')}</ul>`;
 
 function statusText(e, lang) {
   if (e.eventStatus === 'cancelled') return UI[lang].cta.cancelled;
@@ -105,11 +105,11 @@ function cardHtml(e, lang, urlFor) {
   return `<article class="evc" data-art="${esc(e.image.web)}" data-slug="${esc(e.slug)}" data-start="${e.start.toISOString()}" data-end="${e.end.toISOString()}" data-month="${T.monthKey(e.start)}" data-cat="${esc(e.category)}" data-aud="${esc(e.audience)}" data-fee="${esc(e.price && e.price.status)}" data-booking="${e.bookingRequired ? '1' : '0'}" data-status="${esc(e.eventStatus)}" data-search="${esc((L(e.title, 'en') + ' ' + L(e.title, 'ar') + ' ' + venueName + ' ' + (e.venue ? L(e.venue.name, otherLang) : '')).toLowerCase())}">
   <div class="evc-img"><img src="${esc(e.image.thumb)}" width="440" height="440" loading="lazy" decoding="async" alt="${esc(L(e.image.alt, lang))}"></div>
   <div class="evc-body">
-    <div class="evc-top"><time class="pill" datetime="${e.start.toISOString()}">${esc(T.fmtPill(e.start, lang))}</time><span class="status s-${esc(e.eventStatus)}" data-status-label>${esc(statusText(e, lang))}</span></div>
+    <div class="evc-top"><time class="pill" datetime="${e.start.toISOString()}">${esc(T.fmtPill(e.start, lang))}</time><span class="status s-${esc(e.eventStatus)}" data-status-label>${esc(e.eventStatus === 'proposed' ? (lang === 'ar' ? 'موعد مبدئي' : 'Provisional date') : statusText(e, lang))}</span></div>
     <h3 class="evc-title">${esc(L(e.title, lang))}</h3>
     <p class="evc-title-alt" lang="${otherLang}" dir="${otherLang === 'ar' ? 'rtl' : 'ltr'}">${esc(L(e.title, otherLang))}</p>
     <p class="evc-meta"><span class="evc-time">${esc(T.fmtRange(e.start, e.end, lang))}</span>${venueName ? `<span class="evc-venue">${esc(venueName)}</span>` : ''}</p>
-    ${tagsHtml(e, lang)}
+    ${tagsHtml(e, lang, true)}
     <a class="btn btn-s evc-cta" href="${href}" aria-label="${esc(u.details)}: ${esc(L(e.title, lang))}">${esc(u.details)}</a>
   </div>
 </article>`;
@@ -124,13 +124,10 @@ function indexHtml(events, lang, urlFor, settings) {
   const cats = [...new Set(events.map((e) => e.category))];
   const chips = [['public', label('public', lang)], ['free', label('free', lang)], ['booking', lang === 'ar' ? 'تتطلب التسجيل' : 'Registration needed'], ['members', label('members', lang)]];
   const hero = `
-  <section class="band tint head ev-head">
+  <section class="band head on-navy ev-head">
     <div class="wrap ev-hero">
       <div class="ev-hero-copy">
-        <p class="eyebrow">${esc(u.eyebrow)}</p>
-        <h2>${esc(u.h1)}</h2>
-        ${u.h1sub ? `<p class="h1-alt" lang="ar" dir="rtl">${esc(u.h1sub)}</p>` : ''}
-        <hr class="gold-rule">
+        <h1>${esc(u.h1)}</h1>
         <p class="lede">${esc(u.lede)}</p>
         <p class="ev-range">${esc(u.range)}</p>
       </div>
@@ -153,9 +150,9 @@ function indexHtml(events, lang, urlFor, settings) {
         <p class="ev-count" id="ev-count" aria-live="polite">${esc(u.nEvents(events.length))}</p>
         <div class="seg" role="group" aria-label="${esc(u.view)}"><button type="button" class="on" data-view="grid" aria-pressed="true">${esc(u.grid)}</button><button type="button" data-view="list" aria-pressed="false">${esc(u.list)}</button></div>
       </div>
-      <h3 class="eyebrow ev-sec" id="ev-up-h">${esc(u.upcoming)}</h3>
+      <h2 class="ev-sec" id="ev-up-h">${esc(u.upcoming)}</h2>
       <div class="ev-grid" id="ev-upcoming" aria-labelledby="ev-up-h">${upcoming.map((e) => cardHtml(e, lang, urlFor)).join('')}</div>
-      <h3 class="eyebrow ev-sec" id="ev-past-h"${past.length ? '' : ' hidden'}>${esc(u.past)}</h3>
+      <h2 class="ev-sec" id="ev-past-h"${past.length ? '' : ' hidden'}>${esc(u.past)}</h2>
       <div class="ev-grid ev-past" id="ev-past" aria-labelledby="ev-past-h"${past.length ? '' : ' hidden'}>${past.map((e) => cardHtml(e, lang, urlFor)).join('')}</div>
       <div class="dir-empty" id="ev-empty" hidden><p>${esc(u.none)}</p><button type="button" class="btn btn-s" id="ev-change">${esc(u.change)}</button></div>
     </div>
@@ -183,7 +180,7 @@ function detailHtml(e, lang, urlFor, settings) {
   const cta = ctaFor(e, lang);
   const venueName = e.venue ? L(e.venue.name, lang) : (lang === 'ar' ? 'يُعلن لاحقًا' : 'To be announced');
   const venueNote = e.venue && e.venue.bookingStatus === 'confirmed' && e.venue.addressVerified ? esc(e.venue.addressVerified) : esc(e.venue && e.venue.type === 'outdoor' ? u.venueOutdoor : u.venueUnconfirmed);
-  const agenda = (e.agenda && e.agenda[lang] && e.agenda[lang].length) ? `<section class="ev-block"><h3>${esc(e.eventStatus === 'confirmed' || e.eventStatus === 'completed' ? u.agenda : u.agendaDraft)}</h3><ol class="ev-agenda">${e.agenda[lang].map((x) => `<li>${esc(x)}</li>`).join('')}</ol></section>` : '';
+  const agenda = (e.agenda && e.agenda[lang] && e.agenda[lang].length) ? `<section class="ev-block"><h2>${esc(e.eventStatus === 'confirmed' || e.eventStatus === 'completed' ? u.agenda : u.agendaDraft)}</h2><ol class="ev-agenda">${e.agenda[lang].map((x) => `<li>${esc(x)}</li>`).join('')}</ol></section>` : '';
   const email = settings.email ? `<a href="mailto:${esc(settings.email)}">${esc(settings.email)}</a>` : `<span class="ph">[hello@address]</span>`;
   const notices = [];
   if (e.eid) notices.push(u.eid);
@@ -192,17 +189,17 @@ function detailHtml(e, lang, urlFor, settings) {
   return `
   <nav class="crumbs" aria-label="${esc(lang === 'ar' ? 'مسار الصفحة' : 'Breadcrumb')}"><a href="${urlFor('home', lang)}">${esc(u.crumbHome)}</a><span>/</span><a href="${urlFor('events', lang)}">${esc(u.crumbEvents)}</a><span>/</span><span aria-current="page">${esc(L(e.title, lang))}</span></nav>
   <div class="ev-detail" data-slug="${esc(e.slug)}" data-status="${esc(e.eventStatus)}" data-mode="${esc(e.registrationMode)}" data-aud="${esc(e.audience)}" data-start="${e.start.toISOString()}" data-end="${e.end.toISOString()}" data-cta="${cta.key}">
-    <figure class="ev-art"><img src="${esc(e.image.web)}" width="1080" height="1080" alt="${esc(L(e.image.alt, lang))}" fetchpriority="high"></figure>
+    <figure class="ev-art"><img src="${esc(e.image.web)}" width="1080" height="1080" alt="${esc(L(e.image.alt, lang))}" fetchpriority="high"><figcaption><a href="${urlFor('photo-credits', lang)}">${lang === 'ar' ? 'الصورة' : 'Photo'}: ${esc(L(e.image.alt, lang).replace(/\.$/, ''))}. <bdi>${esc(e.image.credit)}</bdi></a></figcaption></figure>
     <div class="ev-info">
       <div class="evc-top"><time class="pill" datetime="${e.start.toISOString()}">${esc(T.fmtPill(e.start, lang))}</time></div>
-      <div class="ev-banner s-${esc(e.eventStatus)}" id="ev-banner" role="note"><b data-status-label>${esc(statusText(e, lang))}</b><span class="ev-banner-note" data-proposed-note${e.eventStatus === 'proposed' ? '' : ' hidden'}>${esc(u.proposedNote)}</span></div>
-      <h2 class="ev-title">${esc(L(e.title, lang))}</h2>
+      <h1 class="ev-title">${esc(L(e.title, lang))}</h1>
       <p class="ev-title-alt" lang="${otherLang}" dir="${otherLang === 'ar' ? 'rtl' : 'ltr'}">${esc(L(e.title, otherLang))}</p>
       <dl class="ev-facts">
         <div><dt>${esc(u.date)}</dt><dd data-when>${esc(T.fmtDateLong(e.start, lang))}</dd></div>
         <div><dt>${esc(u.time)}</dt><dd data-time>${esc(T.fmtRange(e.start, e.end, lang))} <small>${esc(lang === 'ar' ? '(بتوقيت أكسفورد)' : '(Oxford time)')}</small></dd></div>
         <div><dt>${esc(u.location)}</dt><dd data-venue>${esc(venueName)}</dd></div>
       </dl>
+      <div class="ev-banner s-${esc(e.eventStatus)}" id="ev-banner" role="note"><b data-status-label>${esc(statusText(e, lang))}</b><span class="ev-banner-note" data-proposed-note${e.eventStatus === 'proposed' ? '' : ' hidden'}>${esc(u.proposedNote)}</span></div>
       ${tagsHtml(e, lang)}
       ${notices.map((n) => `<p class="ev-note">${esc(n)}</p>`).join('')}
       <div class="reg-panel" id="reg-panel" data-cta="${cta.key}">
@@ -216,13 +213,13 @@ function detailHtml(e, lang, urlFor, settings) {
     </div>
   </div>
   <div class="ev-more">
-    <section class="ev-block"><h3>${esc(u.about)}</h3><p>${esc(L(e.description, lang))}</p></section>
+    <section class="ev-block"><h2>${esc(u.about)}</h2><p>${esc(L(e.description, lang))}</p></section>
     ${agenda}
-    <section class="ev-block"><h3>${esc(u.venue)}</h3><p><strong>${esc(venueName)}</strong></p><p>${venueNote}</p></section>
-    <section class="ev-block"><h3>${esc(u.organiser)}</h3><p>${esc(u.organiserText)} ${esc(u.contact)} ${email}</p></section>
-    <section class="ev-block"><h3>${esc(u.access)}</h3><p>${esc(u.accessText)}</p></section>
+    <section class="ev-block"><h2>${esc(u.venue)}</h2><p><strong>${esc(venueName)}</strong></p><p>${venueNote}</p></section>
+    <section class="ev-block"><h2>${esc(u.organiser)}</h2><p>${esc(u.organiserText)} ${esc(u.contact)} ${email}</p></section>
+    <section class="ev-block"><h2>${esc(u.access)}</h2><p>${esc(u.accessText)}</p></section>
   </div>
-  <div class="cta-bar" id="cta-bar" hidden><span class="cta-bar-title">${esc(L(e.title, lang))}</span><button type="button" class="btn btn-p" data-key="${cta.key}">${esc(cta.text)}</button></div>`;
+  <div class="cta-bar" id="cta-bar" hidden><span class="cta-bar-title">${esc(T.fmtPill(e.start, lang))}${e.price && e.price.status === 'free' ? ' · ' + esc(label('free', lang)) : ''}</span><button type="button" class="btn btn-p" data-key="${cta.key}">${esc(cta.text)}</button></div>`;
 }
 
 /* ── static ICS + JSON-LD ────────────────────────────────────────── */
@@ -250,7 +247,7 @@ function nextEvent(events, lang) {
   const now = new Date();
   const e = events.find((x) => x.start > now && ['proposed', 'confirmed'].includes(x.eventStatus));
   if (!e) return null;
-  return { e, title: L(e.title, lang), sub: `${T.fmtDate(e.start, lang)} · ${T.fmtRange(e.start, e.end, lang)}${e.venue ? ' · ' + L(e.venue.name, lang) : ''}${e.eventStatus === 'proposed' ? ' · ' + label('proposed', lang) : ''}` };
+  return { e, title: L(e.title, lang), sub: `${T.fmtDate(e.start, lang)} · ${T.fmtRange(e.start, e.end, lang)}${e.venue ? ' · ' + L(e.venue.name, lang) : ''}` };
 }
 
 module.exports = { loadEvents, indexHtml, detailHtml, icsFor, jsonLd, nextEvent, UI, CATEGORY, tagsOf, L };
