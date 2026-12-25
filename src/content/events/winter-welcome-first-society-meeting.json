@@ -1,57 +1,57 @@
 {
- "id": "oss-001",
- "slug": "winter-welcome-first-society-meeting",
- "order": 1,
- "title": {
-  "en": "Winter Welcome: The First Society Meeting",
-  "ar": "اللقاء التعريفي الأول للجمعية السعودية"
- },
- "description": {
-  "en": "Our first winter welcome meeting: meet fellow members, get to know the society and take part in the launch of our shared activities.",
-  "ar": "اللقاء التعريفي الأول للجمعية السعودية في أجواء شتوية؛ للتعارف بين الأعضاء، والتعريف بالجمعية وأنشطتها المقبلة."
- },
- "agenda": {
-  "en": [
-   "Welcome and introductions",
-   "society priorities",
-   "community conversation."
-  ],
-  "ar": [
-   "الترحيب والتعارف",
-   "التعريف بخطة الجمعية",
-   "لقاء مفتوح بين الأعضاء."
-  ]
- },
- "category": "community",
- "startLocal": "2026-12-01T18:00:00",
- "endLocal": "2026-12-01T21:00:00",
- "timezone": "Europe/London",
- "venueKey": "noa-annexe",
- "audience": "members",
- "price": {
-  "status": "free",
-  "currency": "GBP",
-  "amountMinor": 0
- },
- "bookingRequired": true,
- "registrationMode": "interest_only",
- "eventStatus": "proposed",
- "visibility": "published_as_proposal",
- "capacity": null,
- "waitlistEnabled": false,
- "dateNotice": {
-  "en": "Date and venue are provisional and not yet confirmed.",
-  "ar": "التاريخ والمكان مبدئيان ولم يُؤكَّدا بعد."
- },
- "image": {
-  "web": "/assets/events/web/event-01-winter-welcome-first-society-meeting.webp",
-  "thumb": "/assets/events/thumbs/event-01-winter-welcome-first-society-meeting.webp",
-  "alt": {
-   "en": "Event artwork: Winter Welcome: The First Society Meeting.",
-   "ar": "صورة فعالية: اللقاء التعريفي الأول للجمعية السعودية."
+  "id": "oss-001",
+  "slug": "winter-welcome-first-society-meeting",
+  "order": 1,
+  "title": {
+    "en": "Winter Welcome: The First Society Meeting",
+    "ar": "اللقاء التعريفي الأول للجمعية السعودية"
   },
-  "credit": "Event artwork supplied by the committee.",
-  "approved": true
- },
- "published": true
+  "description": {
+    "en": "Our first winter welcome meeting: meet fellow members, get to know the society and take part in the launch of our shared activities.",
+    "ar": "اللقاء التعريفي الأول للجمعية السعودية في أجواء شتوية؛ للتعارف بين الأعضاء، والتعريف بالجمعية وأنشطتها المقبلة."
+  },
+  "agenda": {
+    "en": [
+      "Welcome and introductions",
+      "What the Society has planned",
+      "Open conversation"
+    ],
+    "ar": [
+      "الترحيب والتعارف",
+      "التعريف بخطة الجمعية",
+      "لقاء مفتوح بين الأعضاء"
+    ]
+  },
+  "category": "community",
+  "startLocal": "2026-12-01T18:00:00",
+  "endLocal": "2026-12-01T21:00:00",
+  "timezone": "Europe/London",
+  "venueKey": "noa-annexe",
+  "audience": "members",
+  "price": {
+    "status": "free",
+    "currency": "GBP",
+    "amountMinor": 0
+  },
+  "bookingRequired": true,
+  "registrationMode": "interest_only",
+  "eventStatus": "proposed",
+  "visibility": "published_as_proposal",
+  "capacity": null,
+  "waitlistEnabled": false,
+  "dateNotice": {
+    "en": "Date and venue are provisional and not yet confirmed.",
+    "ar": "التاريخ والمكان مبدئيان ولم يُؤكَّدا بعد."
+  },
+  "image": {
+    "web": "/assets/events/web/event-01-winter-welcome-first-society-meeting.webp",
+    "thumb": "/assets/events/thumbs/event-01-winter-welcome-first-society-meeting.webp",
+    "alt": {
+      "en": "Event artwork: Winter Welcome: The First Society Meeting.",
+      "ar": "صورة فعالية: اللقاء التعريفي الأول للجمعية السعودية."
+    },
+    "credit": "Event artwork supplied by the committee.",
+    "approved": true
+  },
+  "published": true
 }

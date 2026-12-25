@@ -29,19 +29,24 @@ docs/EVENTS_OPERATIONS.md      how the events system works and how the committee
 src/content/people/*.json      one file per community-directory profile (photos in src/assets/people/)
 src/content/committees/*.json  one file per committee year (2025-26.json, 2024-25.json …); "current": true marks the sitting committee
 src/content/roles.json         the list of committee roles (rarely changes)
+src/content/gallery.json       event photos (photos in src/assets/gallery/); the Photos page appears once there is one
+src/content/partners.json      partner names, logos and links (logos in src/assets/partners/)
+src/content/welcome.json       the President's welcome; shown only when "approved" is true
+src/assets/brand/              the full-screen pictures used across the design (one per season, plus social, culture, majlis, research and Eid)
 src/template.html              the page design and all fixed wording (English + Arabic side by side)
-src/css/site.css               the look (dark liquid-glass design, brand colours and type)
-src/js/site.js                 the join form, the directory filter, the menu
+src/css/site.css               the look ("one evening in Oxford": night background, one lamplight accent, Aref Ruqaa titles, Sofia Sans and IBM Plex Sans Arabic for reading; events.css, faq.css and apps.css build on it)
+src/js/site.js                 the join form, the directory filter, the menu, the home page motion
 src/assets/                    seal, share image, favicons, directory photos
 admin/                         the committee desk (Decap CMS) and its configuration
 build/build.js                 turns src/ into dist/
+build/sections.js              the photo, partner, welcome, guide and "What's on" blocks
 build/check.js                 checks the built site (links, translations, forms) — run before launch changes
 netlify.toml                   tells Netlify how to build
 ```
 
 ## Editing content (committee)
 
-Go to **https://www.saudi-oxford.org/admin/** and sign in with GitHub. You see four sections:
+Go to **https://www.saudi-oxford.org/admin/** and sign in with GitHub. The main sections are:
 
 | Section | What it changes | Typical job |
 |---|---|---|
@@ -49,6 +54,11 @@ Go to **https://www.saudi-oxford.org/admin/** and sign in with GitHub. You see f
 | **Events** | the Events page and the "Next event" box on the home page | each term: add the programme, set *Order*, untick *Published* when it's over |
 | **Community directory** | public profiles | add a person **only with their consent** (tick the consent box); upload a square photo |
 | **Committees** | the About page grid and the Committees history page | each new year: *New committee year* → term `2027–28` → tick *This is the current committee* → add names |
+| **Photos, partners & welcome** | the Photos page, partner logos, the President's welcome | after an event: add photos, **only with consent** |
+
+### Blocks that wait for content
+
+Photos, partner logos and the President's welcome stay off the public site until they are filled in, so visitors never see an empty box. `npm run preview` and the review link on a pull request show them as labelled placeholders; `npm run preview:launch` shows exactly what visitors will see.
 
 Click **Publish** in the desk; the live site updates within about a minute. Everything is written in both languages — fill in the Arabic fields too.
 
@@ -89,6 +99,7 @@ The form on `/join/` sends to the Society's own membership system (`/api/members
 
 ```
 npm install
+npm run preview   # the site on http://localhost:3000, refreshed on every save
 npm run build     # writes dist/
 npm run check     # verifies links, translations, forms
 ```

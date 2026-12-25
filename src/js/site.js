@@ -96,6 +96,41 @@
     var qi = $('dir-q'); if (qi) qi.addEventListener('input', function () { q = this.value; applyDir(); });
   }
 
+  document.addEventListener('keydown', function (e) {
+    var m = e.key === 'Escape' && document.querySelector('details.menu[open]');
+    if (m) { m.open = false; m.querySelector('summary').focus(); }
+  });
+
+  /* ── home: scenes that crossfade on one screen, and the strip of frames ─────────────── */
+  (function () {
+    var reel = $('reel'), strip = $('up-list');
+    if (!reel) return;
+    if (strip) {
+      var wait, wide = window.matchMedia('(min-width:861px)');
+      var open = function (li) { if (li && !li.classList.contains('on')) { Array.prototype.forEach.call(strip.children, function (x) { x.classList.toggle('on', x === li); }); } };
+      strip.addEventListener('pointerover', function (e) { var li = e.target.closest('.up-item'); clearTimeout(wait); if (li && e.pointerType === 'mouse') wait = setTimeout(function () { open(li); }, 90); });
+      strip.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) open(e.target.closest('.up-item')); });
+      // on a touch screen the first tap opens the frame, the second one follows the link
+      strip.addEventListener('click', function (e) { var li = e.target.closest('.up-item'); if (wide.matches && li && !li.classList.contains('on')) { e.preventDefault(); open(li); } });
+    }
+    if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) return; // the scenes stay stacked
+    var shots = Array.prototype.slice.call(reel.querySelectorAll('.shot-scene')), last = shots.length - 1, screen = reel.firstElementChild, due = 0;
+    var cl = function (x) { return Math.min(1, Math.max(0, x)); };
+    reel.classList.add('play');
+    function draw() {
+      due = 0;
+      var r = reel.getBoundingClientRect(), p = cl(-(r.top - parseFloat(getComputedStyle(screen).top)) / (r.height - screen.offsetHeight)) * shots.length;
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      shots.forEach(function (s, i) {
+        var x = p - i, o = i ? cl((x + .18) / .36) : 1;
+        s.style.setProperty('--o', o); s.style.setProperty('--v', o > 0 && !(i < last && x > 1.2) ? 'visible' : 'hidden'); s.style.setProperty('--z', 1.14 - .1 * cl(x));
+        s.style.setProperty('--so', Math.min(i ? cl((x + .02) * 7) : 1, i < last ? cl((.86 - x) * 7) : 1)); s.style.setProperty('--y', (1 - cl((x + .3) / .5)) * 40 + 'px');
+      });
+    }
+    var ask = function () { if (!due) due = requestAnimationFrame(draw); };
+    window.addEventListener('scroll', ask, { passive: true }); window.addEventListener('resize', ask); draw();
+  })();
+
   /* ── FAQ: search, topic chips, expand/collapse, deep links ───────── */
   (function faq() {
     var page = $('faq-page'); if (!page || !page.children.length) return;

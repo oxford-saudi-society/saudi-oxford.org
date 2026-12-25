@@ -8,6 +8,7 @@ const path = require('path');
 const cheerio = require('cheerio');
 const EV = require('./events');
 const FAQ = require('./faq');
+const SEC = require('./sections');
 
 const ROOT = path.join(__dirname, '..');
 const SRC = path.join(ROOT, 'src');
@@ -23,6 +24,11 @@ const roles = readJson(path.join(SRC, 'content/roles.json'));
 const committees = readDir(path.join(SRC, 'content/committees')).sort((a, b) => String(b.term).localeCompare(String(a.term)));
 const events = EV.loadEvents();
 const faq = FAQ.load();
+const optional = (f, d) => { const p = path.join(SRC, 'content', f); return fs.existsSync(p) ? readJson(p) : d; };
+const photos = optional('gallery.json', { photos: [] }).photos || [];
+const partnerList = optional('partners.json', { partners: [] }).partners || [];
+const hasPhotos = SEC.shots(photos).length > 0;
+const welcomeNote = optional('welcome.json', { welcome: {} }).welcome || {};
 const people = readDir(path.join(SRC, 'content/people')).filter((p) => p.name && p.published !== false).sort((a, b) => String(a.name).localeCompare(String(b.name)));
 const BASE = (settings.domain || 'https://www.saudi-oxford.org').replace(/\/$/, '');
 
@@ -36,11 +42,15 @@ const ROUTES = [
   { id: 'community', path: 'community', title: { en: 'Community', ar: 'مجتمعنا' }, desc: { en: 'Students, alumni and friends of the Oxford Saudi Society — a public directory of people who have chosen to be listed.', ar: 'طلبة وخريجون وأصدقاء الجمعية السعودية في أكسفورد — دليل عام لمن اختار الظهور فيه.' } },
   { id: 'ideas', path: 'ideas', title: { en: 'Ideas', ar: 'أفكار' }, desc: { en: 'Suggest, vote on and discuss ideas for the Oxford Saudi Society — the committee reviews the board every term.', ar: 'اقترح أفكاراً للجمعية السعودية في أكسفورد وصوّت عليها وناقشها — تراجع اللجنة اللوحة كل فصل دراسي.' } },
   { id: 'join', path: 'join', title: { en: 'Join', ar: 'انضم إلينا' }, desc: { en: 'Join the Oxford Saudi Society: free for Saudi nationals with an Oxford connection, a small annual fee for other members. Or subscribe to the mailing list, or register to volunteer.', ar: 'انضم إلى الجمعية السعودية في أكسفورد: عضوية مجانية للسعوديين المرتبطين بأكسفورد ورسم سنوي بسيط لغيرهم. أو اشترك في القائمة البريدية أو سجّل للتطوع.' } },
-  { id: 'faq', path: 'faq', title: { en: 'FAQ — studying and living in Oxford', ar: 'الأسئلة الشائعة — الدراسة والحياة في أكسفورد' }, desc: { en: 'Practical answers for Saudi students in Oxford: Safir and the Cultural Bureau, arrival and transport, housing, University services, daily life, prayer and health, and the Society itself.', ar: 'إجابات عملية للطلبة السعوديين في أكسفورد: سفير والملحقية، الوصول والتنقل، السكن، الخدمات الجامعية، الحياة اليومية، الصلاة والصحة، والجمعية نفسها.' } },
+  { id: 'faq', path: 'faq', title: { en: 'Student guide: studying and living in Oxford', ar: 'دليل الطالب: الدراسة والحياة في أكسفورد' }, desc: { en: 'Practical answers for Saudi students in Oxford: Safir and the Cultural Bureau, arrival and transport, housing, University services, daily life, prayer and health, and the Society itself.', ar: 'إجابات عملية للطلبة السعوديين في أكسفورد: سفير والملحقية، الوصول والتنقل، السكن، الخدمات الجامعية، الحياة اليومية، الصلاة والصحة، والجمعية نفسها.' } },
   { id: 'privacy', path: 'privacy', title: { en: 'Privacy notice', ar: 'إشعار الخصوصية' }, desc: { en: 'How the Oxford Saudi Society handles your information.', ar: 'كيف تتعامل الجمعية السعودية في أكسفورد مع بياناتك.' } },
   { id: 'terms', path: 'terms', title: { en: 'Terms of use', ar: 'شروط الاستخدام' }, desc: { en: 'Terms of use for the Oxford Saudi Society website.', ar: 'شروط استخدام موقع الجمعية السعودية في أكسفورد.' } },
   { id: 'past-committees', path: 'committees', title: { en: 'Committees', ar: 'مجالس إدارة الجمعية' }, desc: { en: 'The people who have served on the committees of the Oxford Saudi Society.', ar: 'من تولّى قيادة الجمعية السعودية في أكسفورد عبر الأعوام.' } },
+  { id: 'gallery', path: 'gallery', nav: 'about', title: { en: 'Photos', ar: 'الصور' }, desc: { en: 'Photos from Oxford Saudi Society events and gatherings.', ar: 'صور من فعاليات الجمعية السعودية في أكسفورد ولقاءاتها.' } },
+  { id: 'partners', path: 'partners', nav: 'about', title: { en: 'Partner with us', ar: 'الشراكات' }, desc: { en: 'Ways to work with the Oxford Saudi Society: support an event, share your expertise, host us or reach students.', ar: 'طرق التعاون مع الجمعية السعودية في أكسفورد: ادعم فعالية، أو شارك خبرتك، أو استضفنا، أو تواصل مع الطلبة.' } },
+  { id: 'contact', path: 'contact', nav: 'about', title: { en: 'Contact', ar: 'تواصل معنا' }, desc: { en: 'How to reach the Oxford Saudi Society committee.', ar: 'كيف تتواصل مع لجنة الجمعية السعودية في أكسفورد.' } },
 ];
+if (!hasPhotos) ROUTES.splice(ROUTES.findIndex((r) => r.id === 'gallery'), 1); // no photos yet: no page, no links
 // one page per event, in both languages
 for (const e of events) {
   ROUTES.push({ id: 'event:' + e.slug, view: 'event', nav: 'events', path: 'events/' + e.slug, event: e,
@@ -60,18 +70,17 @@ const GROUPS = { student: ['Current student', 'طالب حالي'], alumni: ['Al
 const CATS = { exec: ['Executive', 'اللجنة التنفيذية'], events: ['Events', 'لجنة الفعاليات'], media: ['Media, PR & Outreach', 'الإعلام والعلاقات العامة'], other: ['Committee', 'اللجنة'] };
 const TAGS = { free: ['Free', 'مجاناً'], open: ['All welcome', 'الكل مرحّب به'], booking: ['Booking', 'التسجيل مطلوب'], members: ['Members', 'للأعضاء'] };
 const S = {
-  en: { namePh: '[Name]', termTitle: (t) => `<bdi dir="ltr">${esc(t)}</bdi> Committee`, nMembers: (n) => `${n} members`, tracing: 'Records being traced',
-        trace: (email) => `We have not yet been able to document this year’s committee. If you served on it, or know who did, email ${email} and we will add the names.`,
-        pastLink: 'Committees page →', dirEmpty: 'The members’ directory will be available soon.', book: 'Book a place',
+  en: { namePh: '[Name]', termTitle: (t) => `<bdi dir="ltr">${esc(t)}</bdi> Committee`, nMembers: (n) => `${n} members`, tracing: 'Years we are still tracing', helpH: 'Did you serve on a committee?',
+        trace: (email) => `We are still tracing the committees of these years. If you served on one, or know who did, email ${email} and we will add the names.`,
+        pastLink: 'Every committee since the Society began', dirEmpty: 'Be the first name on the list.', book: 'Book a place',
         weekPh: '[Week]', datePh: '[Date]', venuePh: '[Venue]', nextPh: '[Event name]', nextSubPh: '[Date and time] · [Venue]', emailPh: '[hello@address]' },
-  ar: { namePh: '[الاسم]', termTitle: (t) => `لجنة <bdi dir="ltr">${esc(t)}</bdi>`, nMembers: (n) => `${n} أعضاء`, tracing: 'قيد التوثيق',
-        trace: (email) => `لم نتمكن بعد من توثيق أسماء أعضاء اللجنة لهذا العام. إن كنت عضواً فيها أو تعرف أعضاءها، راسلنا على ${email} لنضيف الأسماء.`,
-        pastLink: 'صفحة مجالس الإدارة ←', dirEmpty: 'سيُتاح دليل الأعضاء قريبًا.', book: 'احجز مقعداً',
+  ar: { namePh: '[الاسم]', termTitle: (t) => `لجنة <bdi dir="ltr">${esc(t)}</bdi>`, nMembers: (n) => `${n} أعضاء`, tracing: 'أعوام ما زلنا نوثّقها', helpH: 'هل كنت عضواً في إحدى اللجان؟',
+        trace: (email) => `ما زلنا نوثّق أسماء أعضاء اللجان في هذه الأعوام. إن كنت عضواً في إحداها أو تعرف أعضاءها، راسلنا على ${email} لنضيف الأسماء.`,
+        pastLink: 'كل المجالس منذ تأسيس الجمعية', dirEmpty: 'كن أول اسم في الدليل.', book: 'احجز مقعداً',
         weekPh: '[الأسبوع]', datePh: '[التاريخ]', venuePh: '[المكان]', nextPh: '[اسم الفعالية]', nextSubPh: '[التاريخ والوقت] · [المكان]', emailPh: '[hello@address]' },
 };
 const roleOf = (id) => roles.find((r) => r.id === id) || null;
-const SILHOUETTE = '<svg viewBox="0 0 24 24" aria-hidden="true" class="sil"><circle cx="12" cy="8.5" r="4"/><path d="M4 20.5a8 8 0 0 1 16 0"/></svg>';
-const initials = (name) => String(name || '').trim().split(/\s+/).slice(0, 2).map((w) => w.charAt(0)).join('').toUpperCase();
+const initials = (name) => { const w = String(name || '').trim().split(/\s+/).map((x) => x.replace(/^(al-|ال)/i, '')).filter(Boolean); return (w.length > 1 ? [w[0], w[w.length - 1]] : w).map((x) => x.charAt(0)).join(/[؀-ۿ]/.test(name) ? ' ' : '').toUpperCase(); };
 const safeHttp = (u) => { try { const x = new URL(String(u || '').trim()); return (x.protocol === 'https:' || x.protocol === 'http:') ? x.href : ''; } catch (e) { return ''; } };
 const linkedinUrl = (u) => { u = String(u || '').trim(); if (!u) return ''; if (!/^https?:\/\//i.test(u)) u = 'https://' + u; const s = safeHttp(u); if (!s) return ''; try { if (!/(^|\.)linkedin\.com$/i.test(new URL(s).hostname)) return ''; } catch (e) { return ''; } return s; };
 const isEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e || '').trim());
@@ -111,8 +120,8 @@ function personCard(p, lang) {
 function memberCard(m, lang) {
   const name = m.name || '', shown = name ? (lang === 'ar' && m.nameAr ? m.nameAr : name) : '';
   const r = roleOf(m.role); const role = r ? r[lang] || r.en : (m.role || '');
-  const av = m.photo ? `<img src="${esc(m.photo)}" alt="" loading="lazy">` : (name ? esc(initials(name)) : SILHOUETTE);
-  return `<div class="person"><div class="av">${av}</div><p class="nm">${shown ? esc(shown) : ph(S[lang].namePh)}</p><p class="rl">${esc(role)}${m.college ? ' · ' + esc(m.college) : ''}</p></div>`;
+  const av = m.photo ? `<img src="${esc(m.photo)}" alt="" loading="lazy">` : (name ? `<span class="ini" aria-hidden="true">${esc(initials(shown))}</span>` : SEC.BUST);
+  return `<div class="person"><div class="av">${av}</div><p class="nm">${shown ? esc(shown).replace(/\S+-\S+/g, '<span class="nw">$&</span>') : ph(S[lang].namePh)}</p><p class="rl">${esc(role)}${m.college ? ' · ' + esc(m.college) : ''}</p></div>`;
 }
 function committeeGrid(c, lang) {
   const groups = {}; const order = ['exec', 'events', 'media', 'other'];
@@ -126,15 +135,18 @@ function committeesHtml(lang) {
   const arDigits = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d]);
   // The most recent verified committee carries a neutral heading: no "current" badge and no ordinal number,
   // because neither the current year's committee nor the historical sequence has been verified yet.
-  if (cur) h += `<div class="term current"><div class="cur-head"><h3 class="disp">${s.termTitle(cur.term)}</h3></div>${committeeGrid(cur, lang)}</div>`;
+  if (cur) h += `<div class="term current"><div class="cur-head"><h2 class="disp">${s.termTitle(cur.term)}</h2></div>${committeeGrid(cur, lang)}</div>`;
   // every academic year since the founding year is listed; a year whose committee is not documented yet says so and asks for help
   const founded = parseInt(settings.founded, 10) || 0;
-  let decade = null;
+  let decade = null; const missing = [];
   committees.filter((c) => c !== cur && (!founded || startYear(c) >= founded)).forEach((c) => {
     const n = (c.members || []).length, dec = Math.floor(startYear(c) / 10) * 10;
+    if (!n) { missing.push(c.term); return; }
     if (dec !== decade) { decade = dec; h += `<p class="lbl decade">${esc(lang === 'ar' ? arDigits(dec) + '–' + arDigits(dec + 9) : dec + 's')}</p>`; }
     h += `<div class="term"><details><summary><span class="yrs">${esc(c.term)}</span><span class="n">${esc(n ? s.nMembers(n) : s.tracing)}</span></summary>${n ? committeeGrid(c, lang) : `<p class="trace">${s.trace(emailHtml(lang))}</p>`}</details></div>`;
   });
+  // every year since the founding year stays listed; the ones without names share a single call for help
+  if (missing.length) h += `<div class="trace-panel"><div><h2>${esc(s.helpH)}</h2><p>${s.trace(emailHtml(lang))}</p></div><ul aria-label="${esc(s.tracing)}">${missing.map((t) => `<li dir="ltr">${esc(t)}</li>`).join('')}</ul></div>`;
   return h;
 }
 /* ── page assembly ─────────────────────────────────────────────── */
@@ -159,7 +171,7 @@ function renderLang(lang) {
   $('#ev-index').html(EV.indexHtml(events, lang, urlFor, settings));
   $('#faq-page').html(FAQ.pageHtml(faq, lang, urlFor, settings));
   // Only the home page keeps this strip. Give it a local fallback between deployments.
-  const schedule = events.filter((e) => e.start > new Date()).map((e) => ({
+  const schedule = events.filter((e) => e.start > new Date()).map((e) => ({ art: e.image.web,
     slug: e.slug, href: urlFor('event:' + e.slug, lang), title: L(e.title, lang),
     startUtc: e.start, endUtc: e.end, eventStatus: e.eventStatus, venueKey: e.venueKey,
     venue: e.venue ? L(e.venue.name, lang) : ''
@@ -169,9 +181,27 @@ function renderLang(lang) {
   if (ne) { $('#next-title').html(`<a href="${urlFor('event:' + ne.e.slug, lang)}">${esc(ne.title)}</a>`); $('#next-sub').text(ne.sub); }
   else { $('#next-title').text(lang === 'ar' ? 'سنعلن عن الفعالية القادمة قريبًا' : 'Next event to be announced'); $('#next-sub').empty(); }
   const cur = currentTerm();
-  $('#about-committee').html((cur ? `<p class="lbl term-label">${s.termTitle(cur.term)}</p>` + committeeGrid(cur, lang) : '') + `<p style="margin-top:6px"><a href="${urlFor('past-committees', lang)}">${esc(s.pastLink)}</a></p>`);
+  $('#about-committee').html((cur ? `<h3 class="term-label">${s.termTitle(cur.term)}</h3>` + committeeGrid(cur, lang) : '') + `<p><a class="more" href="${urlFor('past-committees', lang)}">${esc(s.pastLink)}</a></p>`);
   $('#committees-list').html(committeesHtml(lang));
+  // home, about, gallery, partners: blocks filled from the content files, with labelled placeholders until then
+  $('#up-list').html(SEC.upcoming(events, lang, urlFor));
+  $('#guide-list').html(SEC.guide(faq, lang, urlFor('faq', lang)));
+  const answers = faq.sections.reduce((n, x) => n + x.items.length, 0);
+  $('[id="guide-total"], #fig-guide').text(SEC.num(answers, lang)); $('[id="guide-total"]').removeAttr('id');
+  $('#fig-events').text(SEC.num(events.length, lang));
+  if (lang === 'ar') $('.hero-name').attr({ lang: 'en', dir: 'ltr' });
+  $('#home-people').html(SEC.credits(cur, lang, roleOf, partnerList));
+  $('#home-gallery').html(SEC.galleryHome(photos, lang)); $('#gallery-grid').html(SEC.gallery(photos, lang));
+  $('#partners-grid').html(SEC.partners(partnerList, lang));
+  $('#welcome').html(SEC.welcome(welcomeNote, lang));
+  // a block with nothing to show leaves the page, heading and all; the photos page is only linked once it holds a photo
+  $('[data-block]').each((i, el) => { if (!$('#' + $(el).attr('data-block')).children().length) $(el).remove(); else $(el).removeAttr('data-block'); });
+  if (!hasPhotos) $('a[href="#gallery"]').each((i, el) => { const li = $(el).closest('li'); (li.length ? li : $(el)).remove(); });
+  $('a[href="#join"][data-type]').each((i, el) => { $(el).attr('href', urlFor('join', lang) + '?type=' + $(el).attr('data-type')).removeAttr('data-type'); });
+  $('[data-mail]').each((i, el) => { if (settings.email) $(el).attr('href', 'mailto:' + settings.email); $(el).removeAttr('data-mail'); });
   $('#dir-grid').html(people.map((p) => personCard(p, lang)).join(''));
+  if (!people.length && SEC.SHOW) $('#dir-ph').html(`<div class="dir-grid ghost" aria-hidden="true">${[['student', '[College · Degree]', '[الكلية · الدرجة]'], ['alumni', '[College · Years]', '[الكلية · الأعوام]'], ['associate', '[Role · Employer]', '[المنصب · جهة العمل]']].map(([g, en, ar]) => `<div class="pcard"><div class="top"><div class="avatar">${SEC.BUST}</div><div><div class="nm">${esc(s.namePh)}</div><span class="badge ${g}">${esc(GROUPS[g][lang === 'ar' ? 1 : 0])}</span></div></div><p class="meta">${esc(lang === 'ar' ? ar : en)}</p></div>`).join('')}</div>`);
+  else $('#dir-ph').remove();
   if (!people.length) { $('#dir-empty').removeAttr('hidden').text(s.dirEmpty); $('#dir-tools').attr('hidden', ''); } else $('#dir-empty').attr('hidden', '').text('');
   const counts = { all: people.length }; Object.keys(GROUPS).forEach((g) => { counts[g] = people.filter((p) => p.group === g).length; });
   $('#dir-filters .cnt').each((i, el) => { const c = counts[$(el).attr('data-cnt')]; $(el).text(c ? String(c) : ''); });
@@ -184,7 +214,7 @@ function renderLang(lang) {
   $('[data-setting="email-link"]').each((i, el) => { if (settings.email) $(el).removeClass('ph').attr('href', 'mailto:' + settings.email).text(settings.email); });
   $('[data-setting="treasurer-link"]').each((i, el) => { const v = settings.treasurerEmail || settings.email; if (v) $(el).removeClass('ph').attr('href', 'mailto:' + v).text(v); });
   $('[data-setting="membership-link"]').each((i, el) => { const v = settings.membershipEmail || settings.email; if (v) $(el).removeClass('ph').attr('href', 'mailto:' + v).text(v); });
-  $('[data-setting="founded"]').each((i, el) => { if (settings.founded) $(el).removeClass('ph').text(settings.founded); });
+  $('[data-setting="founded"]').each((i, el) => { if (settings.founded) $(el).removeClass('ph').text(lang === 'ar' ? SEC.num(settings.founded, 'ar').replace(/٬/g, '') : settings.founded); });
   $('[data-setting="subtitle"]').each((i, el) => { const v = settings.subtitle && settings.subtitle[lang]; if (v) $(el).text(v); });
   // settings for the script
   const site = { lang, email: settings.email || '', treasurerEmail: settings.treasurerEmail || '', membershipEmail: settings.membershipEmail || settings.email || '', fees: settings.fees || {}, payLinks: settings.payLinks || {}, bank: settings.bank || {}, ideas: settings.ideas || {}, privacyVersion: (settings.privacy && settings.privacy.version) || '2026-11', apiBase: settings.apiBase || '/api' };
@@ -242,7 +272,7 @@ function renderPage(langHtml, route, lang) {
     route.event ? `<meta property="og:image:alt" content="${esc(L(route.event.image.alt, lang))}">` : '',
     `<meta property="og:locale" content="${lang === 'ar' ? 'ar_SA' : 'en_GB'}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
-    `<meta name="theme-color" content="#002147">`,
+    `<meta name="theme-color" content="#0B090D">`,
     `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: settings.siteName.en, alternateName: settings.siteName.ar, url: BASE + '/', logo: BASE + '/assets/seal-880.webp', email: settings.email || undefined, sameAs: socialLinks().map((x) => x.href) }).replace(/</g, '\\u003c')}</script>`,
   ].join('\n');
   $('head').html($('head').html().replace('<!--PAGEMETA-->', meta.replace(/\n\n+/g, '\n') + (route.event ? '\n' + EV.jsonLd(route.event, lang, BASE, urlFor) : '')));
@@ -289,6 +319,16 @@ fs.writeFileSync(path.join(DIST, '_redirects'), [
   '/t/*  /t/index.html  200', '/ar/t/*  /t/index.html  200',
   '/admin/events/*  /admin/events/index.html  200', '/ar/admin/events/*  /admin/events/index.html  200', '',
 ].join('\n'));
+/* 404: the site's own header and footer around one bilingual message (Netlify serves this file for any unknown address) */
+{
+  const $ = cheerio.load(fs.readFileSync(path.join(DIST, 'contact/index.html'), 'utf8'));
+  $('title').text('Page not found · Oxford Saudi Society'); $('link[rel="canonical"],link[rel="alternate"],meta[property^="og:"],meta[name^="twitter:"],script[type="application/ld+json"]').remove();
+  $('meta[name="robots"]').remove(); $('head').append('<meta name="robots" content="noindex">');
+  $('[aria-current]').removeAttr('aria-current');
+  $('.lang a').each((i, el) => { $(el).attr('href', $(el).attr('lang') === 'ar' || /^\/ar\//.test($(el).attr('href') || '') ? '/ar/' : '/'); });
+  $('main').html(`<div class="page"><section class="band head on-green"><div class="head-img"><img src="/assets/brand/winter.webp" alt="" width="1080" height="1080"></div><div class="wrap"><div class="sec-head"><h1>This page has wandered off</h1><p class="lede">The address may have changed, or the link may be old.</p><p class="lede" lang="ar" dir="rtl">هذه الصفحة غير موجودة. ربما تغيّر العنوان أو أن الرابط قديم.</p><p class="cta-row"><a class="btn btn-w" href="/">Back to the home page</a><a class="btn btn-s" href="/ar/" lang="ar">الصفحة الرئيسية</a></p></div></div></section></div>`);
+  fs.writeFileSync(path.join(DIST, '404.html'), $.html());
+}
 /* Cache-busting: every page asks for /js/x.js?v=<content hash> and /css/x.css?v=<hash>, so a new deploy
    always reaches browsers that visited before (a stale script against new markup breaks forms). */
 {
@@ -314,7 +354,8 @@ fs.writeFileSync(path.join(DIST, '_headers'), [
   '/*', '  X-Frame-Options: DENY', '  X-Content-Type-Options: nosniff', '  Referrer-Policy: strict-origin-when-cross-origin',
   '  Permissions-Policy: camera=(self), microphone=(), geolocation=()',
   '/.well-known/mta-sts.txt', '  Content-Type: text/plain; charset=utf-8', '  Cache-Control: public, max-age=300',
-  '/assets/*', '  Cache-Control: public, max-age=31536000, immutable',
+  // pictures keep their file names when they are replaced, so browsers may hold them for a day, not a year
+  '/assets/*', '  Cache-Control: public, max-age=86400, stale-while-revalidate=604800',
   // scripts and styles: browsers re-check with the server on every visit (cheap 304 when unchanged)
   '/css/*', '  Cache-Control: public, max-age=0, must-revalidate', '/js/*', '  Cache-Control: public, max-age=0, must-revalidate', '',
 ].join('\n'));

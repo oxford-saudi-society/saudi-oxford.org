@@ -1,57 +1,57 @@
 {
- "id": "oss-008",
- "slug": "summer-sports-games-gathering",
- "order": 8,
- "title": {
-  "en": "Summer Sports & Games Gathering",
-  "ar": "اللقاء الرياضي الصيفي — كرة القدم والألعاب الجماعية"
- },
- "description": {
-  "en": "An informal society sports and games get-together, featuring football and accessible group activities outdoors.",
-  "ar": "لقاء صيفي للأعضاء يتضمن كرة القدم والألعاب الجماعية في أجواء رياضية وتنافسية خفيفة."
- },
- "agenda": {
-  "en": [
-   "Football",
-   "group games",
-   "member social."
-  ],
-  "ar": [
-   "كورة",
-   "ألعاب جماعية",
-   "لقاء للأعضاء."
-  ]
- },
- "category": "sports",
- "startLocal": "2027-06-12T14:00:00",
- "endLocal": "2027-06-12T17:00:00",
- "timezone": "Europe/London",
- "venueKey": "university-parks",
- "audience": "members",
- "price": {
-  "status": "free",
-  "currency": "GBP",
-  "amountMinor": 0
- },
- "bookingRequired": true,
- "registrationMode": "interest_only",
- "eventStatus": "proposed",
- "visibility": "published_as_proposal",
- "capacity": null,
- "waitlistEnabled": false,
- "dateNotice": {
-  "en": "Date and venue are provisional and not yet confirmed.",
-  "ar": "التاريخ والمكان مبدئيان ولم يُؤكَّدا بعد."
- },
- "image": {
-  "web": "/assets/events/web/event-08-summer-sports-games-gathering.webp",
-  "thumb": "/assets/events/thumbs/event-08-summer-sports-games-gathering.webp",
-  "alt": {
-   "en": "Event artwork: Summer Sports & Games Gathering.",
-   "ar": "صورة فعالية: اللقاء الرياضي الصيفي — كرة القدم والألعاب الجماعية."
+  "id": "oss-008",
+  "slug": "summer-sports-games-gathering",
+  "order": 8,
+  "title": {
+    "en": "Summer Sports & Games Gathering",
+    "ar": "اللقاء الرياضي الصيفي — كرة القدم والألعاب الجماعية"
   },
-  "credit": "Event artwork supplied by the committee.",
-  "approved": true
- },
- "published": true
+  "description": {
+    "en": "An informal afternoon of football and group games in the park. Every level is welcome.",
+    "ar": "لقاء صيفي للأعضاء يتضمن كرة القدم والألعاب الجماعية في أجواء رياضية وتنافسية خفيفة."
+  },
+  "agenda": {
+    "en": [
+      "Football",
+      "Group games",
+      "Time together"
+    ],
+    "ar": [
+      "كورة",
+      "ألعاب جماعية",
+      "لقاء للأعضاء"
+    ]
+  },
+  "category": "sports",
+  "startLocal": "2027-06-12T14:00:00",
+  "endLocal": "2027-06-12T17:00:00",
+  "timezone": "Europe/London",
+  "venueKey": "university-parks",
+  "audience": "members",
+  "price": {
+    "status": "free",
+    "currency": "GBP",
+    "amountMinor": 0
+  },
+  "bookingRequired": true,
+  "registrationMode": "interest_only",
+  "eventStatus": "proposed",
+  "visibility": "published_as_proposal",
+  "capacity": null,
+  "waitlistEnabled": false,
+  "dateNotice": {
+    "en": "Date and venue are provisional and not yet confirmed.",
+    "ar": "التاريخ والمكان مبدئيان ولم يُؤكَّدا بعد."
+  },
+  "image": {
+    "web": "/assets/events/web/event-08-summer-sports-games-gathering.webp",
+    "thumb": "/assets/events/thumbs/event-08-summer-sports-games-gathering.webp",
+    "alt": {
+      "en": "Event artwork: Summer Sports & Games Gathering.",
+      "ar": "صورة فعالية: اللقاء الرياضي الصيفي — كرة القدم والألعاب الجماعية."
+    },
+    "credit": "Event artwork supplied by the committee.",
+    "approved": true
+  },
+  "published": true
 }

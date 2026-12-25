@@ -240,3 +240,51 @@ collections:
           - { label: "Name", name: "name", widget: "string", required: false }
           - { label: "Name in Arabic", name: "nameAr", widget: "string", required: false }
           - { label: "College", name: "college", widget: "string", required: false }
+          - { label: "Portrait (4:5, at least 800 px wide)", name: "photo", widget: "image", required: false, allow_multiple: false, hint: "With the member's consent. Until there is one, their initials are shown." }
+
+  - name: "pages"
+    label: "Photos, partners & welcome"
+    description: "Each block appears on the site by itself once it is filled in. Until then visitors do not see it."
+    files:
+      - name: "gallery"
+        label: "Photos"
+        file: "src/content/gallery.json"
+        media_folder: "/src/assets/gallery"
+        public_folder: "/assets/gallery"
+        fields:
+          - label: "Photos"
+            name: "photos"
+            widget: "list"
+            summary: "{{fields.caption.en}}"
+            hint: "The Photos page opens with the first photo; the home page shows a block of six once there are six."
+            fields:
+              - { label: "Photo (about 1600 px wide, under 500 KB)", name: "photo", widget: "image", required: false, allow_multiple: false, hint: "Only with the consent of the people in it." }
+              - { label: "Caption", name: "caption", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string" } ] }
+              - { label: "Shape", name: "shape", widget: "select", required: false, default: "", options: [ { label: "Normal", value: "" }, { label: "Wide", value: "wide" }, { label: "Tall", value: "tall" } ] }
+      - name: "partners"
+        label: "Partners"
+        file: "src/content/partners.json"
+        media_folder: "/src/assets/partners"
+        public_folder: "/assets/partners"
+        fields:
+          - label: "Partners"
+            name: "partners"
+            widget: "list"
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Name", name: "name", widget: "string", required: false }
+              - { label: "Logo (SVG or PNG)", name: "logo", widget: "image", required: false, allow_multiple: false, hint: "Only with the partner's written agreement." }
+              - { label: "Website (https://…)", name: "url", widget: "string", required: false }
+      - name: "welcome"
+        label: "President's welcome"
+        file: "src/content/welcome.json"
+        fields:
+          - label: "Welcome"
+            name: "welcome"
+            widget: "object"
+            fields:
+              - { label: "Approved by the President (shows it on the About page)", name: "approved", widget: "boolean", default: false }
+              - { label: "Text", name: "text", widget: "object", fields: [ { label: "English", name: "en", widget: "text", required: false }, { label: "Arabic", name: "ar", widget: "text", required: false } ] }
+              - { label: "Name", name: "name", widget: "string", required: false }
+              - { label: "Name in Arabic", name: "nameAr", widget: "string", required: false }
+              - { label: "Portrait (4:5)", name: "photo", widget: "image", required: false, allow_multiple: false }

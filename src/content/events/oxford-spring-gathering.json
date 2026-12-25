@@ -1,57 +1,57 @@
 {
- "id": "oss-005",
- "slug": "oxford-spring-gathering",
- "order": 5,
- "title": {
-  "en": "Oxford Spring Gathering",
-  "ar": "اللقاء الربيعي في أكسفورد"
- },
- "description": {
-  "en": "A relaxed spring gathering outdoors in Oxford, with opportunities to meet new friends and enjoy the season together.",
-  "ar": "لقاء ربيعي في حدائق أكسفورد، وفرصة للتعارف وقضاء وقت ممتع في الهواء الطلق."
- },
- "agenda": {
-  "en": [
-   "Welcome",
-   "outdoor conversation",
-   "social activities."
-  ],
-  "ar": [
-   "تعارف",
-   "جلسة في الهواء الطلق",
-   "أنشطة اجتماعية خفيفة."
-  ]
- },
- "category": "community",
- "startLocal": "2027-04-25T14:00:00",
- "endLocal": "2027-04-25T17:00:00",
- "timezone": "Europe/London",
- "venueKey": "university-parks",
- "audience": "public",
- "price": {
-  "status": "free",
-  "currency": "GBP",
-  "amountMinor": 0
- },
- "bookingRequired": false,
- "registrationMode": "none",
- "eventStatus": "proposed",
- "visibility": "published_as_proposal",
- "capacity": null,
- "waitlistEnabled": false,
- "dateNotice": {
-  "en": "Date and venue are provisional and not yet confirmed.",
-  "ar": "التاريخ والمكان مبدئيان ولم يُؤكَّدا بعد."
- },
- "image": {
-  "web": "/assets/events/web/event-05-oxford-spring-gathering.webp",
-  "thumb": "/assets/events/thumbs/event-05-oxford-spring-gathering.webp",
-  "alt": {
-   "en": "Event artwork: Oxford Spring Gathering.",
-   "ar": "صورة فعالية: اللقاء الربيعي في أكسفورد."
+  "id": "oss-005",
+  "slug": "oxford-spring-gathering",
+  "order": 5,
+  "title": {
+    "en": "Oxford Spring Gathering",
+    "ar": "اللقاء الربيعي في أكسفورد"
   },
-  "credit": "Event artwork supplied by the committee.",
-  "approved": true
- },
- "published": true
+  "description": {
+    "en": "A relaxed afternoon outdoors as Oxford comes into bloom, with time to meet new friends and enjoy the season together.",
+    "ar": "لقاء هادئ في الهواء الطلق مع تفتّح الربيع في أكسفورد، وفرصة للتعارف وقضاء وقت ممتع معاً."
+  },
+  "agenda": {
+    "en": [
+      "Welcome",
+      "Conversation outdoors",
+      "Light activities"
+    ],
+    "ar": [
+      "تعارف",
+      "جلسة في الهواء الطلق",
+      "أنشطة اجتماعية خفيفة"
+    ]
+  },
+  "category": "community",
+  "startLocal": "2027-04-25T14:00:00",
+  "endLocal": "2027-04-25T17:00:00",
+  "timezone": "Europe/London",
+  "venueKey": "university-parks",
+  "audience": "public",
+  "price": {
+    "status": "free",
+    "currency": "GBP",
+    "amountMinor": 0
+  },
+  "bookingRequired": false,
+  "registrationMode": "none",
+  "eventStatus": "proposed",
+  "visibility": "published_as_proposal",
+  "capacity": null,
+  "waitlistEnabled": false,
+  "dateNotice": {
+    "en": "Date and venue are provisional and not yet confirmed.",
+    "ar": "التاريخ والمكان مبدئيان ولم يُؤكَّدا بعد."
+  },
+  "image": {
+    "web": "/assets/events/web/event-05b-oxford-spring-gathering.webp",
+    "thumb": "/assets/events/thumbs/event-05b-oxford-spring-gathering.webp",
+    "alt": {
+      "en": "Event artwork: Oxford Spring Gathering.",
+      "ar": "صورة فعالية: اللقاء الربيعي في أكسفورد."
+    },
+    "credit": "Event artwork supplied by the committee.",
+    "approved": true
+  },
+  "published": true
 }

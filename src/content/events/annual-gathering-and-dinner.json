@@ -1,59 +1,59 @@
 {
- "id": "oss-011",
- "slug": "annual-gathering-and-dinner",
- "order": 11,
- "title": {
-  "en": "Oxford Saudi Society Annual Gathering & Dinner",
-  "ar": "ختامها مسك — الاجتماع السنوي والعشاء الختامي للجمعية"
- },
- "description": {
-  "en": "Close the society year with a members’ gathering, a review of activities, appreciation and a shared dinner. Ticket pricing, if any, has not been decided.",
-  "ar": "نختتم عام الجمعية بلقاء للأعضاء نستعرض فيه المنجزات، ونحتفي بالمساهمين، ونجتمع على العشاء الختامي. لم تُحدّد رسوم المشاركة بعد."
- },
- "agenda": {
-  "en": [
-   "Annual highlights",
-   "appreciation",
-   "dinner",
-   "next-year outlook."
-  ],
-  "ar": [
-   "استعراض منجزات العام",
-   "تكريم المساهمين",
-   "العشاء الختامي",
-   "نظرة للعام القادم."
-  ]
- },
- "category": "community",
- "startLocal": "2027-12-02T18:00:00",
- "endLocal": "2027-12-02T21:00:00",
- "timezone": "Europe/London",
- "venueKey": "noa-main-hall",
- "audience": "members",
- "price": {
-  "status": "tbd",
-  "currency": "GBP",
-  "amountMinor": null
- },
- "bookingRequired": true,
- "registrationMode": "interest_only",
- "eventStatus": "proposed",
- "visibility": "published_as_proposal",
- "capacity": null,
- "waitlistEnabled": false,
- "dateNotice": {
-  "en": "Date and venue are provisional and not yet confirmed.",
-  "ar": "التاريخ والمكان مبدئيان ولم يُؤكَّدا بعد."
- },
- "image": {
-  "web": "/assets/events/web/event-11-annual-gathering-and-dinner.webp",
-  "thumb": "/assets/events/thumbs/event-11-annual-gathering-and-dinner.webp",
-  "alt": {
-   "en": "Event artwork: Oxford Saudi Society Annual Gathering & Dinner.",
-   "ar": "صورة فعالية: ختامها مسك — الاجتماع السنوي والعشاء الختامي للجمعية."
+  "id": "oss-011",
+  "slug": "annual-gathering-and-dinner",
+  "order": 11,
+  "title": {
+    "en": "Oxford Saudi Society Annual Gathering & Dinner",
+    "ar": "ختامها مسك — الاجتماع السنوي والعشاء الختامي للجمعية"
   },
-  "credit": "Event artwork supplied by the committee.",
-  "approved": true
- },
- "published": true
+  "description": {
+    "en": "Close the Society’s year together: a look back at what we did, thanks to those who made it happen, and a shared dinner. Ticket prices will be announced closer to the date.",
+    "ar": "نختتم عام الجمعية بلقاء للأعضاء نستعرض فيه المنجزات، ونحتفي بالمساهمين، ونجتمع على العشاء الختامي. تُعلن رسوم المشاركة قبل الموعد."
+  },
+  "agenda": {
+    "en": [
+      "Highlights of the year",
+      "Thanks and appreciation",
+      "Dinner",
+      "The year ahead"
+    ],
+    "ar": [
+      "استعراض منجزات العام",
+      "تكريم المساهمين",
+      "العشاء الختامي",
+      "نظرة للعام القادم"
+    ]
+  },
+  "category": "community",
+  "startLocal": "2027-12-02T18:00:00",
+  "endLocal": "2027-12-02T21:00:00",
+  "timezone": "Europe/London",
+  "venueKey": "noa-main-hall",
+  "audience": "members",
+  "price": {
+    "status": "tbd",
+    "currency": "GBP",
+    "amountMinor": null
+  },
+  "bookingRequired": true,
+  "registrationMode": "interest_only",
+  "eventStatus": "proposed",
+  "visibility": "published_as_proposal",
+  "capacity": null,
+  "waitlistEnabled": false,
+  "dateNotice": {
+    "en": "Date and venue are provisional and not yet confirmed.",
+    "ar": "التاريخ والمكان مبدئيان ولم يُؤكَّدا بعد."
+  },
+  "image": {
+    "web": "/assets/events/web/event-11-annual-gathering-and-dinner.webp",
+    "thumb": "/assets/events/thumbs/event-11-annual-gathering-and-dinner.webp",
+    "alt": {
+      "en": "Event artwork: Oxford Saudi Society Annual Gathering & Dinner.",
+      "ar": "صورة فعالية: ختامها مسك — الاجتماع السنوي والعشاء الختامي للجمعية."
+    },
+    "credit": "Event artwork supplied by the committee.",
+    "approved": true
+  },
+  "published": true
 }
