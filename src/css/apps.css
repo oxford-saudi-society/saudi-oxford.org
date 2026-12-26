@@ -40,17 +40,17 @@ html[dir="rtl"] .tbl th{letter-spacing:0}
 .pane .f + .f{margin-top:12px}
 .pane .f textarea{min-height:90px}
 /* ticket */
-.ticket{--navy:#1B1420;--green:#7A4300;--ink:#1B1420;--ink-2:#40363D;--ink-3:#5C5158;--hair:#DED6D0;max-width:520px;margin:0 auto;text-align:center;padding:34px 26px 28px;border-radius:var(--r-lg);background:#FFFDFA;color:#1B1420;box-shadow:var(--shadow)}
+.ticket{--navy:var(--blue);--night:#fff;--lamp:var(--green);--lamp-hi:#1B6A3B;--ink:var(--blue);--ink-2:#33475E;--ink-3:#526377;--hair:#D9D3C1;max-width:520px;margin:0 auto;text-align:center;padding:34px 26px 28px;border-radius:var(--r-lg);background:#fff;color:var(--blue);box-shadow:var(--shadow)}
 .ticket .eyebrow{color:var(--green)}
 .ticket h1{font-size:clamp(24px,4vw,32px);margin:8px 0 2px;color:var(--navy)}
 .ticket .alt{font-size:15px;color:var(--ink-3);margin:0 0 14px}
-.ticket .when{font-size:15.5px;color:#1b2a3a;margin:0}
+.ticket .when{font-size:15.5px;color:var(--ink-2);margin:0}
 .ticket .qr{width:min(280px,70vw);margin:18px auto 10px;padding:12px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px #e6e2d6}
 .ticket .qr svg{display:block;width:100%;height:auto}
 .ticket .code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;color:var(--ink-3);word-break:break-all}
 .ticket .name{font-family:var(--display);font-size:22px;font-weight:600;margin:12px 0 4px}
 .ticket .state{display:inline-block;font-weight:700;font-size:15px;padding:6px 14px;border-radius:4px}
-.ticket .state.ok{background:#dff5e7;color:#0b5d3a}.ticket .state.used{background:#fff1d6;color:#7a4c00}.ticket .state.bad{background:#fde2e2;color:#8a1c1c}
+.ticket .state.ok{background:#DFECE2;color:#14532D}.ticket .state.used{background:#fff1d6;color:#7a4c00}.ticket .state.bad{background:#fde2e2;color:#8a1c1c}
 .ticket .foot{font-size:15px;color:var(--ink-3);margin:16px 0 0}
 .ticket .foot a{color:var(--green)}
 .ticket .dash{height:1px;margin:18px -26px;background:repeating-linear-gradient(90deg,#d8d3c4 0 8px,transparent 8px 16px)}
@@ -68,7 +68,7 @@ html[dir="rtl"] .tbl th{letter-spacing:0}
 .pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:12px;font-size:15px;color:var(--ink-3)}
 .preview{white-space:pre-wrap;font-size:16px;line-height:1.6;padding:14px 16px;border-radius:var(--r);background:var(--panel)}
 dialog.confirm{position:fixed;inset:0;margin:auto;width:min(520px,calc(100% - 24px));border:0;padding:26px;border-radius:var(--r-lg);color:var(--ink);background:var(--raise);box-shadow:var(--shadow);border:1px solid var(--hair)}
-dialog.confirm::backdrop{background:rgba(0,0,0,.7)}
+dialog.confirm::backdrop{background:rgba(0,14,32,.78)}
 dialog.confirm h3{font-size:22px;margin:0 0 8px}
 dialog.confirm p{color:var(--ink-2);font-size:16px}
 @media (max-width:760px){
@@ -101,7 +101,7 @@ dialog.confirm p{color:var(--ink-2);font-size:16px}
 .hold-grid{margin-top:14px;max-width:960px;align-items:start}
 .hold-grid .mem-pane{max-width:none;margin:0}
 .hold-grid h2 .ln{font-family:var(--sans);font-weight:400;margin-inline-start:6px}
-.btn-danger:hover{background:var(--bad);color:#fff}
+.btn-danger:hover{background:var(--bad);color:var(--night)}
 .tabs{border-bottom:1px solid var(--hair);padding-bottom:18px}
 .regc{border:1px solid var(--hair);background:var(--raise)}
 .mact-d summary::after{display:none!important}

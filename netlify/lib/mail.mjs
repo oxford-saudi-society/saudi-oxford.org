@@ -81,7 +81,7 @@ const C = {
 
 const escHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function toHtml(textBody, lang, siteUrl) {
-  const paras = textBody.split(/\n\n+/).map((p) => '<p style="margin:0 0 14px">' + escHtml(p).replace(/\n/g, '<br>').replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" style="color:#0b5d3a;word-break:break-all">$1</a>') + '</p>').join('');
+  const paras = textBody.split(/\n\n+/).map((p) => '<p style="margin:0 0 14px">' + escHtml(p).replace(/\n/g, '<br>').replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" style="color:#14532d;word-break:break-all">$1</a>') + '</p>').join('');
   const dir = lang === 'ar' ? 'rtl' : 'ltr', align = lang === 'ar' ? 'right' : 'left';
   return `<!doctype html><html lang="${lang}" dir="${dir}"><body style="margin:0;background:#F6F4ED;font-family:'Noto Sans','Segoe UI',Arial,sans-serif;color:#1b2a3a">
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td align="center" style="padding:28px 12px">

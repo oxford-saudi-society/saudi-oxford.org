@@ -36,7 +36,7 @@ src/content/gallery.json       event photos (photos in src/assets/gallery/); the
 src/content/partners.json      partner names, logos and links (logos in src/assets/partners/)
 src/content/welcome.json       the President's welcome; shown only when "approved" is true
 src/template.html              the page design and all fixed wording (English + Arabic side by side)
-src/css/site.css               the look ("one evening in Oxford": night background, one lamplight accent, Aref Ruqaa titles, Sofia Sans and IBM Plex Sans Arabic for reading; events.css, faq.css and apps.css build on it)
+src/css/site.css               the look, set by the Brand Identity Guidelines v3.0: Oxford blue #002147, Saudi green #14532D, heritage gold #C99A2E, warm ivory #F6F4ED; Noto Serif titles. All colours and fonts are named once at the top of the file; events.css, faq.css and apps.css build on it. Noto Sans stands in for Diodrum Arabic until its web licence is confirmed
 src/js/site.js                 the join form, the directory filter, the menu, the home page motion
 src/assets/                    seal, share image, favicons, directory photos
 admin/                         the committee desk (Decap CMS) and its configuration
