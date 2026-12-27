@@ -1,5 +1,5 @@
 {
-  "term": "2025–26",
+  "term": "2026–27",
   "current": true,
   "members": [
     {
@@ -21,27 +21,15 @@
       "college": ""
     },
     {
-      "role": "senior-member",
+      "role": "academic-advisor",
       "name": "Christian Sahner",
       "nameAr": "كريستيان ساهنر",
       "college": ""
     },
     {
       "role": "member",
-      "name": "Abdulrahman Al-Qahtani",
-      "nameAr": "عبدالرحمن القحطاني",
-      "college": ""
-    },
-    {
-      "role": "member",
-      "name": "Ahmed Al-Sulami",
-      "nameAr": "أحمد السلمي",
-      "college": ""
-    },
-    {
-      "role": "member",
-      "name": "Waleed Siddiq",
-      "nameAr": "وليد صديق",
+      "name": "Raghad Aldulaijan",
+      "nameAr": "",
       "college": ""
     },
     {
@@ -52,14 +40,32 @@
     },
     {
       "role": "member",
-      "name": "Mohammed Al-Harthi",
-      "nameAr": "محمد الحارثي",
+      "name": "Taghreed Alobaid",
+      "nameAr": "",
       "college": ""
     },
     {
       "role": "member",
-      "name": "Yousef Bukhari",
-      "nameAr": "يوسف بخاري",
+      "name": "Bassam Alshammari",
+      "nameAr": "",
+      "college": ""
+    },
+    {
+      "role": "member",
+      "name": "Shouq Alghannam",
+      "nameAr": "",
+      "college": ""
+    },
+    {
+      "role": "member",
+      "name": "Munera Alanazi",
+      "nameAr": "",
+      "college": ""
+    },
+    {
+      "role": "member",
+      "name": "Faisal Alsharif",
+      "nameAr": "",
       "college": ""
     }
   ]

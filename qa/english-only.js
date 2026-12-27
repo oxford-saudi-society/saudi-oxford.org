@@ -19,7 +19,7 @@ let n = 0, bad = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log('FA
   }
   const p = await b.newPage();
   for (const [from, to] of [['/ar', '/'], ['/ar/', '/'], ['/ar/events/eid-al-fitr-celebration/', '/events/eid-al-fitr-celebration/'], ['/ar/join/?type=mailing', '/join/?type=mailing']]) { await p.goto(BASE + from); ok(p.url() === BASE + to, `${from} opens ${p.url()}`); }
-  await p.goto(BASE + '/'); ok(await p.locator('.mate').count() === 10 && await p.locator('.mate .face').count() === 10, 'ten committee cards, each with a portrait space');
+  await p.goto(BASE + '/'); ok(await p.locator('.mate').count() === 11 && await p.locator('.mate .face').count() === 11, 'eleven committee cards, each with a portrait space');
   ok(await p.locator('.flags img').count() === 2 && await p.evaluate(() => [...document.querySelectorAll('.flags')].every((f) => f.children.length === 1 && f.firstChild.naturalWidth)), 'one joined flag in each place');
   await p.goto(BASE + '/community/'); ok((await p.locator('.dir-band h2').allInnerTexts()).join() === 'Current students,Alumni', 'community sections');
   await p.goto(BASE + '/join/'); ok(await p.locator('#f-name-ar').count() === 0, 'no Arabic name field'); ok(await p.locator('[data-f="name"]').count() === 1, 'name field stays');

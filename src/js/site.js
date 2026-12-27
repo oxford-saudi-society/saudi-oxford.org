@@ -80,6 +80,31 @@
   })();
 
   /* ── community directory: search over server-rendered cards ── */
+  /* Pictures members send through the members' form, once they have said yes. Someone on the committee fills their own
+     portrait space; a current student or alum gets a card on the Community page. Without the form the spaces stay as they are. */
+  (function memberPictures() {
+    var from = SITE.memberPictures, spaces = document.querySelectorAll('[data-who]'), lists = { student: $('dir-student'), alumni: $('dir-alumni') };
+    if (!from || !window.fetch || !(spaces.length || lists.student)) return;
+    if (/^(localhost|127\.)/.test(location.hostname) && !/[?&]pictures/.test(location.search)) return;
+    var key = function (s) { return String(s || '').normalize('NFD').toLowerCase().replace(/^\s*(prof|professor|dr)\.?\s+/, '').replace(/[^a-z\u0621-\u064a]/g, ''); };
+    var img = function (p) { var i = new Image(); i.alt = ''; i.loading = 'lazy'; i.src = from + '/photo/' + encodeURIComponent(p.id); return i; };
+    fetch(from + '/people').then(function (r) { return r.ok ? r.json() : []; }).then(function (people) {
+      var committee = {}; (SITE.committee || []).forEach(function (names) { names.forEach(function (n) { if (key(n)) committee[key(n)] = key(names[0]); }); });
+      people.forEach(function (p) {
+        var k = key(p.name); if (!k) return;
+        spaces.forEach(function (s) {
+          if (key(s.getAttribute('data-who')) !== (committee[k] || k)) return;
+          var box = s.querySelector('.face, .av'), i = img(p); if (box.querySelector('img')) return;
+          i.loading = 'eager'; i.onload = function () { box.textContent = ''; box.appendChild(i); };
+        });
+        var list = lists[p.group]; if (!list || committee[k]) return;
+        var card = document.createElement('li'), name = document.createElement('b'), blank = list.querySelector('.blank, .none');
+        card.className = 'pcard pic'; card.setAttribute('data-search', p.name.toLowerCase()); name.className = 'nm'; name.dir = 'auto'; name.textContent = p.name;
+        card.appendChild(img(p)); card.appendChild(name); if (blank) list.replaceChild(card, blank); else list.appendChild(card);
+        if ($('dir-tools')) $('dir-tools').hidden = false;
+      });
+    }).catch(function () {});
+  })();
   if ($('dir-q')) $('dir-q').addEventListener('input', function () {
     var q = this.value.trim().toLowerCase(), shown = 0;
     document.querySelectorAll('.pcard[data-search]').forEach(function (c) { c.hidden = c.getAttribute('data-search').indexOf(q) === -1; if (!c.hidden) shown++; });

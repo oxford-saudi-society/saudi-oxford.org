@@ -104,17 +104,17 @@ const socialHtml = (lang) => socialLinks().map((x) => `<li><a href="${esc(x.href
 const emailHtml = (lang) => settings.email ? `<a href="mailto:${esc(settings.email)}">${esc(settings.email)}</a>` : ph(S[lang].emailPh);
 
 /* ── renderers ─────────────────────────────────────────────────── */
-function memberCard(m, lang) {
+function memberCard(m, lang, c0) { // c0: on the current committee, so a picture sent through the members' form may appear here
   const name = m.name || '', shown = name ? (lang === 'ar' && m.nameAr ? m.nameAr : name) : '';
   const r = roleOf(m.role); const role = r ? r[lang] || r.en : (m.role || '');
   const av = m.photo ? `<img src="${esc(m.photo)}" alt="" loading="lazy">` : (name ? `<span class="ini" aria-hidden="true">${esc(initials(shown))}</span>` : SEC.BUST);
-  return `<div class="person"><div class="av">${av}</div><p class="nm">${shown ? esc(shown).replace(/\S+-\S+/g, '<span class="nw">$&</span>') : ph(S[lang].namePh)}</p><p class="rl">${esc(role)}${m.college ? ' · ' + esc(m.college) : ''}</p></div>`;
+  return `<div class="person"${m.photo || !c0 ? '' : SEC.who(m)}><div class="av">${av}</div><p class="nm">${shown ? esc(shown).replace(/\S+-\S+/g, '<span class="nw">$&</span>') : ph(S[lang].namePh)}</p><p class="rl">${esc(role)}${m.college ? ' · ' + esc(m.college) : ''}</p></div>`;
 }
 function committeeGrid(c, lang) {
   const label = (k) => (c.current && k === 'exec' ? ['Management committee', 'اللجنة الإدارية'] : c.current && k === 'other' ? ['Committee members', 'أعضاء اللجنة'] : CATS[k])[lang === 'ar' ? 1 : 0];
   const groups = {}; const order = ['exec', 'events', 'media', 'other'];
   (c.members || []).forEach((m) => { const r = roleOf(m.role); const k = r ? (r.cat || 'other') : 'other'; (groups[k] = groups[k] || []).push(m); });
-  return order.filter((k) => groups[k]).map((k) => `<div class="cat"><p class="lbl">${esc(label(k))}</p><div class="grid4 cm-grid">${groups[k].map((m) => memberCard(m, lang)).join('')}</div></div>`).join('');
+  return order.filter((k) => groups[k]).map((k) => `<div class="cat"><p class="lbl">${esc(label(k))}</p><div class="grid4 cm-grid">${groups[k].map((m) => memberCard(m, lang, c.current)).join('')}</div></div>`).join('');
 }
 const currentTerm = () => committees.find((c) => c.current) || committees[0] || null;
 function committeesHtml(lang) {
@@ -202,8 +202,8 @@ function renderLang(lang) {
   $('[data-setting="founded"]').each((i, el) => { if (settings.founded) $(el).removeClass('ph').text(lang === 'ar' ? SEC.num(settings.founded, 'ar').replace(/٬/g, '') : settings.founded); });
   $('[data-setting="subtitle"]').each((i, el) => { const v = settings.subtitle && settings.subtitle[lang]; if (v) $(el).text(v); });
   // settings for the script
-  const site = { lang, email: settings.email || '', treasurerEmail: settings.treasurerEmail || '', membershipEmail: settings.membershipEmail || settings.email || '', fees: settings.fees || {}, payLinks: settings.payLinks || {}, bank: settings.bank || {}, ideas: settings.ideas || {}, privacyVersion: (settings.privacy && settings.privacy.version) || '2026-11', apiBase: settings.apiBase || '/api' };
-  $('#site-settings').text(JSON.stringify(site).replace(/</g, '\\u003c'));
+  const site = { lang, email: settings.email || '', treasurerEmail: settings.treasurerEmail || '', membershipEmail: settings.membershipEmail || settings.email || '', fees: settings.fees || {}, payLinks: settings.payLinks || {}, bank: settings.bank || {}, ideas: settings.ideas || {}, privacyVersion: (settings.privacy && settings.privacy.version) || '2026-11', apiBase: settings.apiBase || '/api', memberPictures: safeHttp(settings.memberPictures).replace(/\/$/, ''), committee: ((currentTerm() || {}).members || []).map((m) => [m.name, m.nameAr].filter(Boolean)) };
+  $('#site-settings').text(JSON.stringify(site).replace(/</g, '\\u003c').replace(/[^\x00-\x7f]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0')));
   // Cloudflare Web Analytics (cookie-free) — only when a token is set in settings
   if (settings.analytics && settings.analytics.cloudflareToken) {
     $('body').append(`<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: settings.analytics.cloudflareToken })}'></script>\n`);

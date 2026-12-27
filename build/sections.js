@@ -48,12 +48,15 @@ const upcoming = (events, lang, urlFor) => events.filter((e) => e.start > new Da
   return `<li class="up-item${i ? '' : ' on'}" data-slug="${esc(e.slug)}"><a href="${urlFor('event:' + e.slug, lang)}"><img src="${esc(e.image.thumb)}" srcset="${esc(e.image.thumb)} 440w, ${esc(e.image.web)} 1080w" sizes="(max-width:860px) 76vw, 480px" width="1080" height="1080" loading="lazy" alt=""><span class="cap"><b>${esc(L(e.title, lang))}</b><span><time datetime="${e.start.toISOString()}">${esc(f({ weekday: 'long', day: 'numeric', month: 'long' }))}</time><small>${esc(place)}</small></span><span class="go btn btn-s" aria-hidden="true">${lang === 'ar' ? 'التفاصيل' : 'Event details'}</span></span></a></li>`;
 }).join('');
 
+/* whose portrait space this is, for a picture sent through the members' form; see memberPictures in site.js */
+const who = (m) => ` data-who="${esc(m.name)}"`;
+
 /* home: the committee, each with a portrait (a silhouette until there is a photo); partners are named underneath once there are any */
 function team(term, lang, roleOf, partnerList) {
   const members = ((term && term.members) || []).filter((m) => m.name), isExec = (m) => (roleOf(m.role) || {}).cat === 'exec';
   const card = (m) => {
     const name = (lang === 'ar' && m.nameAr) || m.name;
-    return `<li class="mate"><div class="face">${m.photo ? `<img src="${esc(m.photo)}" alt="" loading="lazy">` : BUST + (SHOW ? `<span class="ph">[${esc(U[lang].photo)}]</span>` : '')}</div><b>${esc(name)}</b>${m.role === 'member' ? '' : `<span>${esc(L(roleOf(m.role), lang) || m.role)}</span>`}</li>`;
+    return `<li class="mate"${m.photo ? '' : who(m)}><div class="face">${m.photo ? `<img src="${esc(m.photo)}" alt="" loading="lazy">` : BUST + (SHOW ? `<span class="ph">[${esc(U[lang].photo)}]</span>` : '')}</div><b>${esc(name)}</b>${m.role === 'member' ? '' : `<span>${esc(L(roleOf(m.role), lang) || m.role)}</span>`}</li>`;
   };
   const row = (list, cls, title) => list.length ? `<h3 class="mates-h">${title}</h3><ul class="mates ${cls}">${list.map(card).join('')}</ul>` : '';
   const named = partnerList.filter((p) => p.name).map((p) => esc(p.name));
@@ -77,4 +80,4 @@ function directory(people, group, lang, linkedinUrl) {
 /* who took each photograph and under which licence */
 const photoCredits = (list, lang) => list.map((p) => `<li><b>${esc(L(p.title, lang))}</b><span><bdi>${esc(p.by)}</bdi> · ${p.licenceUrl ? `<a href="${esc(p.licenceUrl)}" target="_blank" rel="license noopener"><bdi>${esc(p.licence)}</bdi></a>` : (lang === 'ar' ? 'ملكية عامة' : esc(p.licence))} · <a href="${esc(p.source)}" target="_blank" rel="noopener">${lang === 'ar' ? 'المصدر' : 'Source'}</a></span></li>`).join('');
 
-module.exports = { SHOW, galleryHome, shots, BUST, slot, gallery, partners, welcome, guide, upcoming, team, GROUPS, directory, photoCredits, num };
+module.exports = { SHOW, galleryHome, shots, BUST, slot, gallery, partners, welcome, guide, upcoming, team, who, GROUPS, directory, photoCredits, num };
