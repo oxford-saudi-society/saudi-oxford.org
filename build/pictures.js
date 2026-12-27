@@ -16,7 +16,7 @@ function webp(file) {
 
 function img(url, alt, sizes, extra) {
   const file = path.join(SRC, String(url).replace(/^\//, '')), size = /\.webp$/.test(url) && fs.existsSync(file) ? webp(file) : null;
-  const small = size ? [480, 640, 960].map((w) => [w, url.replace(/\.webp$/, `-${w}.webp`)]).filter(([, u]) => fs.existsSync(path.join(SRC, u.slice(1)))) : [];
+  const small = size ? [440, 480, 640, 960].map((w) => [w, url.replace(/\.webp$/, `-${w}.webp`)]).filter(([, u]) => fs.existsSync(path.join(SRC, u.slice(1)))) : [];
   const set = small.length ? ` srcset="${[...small.map(([w, u]) => `${esc(u)} ${w}w`), `${esc(url)} ${size.width}w`].join(', ')}" sizes="${esc(sizes)}"` : '';
   return `<img src="${esc(url)}"${set}${size ? ` width="${size.width}" height="${size.height}"` : ''} alt="${esc(alt)}" ${extra || 'loading="lazy" decoding="async"'}>`;
 }

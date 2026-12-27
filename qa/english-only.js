@@ -23,7 +23,7 @@ let n = 0, bad = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log('FA
   const az = await p.locator('.mates:not(.leads) .mate b').allInnerTexts(); ok(az.length > 1 && az.join() === [...az].sort((a, b) => a.localeCompare(b, 'en')).join(), 'committee members from A to Z: ' + az.join());
   ok(await p.locator('.flags img').count() === 2 && await p.evaluate(() => [...document.querySelectorAll('.flags')].every((f) => f.children.length === 1 && f.firstChild.naturalWidth)), 'one joined flag in each place');
   ok(await p.locator('#home-gallery .shot img').count() === 6, 'six event photos on the home page');
-  await p.goto(BASE + '/past-events/'); ok(await p.locator('.pe').count() === 12 && await p.locator('.pe-talks li').count() === 6, 'past events: twelve cards, six talks');
+  await p.goto(BASE + '/past-events/'); ok(await p.locator('.pe').count() === 15 && await p.locator('.pe-talks li').count() === 5, 'past events: fifteen cards, five talks');
   for (const u of ['/past-events/', '/gallery/']) { await p.goto(BASE + u); const lost = await p.evaluate(async () => { const all = [...document.images]; all.forEach((i) => { i.loading = 'eager'; }); await Promise.all(all.map((i) => i.decode().catch(() => {}))); return all.filter((i) => !i.naturalWidth).map((i) => i.src); }); ok(!lost.length, u + ' photos missing: ' + lost); }
   await p.goto(BASE + '/community/'); ok((await p.locator('.dir-band h2').allInnerTexts()).join() === 'Current students,Alumni', 'community sections');
   await p.goto(BASE + '/join/'); ok(await p.locator('#f-name-ar').count() === 0, 'no Arabic name field'); ok(await p.locator('[data-f="name"]').count() === 1, 'name field stays');

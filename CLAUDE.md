@@ -39,12 +39,14 @@ Do not use:
 
 ## Permission
 
-- **Anyone who can be recognised must have said yes first**, in the members' form or in writing. Record it in *People list.xlsx* on the Society's OneDrive. The website promises this on its Photos page.
-- **Under 18s:** do not use a photo in which a child can be recognised.
+- **Photos the Society has already published on its own accounts** may be used here too (committee decision, December 2026).
+- **New photos:** anyone who can be recognised must have said yes first, in the members' form or in writing. Record it in *People list.xlsx* on the Society's OneDrive.
+- **Under 18s:** do not use a photo in which a child can be recognised, even if it was published before. Crop the child out or choose another photo.
 - **Women-only events:** no photos of guests.
 - **Backs of heads, hands, tables and rooms** need no permission, and often make the better photo.
 - **Artists and designers:** ask before showing their work as the subject, and credit them.
-- **If someone asks for a photo to come down**, take it down the same day.
+- **If someone asks for a photo to come down**, take it down the same day. The Photos page promises this.
+- **Do not use a named speaker's photo to advertise a different event.** It suggests they will be there.
 
 ## Polishing
 
@@ -61,7 +63,7 @@ If a photo needs more than this to look good, choose another photo.
 | Banner 4:3 | page tops and full-screen scenes | up to 1920, and 960 px wide | 600 KB |
 | Card 4:3 | past events, photo grid | 1200 and 640 px wide | 350 KB |
 | Tall 3:4 | feature photos, tall grid spaces | 960 and 480 px wide | 350 KB |
-| Square 1:1 | upcoming events | 1080 and 440 px wide | 350 KB |
+| Square 1:1 | upcoming events | up to 1080, and 440 px wide | 350 KB |
 | Portrait 4:5 | committee and members | at least 800 px wide | 350 KB |
 
 - Banners are cropped on phones and carry a heading, so keep the subject near the middle and the lower third calm.

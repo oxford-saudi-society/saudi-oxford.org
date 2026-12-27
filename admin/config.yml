@@ -230,7 +230,7 @@ collections:
         required: false
         summary: "{{fields.name}} — {{fields.role}}"
         fields:
-          - { label: "Role", name: "role", widget: "select", options: [ { label: "President", value: "president" }, { label: "Vice President", value: "vice-president" }, { label: "Secretary", value: "secretary" }, { label: "Treasurer", value: "treasurer" }, { label: "Academic Advisor", value: "academic-advisor" }, { label: "Events Officer", value: "events" }, { label: "Social Secretary", value: "social" }, { label: "Media Officer", value: "media" }, { label: "Outreach Officer", value: "outreach" }, { label: "Committee member", value: "member" } ] }
+          - { label: "Role", name: "role", widget: "select", options: [ { label: "President", value: "president" }, { label: "Vice President", value: "vice-president" }, { label: "Secretary", value: "secretary" }, { label: "Treasurer", value: "treasurer" }, { label: "Senior Member", value: "senior-member" }, { label: "Events Officer", value: "events" }, { label: "Social Secretary", value: "social" }, { label: "Media Officer", value: "media" }, { label: "Outreach Officer", value: "outreach" }, { label: "Committee member", value: "member" } ] }
           - { label: "Name", name: "name", widget: "string", required: false }
           - { label: "Name in Arabic", name: "nameAr", widget: "string", required: false }
           - { label: "College", name: "college", widget: "string", required: false }
@@ -252,7 +252,7 @@ collections:
             summary: "{{fields.caption.en}}"
             hint: "The Photos page opens with the first photo; the home page shows a block of six once there are six."
             fields:
-              - { label: "Photo (about 1600 px wide, under 500 KB)", name: "photo", widget: "image", required: false, allow_multiple: false, hint: "Follow the photo standards in CLAUDE.md. Nobody recognisable without their written yes." }
+              - { label: "Photo (about 1600 px wide, under 500 KB)", name: "photo", widget: "image", required: false, allow_multiple: false, hint: "Follow the photo standards in CLAUDE.md. New photos need a written yes from anyone who can be recognised." }
               - { label: "Caption", name: "caption", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }
               - { label: "Shape", name: "shape", widget: "select", required: false, default: "", options: [ { label: "Normal", value: "" }, { label: "Wide", value: "wide" }, { label: "Tall", value: "tall" } ] }
       - name: "past-events"
@@ -276,7 +276,7 @@ collections:
                 min: 3
                 max: 3
                 fields:
-                  - { label: "Photo (4:3, 1200 px wide, WebP)", name: "photo", widget: "image", allow_multiple: false, hint: "Follow the photo standards in CLAUDE.md. Nobody recognisable without their written yes." }
+                  - { label: "Photo (4:3, 1200 px wide, WebP)", name: "photo", widget: "image", allow_multiple: false, hint: "Follow the photo standards in CLAUDE.md. New photos need a written yes from anyone who can be recognised." }
                   - { label: "What the photo shows", name: "alt", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }
           - label: "Events, newest first"
             name: "events"
@@ -288,7 +288,7 @@ collections:
               - { label: "Date, in words", name: "when", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }
               - { label: "Place", name: "place", widget: "object", required: false, fields: [ { label: "English", name: "en", widget: "string", required: false }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }
               - { label: "One sentence about it", name: "text", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }
-              - { label: "Photo (4:3, 1200 px wide, WebP)", name: "photo", widget: "image", allow_multiple: false, hint: "Follow the photo standards in CLAUDE.md. Nobody recognisable without their written yes." }
+              - { label: "Photo (4:3, 1200 px wide, WebP)", name: "photo", widget: "image", allow_multiple: false, hint: "Follow the photo standards in CLAUDE.md. New photos need a written yes from anyone who can be recognised." }
               - { label: "What the photo shows", name: "alt", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }
           - label: "More talks and courses"
             name: "talks"

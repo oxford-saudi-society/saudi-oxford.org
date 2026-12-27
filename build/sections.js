@@ -20,7 +20,7 @@ const slot = (caption, lang) => `<div class="slot"><svg viewBox="0 0 24 24" aria
 
 function photo(p, lang) {
   const cap = L(p.caption, lang);
-  return `<figure class="shot ${p.shape === 'wide' || p.shape === 'tall' ? p.shape : ''}">${p.photo ? `${PIC.img(p.photo, L(p.alt, lang) || cap, p.shape === 'wide' ? '(max-width:860px) 100vw, 50vw' : '(max-width:860px) 50vw, 25vw')}<figcaption>${esc(cap)}</figcaption>` : slot(cap, lang)}</figure>`;
+  return `<figure class="shot ${p.shape === 'wide' || p.shape === 'tall' ? p.shape : ''}">${p.photo ? `${PIC.img(p.photo, L(p.alt, lang) || cap, p.shape === 'wide' ? '(max-width:860px) 100vw, 50vw' : '(max-width:860px) 50vw, 25vw', /^\d+% \d+%$/.test(p.focus || '') ? `loading="lazy" decoding="async" style="object-position:${p.focus}"` : '')}<figcaption>${esc(cap)}</figcaption>` : slot(cap, lang)}</figure>`;
 }
 const shots = (list) => list.filter((p) => p.photo || SHOW);
 const gallery = (list, lang) => shots(list).map((p) => photo(p, lang)).join('');

@@ -17,7 +17,7 @@ src/content/settings.json      fees, payment links, bank details, email, social 
 src/content/events/*.json      one file per event (titles, copy, artwork, proposed date and venue)
 src/content/venues.json        the venues events can use
 src/content/faq.json           the FAQ: sections → questions (EN + AR) with official reference links; edited in the desk under FAQ
-src/assets/photos/             real photographs used across the site (1920 px + 960 px; events/ holds square crops, 1080 + 440 px).
+src/assets/photos/             real photographs used across the site (1920 px + 960 px; past/ holds our own event photos, made by tools/polish_photos.py).
                                Photographers and licences: src/content/photo-credits.json → /photo-credits/. Add a line there for every photo added.
 src/assets/flags/              sa-gb.svg is the joined flag icon on the home page; the Saudi inscription and sword stay whole and upright. sa.svg and gb.svg are its sources
 src/assets/events/             the earlier event posters supplied by the committee (kept, no longer shown)

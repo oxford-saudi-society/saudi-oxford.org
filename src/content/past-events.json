@@ -60,10 +60,10 @@
         "en": "Dr Moudhy Al-Rashid on ancient Mesopotamia, clay tablets, and how a silent inscription becomes a living story.",
         "ar": "د. موضي الرشيد عن بلاد الرافدين القديمة وألواح الطين، وكيف يصبح النقش الصامت حكاية حيّة."
       },
-      "photo": "/assets/photos/past/2026-02-mesopotamia-talk.webp",
+      "photo": "/assets/photos/past/2026-02-mesopotamia-speaker.webp",
       "alt": {
-        "en": "Two copies of the book Between Two Rivers beside a clay tablet",
-        "ar": "نسختان من كتاب «بين النهرين» بجانب لوح طيني"
+        "en": "Dr Moudhy Al-Rashid speaking at a table, with an ancient relief on the screen behind her",
+        "ar": "د. موضي الرشيد تتحدث إلى طاولة وخلفها نقش قديم على الشاشة"
       }
     },
     {
@@ -108,6 +108,30 @@
       "alt": {
         "en": "Long dinner tables under a timber roof, with an Eid al-Adha greeting on the screen",
         "ar": "موائد عشاء طويلة تحت سقف خشبي وتهنئة عيد الأضحى على الشاشة"
+      }
+    },
+    {
+      "title": {
+        "en": "Science and mission",
+        "ar": "بين العلم والرسالة"
+      },
+      "kind": "talk",
+      "when": {
+        "en": "30 May 2025",
+        "ar": "٣٠ مايو ٢٠٢٥"
+      },
+      "place": {
+        "en": "Cohen Quadrangle",
+        "ar": "مبنى كوهين كوادرانغل"
+      },
+      "text": {
+        "en": "Dr Hayat Sindi in conversation about her path in science and biotechnology.",
+        "ar": "حوار مع د. حياة سندي عن مسيرتها في العلوم والتقنية الحيوية."
+      },
+      "photo": "/assets/photos/past/2025-05-hayat-sindi.webp",
+      "alt": {
+        "en": "Dr Hayat Sindi in conversation with a host across a small table",
+        "ar": "د. حياة سندي في حوار مع المضيفة حول طاولة صغيرة"
       }
     },
     {
@@ -172,10 +196,10 @@
         "en": "Dress, food and landscapes from every region, with Saudi coffee for all.",
         "ar": "أزياء وأطعمة ومناظر من كل منطقة، وقهوة سعودية للجميع."
       },
-      "photo": "/assets/photos/past/2024-02-founding-day.webp",
+      "photo": "/assets/photos/past/2024-02-founding-day-guests.webp",
       "alt": {
-        "en": "A hall with a large picture of Diriyah and traditional dress on display",
-        "ar": "قاعة فيها صورة كبيرة للدرعية وزيّ تقليدي معروض"
+        "en": "Three guests in Saudi dress in front of a picture of Diriyah",
+        "ar": "ثلاثة ضيوف بالزي السعودي أمام صورة للدرعية"
       }
     },
     {
@@ -204,6 +228,50 @@
     },
     {
       "title": {
+        "en": "Founding Day, 2023",
+        "ar": "يوم التأسيس ٢٠٢٣"
+      },
+      "kind": "celebration",
+      "when": {
+        "en": "26 February 2023",
+        "ar": "٢٦ فبراير ٢٠٢٣"
+      },
+      "text": {
+        "en": "A full room, green flags and a photo corner.",
+        "ar": "قاعة ممتلئة وأعلام خضراء وركن للتصوير."
+      },
+      "photo": "/assets/photos/past/2023-02-founding-day-flags.webp",
+      "alt": {
+        "en": "Three guests holding Founding Day signs in front of the Saudi flag",
+        "ar": "ثلاث ضيفات يحملن لوحات يوم التأسيس أمام العلم السعودي"
+      }
+    },
+    {
+      "title": {
+        "en": "A visit to the Oxford Union",
+        "ar": "زيارة إلى اتحاد أكسفورد"
+      },
+      "kind": "talk",
+      "when": {
+        "en": "February 2023",
+        "ar": "فبراير ٢٠٢٣"
+      },
+      "place": {
+        "en": "Oxford Union",
+        "ar": "اتحاد أكسفورد"
+      },
+      "text": {
+        "en": "Members went together to hear HRH Prince Turki Al-Faisal.",
+        "ar": "حضر الأعضاء معًا لقاء صاحب السمو الملكي الأمير تركي الفيصل."
+      },
+      "photo": "/assets/photos/past/2023-02-oxford-union.webp",
+      "alt": {
+        "en": "HRH Prince Turki Al-Faisal and an interviewer in red armchairs at the Oxford Union",
+        "ar": "صاحب السمو الملكي الأمير تركي الفيصل ومحاوره على كرسيين أحمرين في اتحاد أكسفورد"
+      }
+    },
+    {
+      "title": {
         "en": "92nd National Day",
         "ar": "اليوم الوطني ٩٢"
       },
@@ -220,10 +288,10 @@
         "en": "Food, flags and visitors from across Oxford on the college lawn.",
         "ar": "أطعمة وأعلام وزوّار من أنحاء أكسفورد في حديقة الكلية."
       },
-      "photo": "/assets/photos/past/2022-09-national-day.webp",
+      "photo": "/assets/photos/past/2022-09-national-day-friends.webp",
       "alt": {
-        "en": "A plate of cake with small National Day flags, and the Saudi flag behind it",
-        "ar": "طبق كعك عليه أعلام صغيرة لليوم الوطني وخلفه العلم السعودي"
+        "en": "Students with plates of food on a college lawn, below red-brick buildings",
+        "ar": "طلبة يحملون أطباق الطعام في حديقة كلية تحيط بها مبانٍ من الطوب الأحمر"
       }
     },
     {
@@ -312,20 +380,6 @@
     }
   ],
   "talks": [
-    {
-      "title": {
-        "en": "Dr Hayat Sindi",
-        "ar": "د. حياة سندي"
-      },
-      "detail": {
-        "en": "Science and mission",
-        "ar": "بين العلم والرسالة"
-      },
-      "when": {
-        "en": "May 2025",
-        "ar": "مايو ٢٠٢٥"
-      }
-    },
     {
       "title": {
         "en": "Google apps for entrepreneurs",

@@ -14,7 +14,7 @@ from PIL import Image, ImageFilter, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'src/assets/photos/past'
-SHAPES = {'banner': (4 / 3, (1920, 960)), 'card': (4 / 3, (1200, 640)), 'tall': (3 / 4, (960, 480))}  # width / height, saved widths
+SHAPES = {'banner': (4 / 3, (1920, 960)), 'card': (4 / 3, (1200, 640)), 'tall': (3 / 4, (960, 480)), 'square': (1, (1080, 440))}  # width / height, saved widths
 NAVY = np.array([0, 33, 71]) / 255
 LUMA = np.array([.2126, .7152, .0722])
 

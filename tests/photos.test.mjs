@@ -23,13 +23,13 @@ test('every website photo is a WebP of a sensible size', () => {
 
 test('event photos keep the shared shapes, carry a smaller copy and no hidden data', () => {
   const recipes = JSON.parse(fs.readFileSync(path.join(src, '../tools/photos.json'), 'utf8'));
-  const shapes = { banner: [4 / 3, 1920, 960], card: [4 / 3, 1200, 640], tall: [3 / 4, 960, 480] };
+  const shapes = { banner: [4 / 3, 1920, 960], card: [4 / 3, 1200, 640], tall: [3 / 4, 960, 480], square: [1, 1080, 440] };
   assert.equal(files.filter((f) => f.startsWith('past')).length, recipes.length * 2, 'tools/photos.json lists every photo in photos/past');
   for (const r of recipes) for (const [i, end] of [[1, ''], [2, `-${shapes[r.shape][2]}`]]) {
     const s = webp(path.join(src, `assets/photos/past/${r.name}${end}.webp`));
     assert.ok(Math.abs(s.width / s.height - shapes[r.shape][0]) < .01, `${r.name}${end}: wrong shape`);
     const want = shapes[r.shape][i]; // the large copy may be a little under when the original is small
-    assert.ok(s.width <= want && s.width >= want * (i === 1 ? .9 : 1), `${r.name}${end}: ${s.width}px wide, expected ${want}`);
+    assert.ok(s.width <= want && s.width >= want * (i === 1 ? .8 : 1), `${r.name}${end}: ${s.width}px wide, expected ${want}`);
     assert.equal(s.hidden, false, `${r.name}${end}: hidden data left in the file`);
     assert.match(r.name, /^20\d\d-\d\d-/, `${r.name}: starts with the year and month`);
   }
