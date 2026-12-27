@@ -53,12 +53,12 @@ function team(term, lang, roleOf, partnerList) {
   const members = ((term && term.members) || []).filter((m) => m.name), isExec = (m) => (roleOf(m.role) || {}).cat === 'exec';
   const card = (m) => {
     const name = (lang === 'ar' && m.nameAr) || m.name;
-    return `<li class="mate"><div class="face">${m.photo ? `<img src="${esc(m.photo)}" alt="" loading="lazy">` : BUST + (SHOW ? `<span class="ph">[${esc(U[lang].photo)}]</span>` : '')}</div><b>${esc(name)}</b><span>${esc(L(roleOf(m.role), lang) || m.role)}</span></li>`;
+    return `<li class="mate"><div class="face">${m.photo ? `<img src="${esc(m.photo)}" alt="" loading="lazy">` : BUST + (SHOW ? `<span class="ph">[${esc(U[lang].photo)}]</span>` : '')}</div><b>${esc(name)}</b>${m.role === 'member' ? '' : `<span>${esc(L(roleOf(m.role), lang) || m.role)}</span>`}</li>`;
   };
-  const row = (list, cls) => list.length ? `<ul class="mates ${cls}">${list.map(card).join('')}</ul>` : '';
+  const row = (list, cls, title) => list.length ? `<h3 class="mates-h">${title}</h3><ul class="mates ${cls}">${list.map(card).join('')}</ul>` : '';
   const named = partnerList.filter((p) => p.name).map((p) => esc(p.name));
   const by = named.length ? named.join(' · ') : SHOW ? `<span class="ph">${lang === 'ar' ? '[اسم الشريك]' : '[Partner name]'}</span>` : '';
-  return row(members.filter(isExec), 'leads') + row(members.filter((m) => !isExec(m)), '') + (by ? `<p class="with">${lang === 'ar' ? 'بالشراكة مع' : 'In partnership with'} <b>${by}</b></p>` : '');
+  return row(members.filter(isExec), 'leads', lang === 'ar' ? 'اللجنة الإدارية' : 'Management committee') + row(members.filter((m) => !isExec(m)), '', lang === 'ar' ? 'أعضاء اللجنة' : 'Committee members') + (by ? `<p class="with">${lang === 'ar' ? 'بالشراكة مع' : 'In partnership with'} <b>${by}</b></p>` : '');
 }
 
 /* community: one section for current students, one for alumni; name, degree, LinkedIn */

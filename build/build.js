@@ -111,9 +111,10 @@ function memberCard(m, lang) {
   return `<div class="person"><div class="av">${av}</div><p class="nm">${shown ? esc(shown).replace(/\S+-\S+/g, '<span class="nw">$&</span>') : ph(S[lang].namePh)}</p><p class="rl">${esc(role)}${m.college ? ' · ' + esc(m.college) : ''}</p></div>`;
 }
 function committeeGrid(c, lang) {
+  const label = (k) => (c.current && k === 'exec' ? ['Management committee', 'اللجنة الإدارية'] : c.current && k === 'other' ? ['Committee members', 'أعضاء اللجنة'] : CATS[k])[lang === 'ar' ? 1 : 0];
   const groups = {}; const order = ['exec', 'events', 'media', 'other'];
   (c.members || []).forEach((m) => { const r = roleOf(m.role); const k = r ? (r.cat || 'other') : 'other'; (groups[k] = groups[k] || []).push(m); });
-  return order.filter((k) => groups[k]).map((k) => `<div class="cat"><p class="lbl">${esc(CATS[k][lang === 'ar' ? 1 : 0])}</p><div class="grid4 cm-grid">${groups[k].map((m) => memberCard(m, lang)).join('')}</div></div>`).join('');
+  return order.filter((k) => groups[k]).map((k) => `<div class="cat"><p class="lbl">${esc(label(k))}</p><div class="grid4 cm-grid">${groups[k].map((m) => memberCard(m, lang)).join('')}</div></div>`).join('');
 }
 const currentTerm = () => committees.find((c) => c.current) || committees[0] || null;
 function committeesHtml(lang) {

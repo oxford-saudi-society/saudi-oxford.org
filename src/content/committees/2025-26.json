@@ -4,12 +4,36 @@
   "members": [
     {
       "role": "president",
+      "name": "Hassan Bucklain",
+      "nameAr": "حسن بقلين",
+      "college": ""
+    },
+    {
+      "role": "secretary",
+      "name": "Mohammed Almanie",
+      "nameAr": "محمد المنيع",
+      "college": ""
+    },
+    {
+      "role": "treasurer",
+      "name": "Khalifa Aljabr",
+      "nameAr": "خليفة الجبر",
+      "college": ""
+    },
+    {
+      "role": "senior-member",
+      "name": "Christian Sahner",
+      "nameAr": "كريستيان ساهنر",
+      "college": ""
+    },
+    {
+      "role": "member",
       "name": "Abdulrahman Al-Qahtani",
       "nameAr": "عبدالرحمن القحطاني",
       "college": ""
     },
     {
-      "role": "vice-president",
+      "role": "member",
       "name": "Ahmed Al-Sulami",
       "nameAr": "أحمد السلمي",
       "college": ""
@@ -36,12 +60,6 @@
       "role": "member",
       "name": "Yousef Bukhari",
       "nameAr": "يوسف بخاري",
-      "college": ""
-    },
-    {
-      "role": "member",
-      "name": "Hassan Bucklain",
-      "nameAr": "حسن بقلين",
       "college": ""
     }
   ]

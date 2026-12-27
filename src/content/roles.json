@@ -24,6 +24,12 @@
     "cat": "exec"
   },
   {
+    "id": "senior-member",
+    "en": "Senior Member",
+    "ar": "المشرف الأكاديمي",
+    "cat": "exec"
+  },
+  {
     "id": "events",
     "en": "Events Officer",
     "ar": "مسؤول الفعاليات",
