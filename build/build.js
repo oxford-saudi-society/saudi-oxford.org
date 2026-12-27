@@ -34,6 +34,8 @@ function englishOnly($) {
 }
 const roles = readJson(path.join(SRC, 'content/roles.json'));
 const committees = readDir(path.join(SRC, 'content/committees')).sort((a, b) => String(b.term).localeCompare(String(a.term)));
+// the sitting committee: officers in the order they are entered, then its members from A to Z
+committees.filter((c) => c.current && c.members).forEach((c) => { const plain = (m) => m.role === 'member'; c.members = [...c.members.filter((m) => !plain(m)), ...c.members.filter(plain).sort((a, b) => a.name.localeCompare(b.name, 'en'))]; });
 const events = EV.loadEvents();
 const faq = FAQ.load();
 const optional = (f, d) => { const p = path.join(SRC, 'content', f); return fs.existsSync(p) ? readJson(p) : d; };
