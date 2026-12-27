@@ -5,7 +5,7 @@ const BASE = 'http://127.0.0.1:8788';
 let n = 0, bad = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL ' + m); } };
 (async () => {
   const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
-  const pages = ['/', '/about/', '/events/', '/events/eid-al-fitr-celebration/', '/community/', '/committees/', '/ideas/', '/join/', '/partners/', '/contact/', '/faq/', '/photo-credits/', '/privacy/', '/terms/', '/account/', '/t/not-a-ticket', '/admin/events/', '/404.html'];
+  const pages = ['/', '/about/', '/events/', '/past-events/', '/gallery/', '/events/eid-al-fitr-celebration/', '/community/', '/committees/', '/ideas/', '/join/', '/partners/', '/contact/', '/faq/', '/photo-credits/', '/privacy/', '/terms/', '/account/', '/t/not-a-ticket', '/admin/events/', '/404.html'];
   for (const [w, h] of [[1280, 800], [360, 740]]) {
     const p = await (await b.newContext({ viewport: { width: w, height: h } })).newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
     for (const u of pages) {
@@ -22,6 +22,9 @@ let n = 0, bad = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log('FA
   await p.goto(BASE + '/'); ok(await p.locator('.mate').count() === 11 && await p.locator('.mate .face').count() === 11, 'eleven committee cards, each with a portrait space');
   const az = await p.locator('.mates:not(.leads) .mate b').allInnerTexts(); ok(az.length > 1 && az.join() === [...az].sort((a, b) => a.localeCompare(b, 'en')).join(), 'committee members from A to Z: ' + az.join());
   ok(await p.locator('.flags img').count() === 2 && await p.evaluate(() => [...document.querySelectorAll('.flags')].every((f) => f.children.length === 1 && f.firstChild.naturalWidth)), 'one joined flag in each place');
+  ok(await p.locator('#home-gallery .shot img').count() === 6, 'six event photos on the home page');
+  await p.goto(BASE + '/past-events/'); ok(await p.locator('.pe').count() === 12 && await p.locator('.pe-talks li').count() === 6, 'past events: twelve cards, six talks');
+  for (const u of ['/past-events/', '/gallery/']) { await p.goto(BASE + u); const lost = await p.evaluate(async () => { const all = [...document.images]; all.forEach((i) => { i.loading = 'eager'; }); await Promise.all(all.map((i) => i.decode().catch(() => {}))); return all.filter((i) => !i.naturalWidth).map((i) => i.src); }); ok(!lost.length, u + ' photos missing: ' + lost); }
   await p.goto(BASE + '/community/'); ok((await p.locator('.dir-band h2').allInnerTexts()).join() === 'Current students,Alumni', 'community sections');
   await p.goto(BASE + '/join/'); ok(await p.locator('#f-name-ar').count() === 0, 'no Arabic name field'); ok(await p.locator('[data-f="name"]').count() === 1, 'name field stays');
   console.log(`${n} checks, ${bad} failures`); await b.close(); process.exit(bad ? 1 : 0);

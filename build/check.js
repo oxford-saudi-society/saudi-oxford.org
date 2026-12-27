@@ -53,10 +53,12 @@ for (const page of pages) {
   let route = rel.replace(/^ar[\\/]?/, '').replace(/[\\/]$/, '');
   const isEventPage = /^events[\\/].+/.test(route);
   if (isEventPage) route = 'events'; // event pages highlight Events
+  const isPast = route === 'past-events';
+  if (isPast) c($('.pe').length >= 6 && $('.pe-mosaic img').length === 3 && $('#v-past-events img').toArray().slice(1).every((el) => ($(el).attr('alt') || '').trim()), 'past events need their cards, three lead photos and alt text');
   if (main.includes(route)) c($('nav.main a[data-r].on').length === 1, `nav highlight count ${$('nav.main a[data-r].on').length}`);
   const tabs = ['', 'events', 'community', 'ideas', 'join'];
   c($('nav.tabbar a[data-r]').length === 5, 'tab bar should have five tabs');
-  c($('nav.tabbar a[data-r].on').length === (tabs.includes(route) ? 1 : 0), `tab highlight count ${$('nav.tabbar a[data-r].on').length}`);
+  c($('nav.tabbar a[data-r].on').length === (tabs.includes(route) || isPast ? 1 : 0), `tab highlight count ${$('nav.tabbar a[data-r].on').length}`);
   if (isEventPage) {
     c($('.ev-detail').length === 1 && $('.ev-art img[alt]').length === 1, 'event page needs one detail block with alt text');
     c($('#reg-cta').length === 1 && $('#reg-dialog').length === 1, 'event page needs the registration control and dialog');

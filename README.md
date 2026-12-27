@@ -33,6 +33,8 @@ src/content/people/*.json      one file per community-directory profile (photos 
 src/content/committees/*.json  one file per committee year (2025-26.json, 2024-25.json …); "current": true marks the sitting committee
 src/content/roles.json         the list of committee roles (rarely changes)
 src/content/gallery.json       event photos (photos in src/assets/gallery/); the Photos page appears once there is one
+src/content/past-events.json   the Past events page: main event, cards and the list of talks (photos in src/assets/photos/past/)
+tools/polish_photos.py         gives event photos the shared look; tools/photos.json lists the crops. The rules are in CLAUDE.md, Photo standards
 src/content/partners.json      partner names, logos and links (logos in src/assets/partners/)
 src/content/welcome.json       the President's welcome; shown only when "approved" is true
 src/template.html              the page design and all fixed wording (English + Arabic side by side)

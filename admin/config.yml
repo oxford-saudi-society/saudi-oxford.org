@@ -252,9 +252,52 @@ collections:
             summary: "{{fields.caption.en}}"
             hint: "The Photos page opens with the first photo; the home page shows a block of six once there are six."
             fields:
-              - { label: "Photo (about 1600 px wide, under 500 KB)", name: "photo", widget: "image", required: false, allow_multiple: false, hint: "Only with the consent of the people in it." }
+              - { label: "Photo (about 1600 px wide, under 500 KB)", name: "photo", widget: "image", required: false, allow_multiple: false, hint: "Follow the photo standards in CLAUDE.md. Nobody recognisable without their written yes." }
               - { label: "Caption", name: "caption", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }
               - { label: "Shape", name: "shape", widget: "select", required: false, default: "", options: [ { label: "Normal", value: "" }, { label: "Wide", value: "wide" }, { label: "Tall", value: "tall" } ] }
+      - name: "past-events"
+        label: "Past events"
+        file: "src/content/past-events.json"
+        media_folder: "/src/assets/photos/past"
+        public_folder: "/assets/photos/past"
+        fields:
+          - label: "Main event, at the top"
+            name: "lead"
+            widget: "object"
+            fields:
+              - { label: "Title", name: "title", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }
+              - { label: "Kind", name: "kind", widget: "select", options: [ { label: "Talk", value: "talk" }, { label: "Celebration", value: "celebration" }, { label: "Culture", value: "culture" }, { label: "Workshop", value: "workshop" }, { label: "Social", value: "social" } ] }
+              - { label: "Date, in words", name: "when", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }
+              - { label: "Place", name: "place", widget: "object", required: false, fields: [ { label: "English", name: "en", widget: "string", required: false }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }
+              - { label: "One sentence about it", name: "text", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }
+              - label: "Three photos (the first is tall)"
+                name: "photos"
+                widget: "list"
+                min: 3
+                max: 3
+                fields:
+                  - { label: "Photo (4:3, 1200 px wide, WebP)", name: "photo", widget: "image", allow_multiple: false, hint: "Follow the photo standards in CLAUDE.md. Nobody recognisable without their written yes." }
+                  - { label: "What the photo shows", name: "alt", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }
+          - label: "Events, newest first"
+            name: "events"
+            widget: "list"
+            summary: "{{fields.title.en}}"
+            fields:
+              - { label: "Title", name: "title", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }
+              - { label: "Kind", name: "kind", widget: "select", options: [ { label: "Talk", value: "talk" }, { label: "Celebration", value: "celebration" }, { label: "Culture", value: "culture" }, { label: "Workshop", value: "workshop" }, { label: "Social", value: "social" } ] }
+              - { label: "Date, in words", name: "when", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }
+              - { label: "Place", name: "place", widget: "object", required: false, fields: [ { label: "English", name: "en", widget: "string", required: false }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }
+              - { label: "One sentence about it", name: "text", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }
+              - { label: "Photo (4:3, 1200 px wide, WebP)", name: "photo", widget: "image", allow_multiple: false, hint: "Follow the photo standards in CLAUDE.md. Nobody recognisable without their written yes." }
+              - { label: "What the photo shows", name: "alt", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }
+          - label: "More talks and courses"
+            name: "talks"
+            widget: "list"
+            summary: "{{fields.title.en}}"
+            fields:
+              - { label: "Title", name: "title", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }
+              - { label: "Detail", name: "detail", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }
+              - { label: "Date, in words", name: "when", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }
       - name: "partners"
         label: "Partners"
         file: "src/content/partners.json"

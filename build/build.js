@@ -40,6 +40,7 @@ const events = EV.loadEvents();
 const faq = FAQ.load();
 const optional = (f, d) => { const p = path.join(SRC, 'content', f); return fs.existsSync(p) ? readJson(p) : d; };
 const photos = optional('gallery.json', { photos: [] }).photos || [];
+const past = readJson(path.join(SRC, 'content/past-events.json'));
 const partnerList = optional('partners.json', { partners: [] }).partners || [];
 const photoCredits = optional('photo-credits.json', { photos: [] }).photos || [];
 const hasPhotos = SEC.shots(photos).length > 0;
@@ -55,6 +56,7 @@ const ROUTES = [
             ar: 'ملتقى السعوديين وأصدقاء المملكة في أكسفورد. فعاليات وعضوية وتطوّع ومجتمع للطلبة والباحثين والخريجين والأصدقاء السعوديين في جامعة أكسفورد.' } },
   { id: 'about', path: 'about', title: { en: 'About', ar: 'عن الجمعية' }, desc: { en: 'Who we are, what we stand for and the committee behind the Oxford Saudi Society.', ar: 'من نحن وما نؤمن به واللجنة التي تقف خلف الجمعية السعودية في أكسفورد.' } },
   { id: 'events', path: 'events', title: { en: 'Events & Gatherings', ar: 'فعاليات وأنشطة الجمعية' }, desc: { en: 'The Oxford Saudi Society programme for 2026–27: celebrations, community gatherings, research conversations and shared traditions in Oxford. Dates and venues are proposed until confirmed.', ar: 'برنامج الجمعية السعودية في أكسفورد ٢٠٢٦–٢٠٢٧: احتفالات ولقاءات مجتمعية وحوارات بحثية وتقاليد مشتركة. المواعيد والأماكن مقترحة حتى تأكيدها.' } },
+  { id: 'past-events', path: 'past-events', nav: 'events', title: { en: 'Past events', ar: 'فعاليات سابقة' }, desc: { en: 'National Days, Eids, talks and culture tables: what the Oxford Saudi Society has done over the past ten years.', ar: 'أيام وطنية وأعياد ولقاءات وموائد ثقافية: ما قدّمته الجمعية السعودية في أكسفورد في السنوات العشر الماضية.' }, og: '/assets/photos/past/2022-09-national-day-banner.webp' },
   { id: 'community', path: 'community', title: { en: 'Community', ar: 'مجتمعنا' }, desc: { en: 'Students, alumni and friends of the Oxford Saudi Society — a public directory of people who have chosen to be listed.', ar: 'طلبة وخريجون وأصدقاء الجمعية السعودية في أكسفورد — دليل عام لمن اختار الظهور فيه.' } },
   { id: 'ideas', path: 'ideas', title: { en: 'Ideas', ar: 'أفكار' }, desc: { en: 'Suggest, vote on and discuss ideas for the Oxford Saudi Society — the committee reviews the board every term.', ar: 'اقترح أفكاراً للجمعية السعودية في أكسفورد وصوّت عليها وناقشها — تراجع اللجنة اللوحة كل فصل دراسي.' } },
   { id: 'join', path: 'join', title: { en: 'Join', ar: 'انضم إلينا' }, desc: { en: 'Join the Oxford Saudi Society: free for Saudi nationals with an Oxford connection, a small annual fee for other members. Or subscribe to the mailing list, or register to volunteer.', ar: 'انضم إلى الجمعية السعودية في أكسفورد: عضوية مجانية للسعوديين المرتبطين بأكسفورد ورسم سنوي بسيط لغيرهم. أو اشترك في القائمة البريدية أو سجّل للتطوع.' } },
@@ -182,6 +184,7 @@ function renderLang(lang) {
   if (lang === 'ar') $('.hero-name').attr({ lang: 'en', dir: 'ltr' });
   $('#home-people').html(SEC.team(cur, lang, roleOf, partnerList));
   $('#home-gallery').html(SEC.galleryHome(photos, lang)); $('#gallery-grid').html(SEC.gallery(photos, lang));
+  $('#past-lead').html(SEC.pastLead(past.lead, lang)); $('#past-cards').html(SEC.pastCards(past.events, lang)); $('#past-talks').html(SEC.pastTalks(past.talks, lang));
   $('#partners-grid').html(SEC.partners(partnerList, lang));
   $('#credit-list').html(SEC.photoCredits(photoCredits, lang));
   $('#welcome').html(SEC.welcome(welcomeNote, lang));

@@ -2,90 +2,122 @@
   "photos": [
     {
       "caption": {
-        "en": "National Day evening",
-        "ar": "أمسية اليوم الوطني"
+        "en": "Eid al-Adha dinner, 2025",
+        "ar": "عشاء عيد الأضحى ٢٠٢٥"
       },
-      "photo": "",
+      "photo": "/assets/photos/past/2025-06-eid-al-adha-dinner.webp",
       "shape": "wide"
     },
     {
       "caption": {
-        "en": "Welcome gathering",
-        "ar": "لقاء الترحيب"
+        "en": "National Day, 2024",
+        "ar": "اليوم الوطني ٢٠٢٤"
       },
-      "photo": "",
+      "photo": "/assets/photos/past/2024-09-national-day-tall.webp",
       "shape": "tall"
     },
     {
       "caption": {
-        "en": "Ramadan iftar table",
-        "ar": "مائدة إفطار رمضان"
+        "en": "Founding Day, 2025",
+        "ar": "يوم التأسيس ٢٠٢٥"
       },
-      "photo": "",
+      "photo": "/assets/photos/past/2025-02-founding-day-table.webp",
       "shape": ""
     },
     {
       "caption": {
-        "en": "Saudi coffee and dates",
-        "ar": "قهوة سعودية وتمر"
+        "en": "National Day, 2022",
+        "ar": "اليوم الوطني ٢٠٢٢"
       },
-      "photo": "",
+      "photo": "/assets/photos/past/2022-09-national-day.webp",
       "shape": ""
     },
     {
       "caption": {
-        "en": "Research and careers evening",
-        "ar": "أمسية البحث والمسار المهني"
+        "en": "Eid al-Fitr, 2025",
+        "ar": "عيد الفطر ٢٠٢٥"
       },
-      "photo": "",
-      "shape": "wide"
-    },
-    {
-      "caption": {
-        "en": "Eid celebration",
-        "ar": "معايدة العيد"
-      },
-      "photo": "",
+      "photo": "/assets/photos/past/2025-04-eid-al-fitr.webp",
       "shape": ""
     },
     {
       "caption": {
-        "en": "Summer games in University Parks",
-        "ar": "الألعاب الصيفية في حدائق الجامعة"
+        "en": "One World Week, 2017",
+        "ar": "أسبوع العالم الواحد ٢٠١٧"
       },
-      "photo": "",
+      "photo": "/assets/photos/past/2017-02-one-world-week.webp",
+      "shape": ""
+    },
+    {
+      "caption": {
+        "en": "Founding Day coffee, 2025",
+        "ar": "قهوة يوم التأسيس ٢٠٢٥"
+      },
+      "photo": "/assets/photos/past/2025-02-founding-day-coffee.webp",
       "shape": "tall"
     },
     {
       "caption": {
-        "en": "Committee photo",
-        "ar": "صورة اللجنة"
+        "en": "Nabati poetry evening, 2023",
+        "ar": "أمسية الشعر النبطي ٢٠٢٣"
       },
-      "photo": "",
-      "shape": ""
-    },
-    {
-      "caption": {
-        "en": "Annual dinner",
-        "ar": "العشاء السنوي"
-      },
-      "photo": "",
+      "photo": "/assets/photos/past/2023-06-nabati-poetry.webp",
       "shape": "wide"
     },
     {
       "caption": {
-        "en": "Graduation day",
-        "ar": "يوم التخرج"
+        "en": "Between two rivers, 2026",
+        "ar": "بين النهرين ٢٠٢٦"
       },
-      "photo": "",
+      "photo": "/assets/photos/past/2026-02-mesopotamia-talk.webp",
       "shape": ""
     },
     {
       "caption": {
-        "en": "Annual dinner",
-        "ar": "العشاء السنوي"
+        "en": "National Day, 2016",
+        "ar": "اليوم الوطني ٢٠١٦"
       },
-      "photo": "",
+      "photo": "/assets/photos/past/2016-09-national-day-cake.webp",
+      "shape": ""
+    },
+    {
+      "caption": {
+        "en": "Founding Day, 2024",
+        "ar": "يوم التأسيس ٢٠٢٤"
+      },
+      "photo": "/assets/photos/past/2024-02-founding-day.webp",
+      "shape": ""
+    },
+    {
+      "caption": {
+        "en": "Leading change, 2025",
+        "ar": "قيادة التحوّل ٢٠٢٥"
+      },
+      "photo": "/assets/photos/past/2025-07-leadership-talk.webp",
+      "shape": "wide"
+    },
+    {
+      "caption": {
+        "en": "A table from home, 2022",
+        "ar": "مائدة من الوطن ٢٠٢٢"
+      },
+      "photo": "/assets/photos/past/2022-02-culture-table.webp",
+      "shape": ""
+    },
+    {
+      "caption": {
+        "en": "Founding Day lunch, 2025",
+        "ar": "غداء يوم التأسيس ٢٠٢٥"
+      },
+      "photo": "/assets/photos/past/2025-02-founding-day-food.webp",
+      "shape": ""
+    },
+    {
+      "caption": {
+        "en": "Eid by the lake, 2018",
+        "ar": "عيد على البحيرة ٢٠١٨"
+      },
+      "photo": "/assets/photos/past/2018-08-eid-trip.webp",
       "shape": ""
     }
   ]

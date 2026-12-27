@@ -2,6 +2,7 @@
 /* Data-driven blocks of the public pages: placeholders, portraits, photo grid, partners, the guide index and the year ahead.
    Every placeholder disappears by itself once the committee fills in the matching field in the website editor. */
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const PIC = require('./pictures.js');
 const L = (o, lang) => (o && typeof o === 'object') ? (o[lang] || o.en || '') : (o || '');
 const num = (n, lang) => new Intl.NumberFormat(lang === 'ar' ? 'ar-SA-u-nu-arab' : 'en-GB').format(n);
 
@@ -19,12 +20,21 @@ const slot = (caption, lang) => `<div class="slot"><svg viewBox="0 0 24 24" aria
 
 function photo(p, lang) {
   const cap = L(p.caption, lang);
-  return `<figure class="shot ${p.shape === 'wide' || p.shape === 'tall' ? p.shape : ''}">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(cap)}" loading="lazy" decoding="async"><figcaption>${esc(cap)}</figcaption>` : slot(cap, lang)}</figure>`;
+  return `<figure class="shot ${p.shape === 'wide' || p.shape === 'tall' ? p.shape : ''}">${p.photo ? `${PIC.img(p.photo, L(p.alt, lang) || cap, p.shape === 'wide' ? '(max-width:860px) 100vw, 50vw' : '(max-width:860px) 50vw, 25vw')}<figcaption>${esc(cap)}</figcaption>` : slot(cap, lang)}</figure>`;
 }
 const shots = (list) => list.filter((p) => p.photo || SHOW);
 const gallery = (list, lang) => shots(list).map((p) => photo(p, lang)).join('');
 const SHAPES = ['wide', 'tall', '', '', '', '']; // six photos that fill the home mosaic exactly
 const galleryHome = (list, lang) => { const six = shots(list).slice(0, 6); return six.length < 6 ? '' : six.map((p, i) => photo(Object.assign({}, p, { shape: SHAPES[i] }), lang)).join(''); };
+
+/* past events: one told at length, the rest as cards, then the talks and courses as a list */
+const KINDS = { talk: { en: 'Talk', ar: 'لقاء' }, celebration: { en: 'Celebration', ar: 'احتفال' }, culture: { en: 'Culture', ar: 'ثقافة' }, workshop: { en: 'Workshop', ar: 'ورشة' }, social: { en: 'Social', ar: 'لقاء اجتماعي' } };
+const whenWhere = (e, lang) => `<p class="pe-when">${esc(L(e.when, lang))}${e.place ? ` · ${esc(L(e.place, lang))}` : ''}</p>`;
+const kind = (e, lang) => `<p class="pe-kind">${esc(L(KINDS[e.kind], lang))}</p>`;
+const pastLead = (e, lang) => `<div class="pe-copy">${kind(e, lang)}<h2 class="big-h">${esc(L(e.title, lang))}</h2><p class="lede">${esc(L(e.text, lang))}</p>${whenWhere(e, lang)}</div>
+      <div class="pe-mosaic">${e.photos.map((p, i) => PIC.img(p.photo, L(p.alt, lang), i ? '(max-width:860px) 40vw, 22vw' : '(max-width:860px) 60vw, 33vw')).join('')}</div>`;
+const pastCards = (list, lang) => list.map((e) => `<li class="pe"><div class="pe-img">${PIC.img(e.photo, L(e.alt, lang), '(max-width:640px) 100vw, (max-width:1000px) 50vw, 33vw')}</div>${kind(e, lang)}<h3>${esc(L(e.title, lang))}</h3>${whenWhere(e, lang)}<p>${esc(L(e.text, lang))}</p></li>`).join('');
+const pastTalks = (list, lang) => list.map((e) => `<li><b>${esc(L(e.title, lang))}</b><span>${esc(L(e.detail, lang))}</span><span class="pe-date">${esc(L(e.when, lang))}</span></li>`).join('');
 
 const partners = (list, lang) => list.filter((p) => p.name || SHOW).map((p) => {
   const inner = p.logo ? `<img src="${esc(p.logo)}" alt="${esc(p.name)}" loading="lazy">` : (p.name ? `<b>${esc(p.name)}</b>` : `<span class="ph">${esc(U[lang].logo)}</span>`);
@@ -80,4 +90,4 @@ function directory(people, group, lang, linkedinUrl) {
 /* who took each photograph and under which licence */
 const photoCredits = (list, lang) => list.map((p) => `<li><b>${esc(L(p.title, lang))}</b><span><bdi>${esc(p.by)}</bdi> · ${p.licenceUrl ? `<a href="${esc(p.licenceUrl)}" target="_blank" rel="license noopener"><bdi>${esc(p.licence)}</bdi></a>` : (lang === 'ar' ? 'ملكية عامة' : esc(p.licence))} · <a href="${esc(p.source)}" target="_blank" rel="noopener">${lang === 'ar' ? 'المصدر' : 'Source'}</a></span></li>`).join('');
 
-module.exports = { SHOW, galleryHome, shots, BUST, slot, gallery, partners, welcome, guide, upcoming, team, who, GROUPS, directory, photoCredits, num };
+module.exports = { SHOW, pastLead, pastCards, pastTalks, galleryHome, shots, BUST, slot, gallery, partners, welcome, guide, upcoming, team, who, GROUPS, directory, photoCredits, num };
