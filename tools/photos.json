@@ -22,6 +22,7 @@
   {"name": "2024-02-football-team", "shape": "card", "from": "2 With people/2024-02 Football - 01.jpg", "crop": [0.04, 0, 0.76, 1], "light": 0.33},
   {"name": "2024-02-founding-day", "shape": "card", "from": "1 No recognisable faces/2024-02-28 Founding Day - 04.jpg", "crop": [0.3, 0.21, 0.98, 0.89]},
   {"name": "2024-02-founding-day-display", "shape": "card", "from": "2 With people/2024-02-28 Founding Day - 08.jpg", "crop": [0, 0, 1, 1]},
+  {"name": "2024-02-founding-day-display-banner", "shape": "banner", "from": "2 With people/2024-02-28 Founding Day - 08.jpg", "crop": [0, 0, 1, 1]},
   {"name": "2024-02-founding-day-dress", "shape": "square", "from": "2 With people/2024-02-28 Founding Day - 07.jpg", "crop": [0.355, 0.12, 1, 0.98]},
   {"name": "2024-02-founding-day-guests", "shape": "card", "from": "2 With people/2024-02-28 Founding Day - 07.jpg", "crop": [0, 0, 1, 1]},
   {"name": "2024-02-founding-day-hall-banner", "shape": "banner", "from": "2 With people/2024-02-28 Founding Day - 05.jpg", "crop": [0, 0, 1, 1]},
