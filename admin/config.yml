@@ -265,7 +265,6 @@ collections:
           - { label: "Role", name: "role", widget: "select", options: [ { label: "President", value: "president" }, { label: "Vice President", value: "vice-president" }, { label: "Secretary", value: "secretary" }, { label: "Treasurer", value: "treasurer" }, { label: "Senior Member", value: "senior-member" }, { label: "Events Officer", value: "events" }, { label: "Social Secretary", value: "social" }, { label: "Media Officer", value: "media" }, { label: "Outreach Officer", value: "outreach" }, { label: "Committee member", value: "member" } ] }
           - { label: "Name", name: "name", widget: "string", required: false }
           - { label: "Name in Arabic", name: "nameAr", widget: "string", required: false }
-          - { label: "Name as typed in the members' form", name: "formName", widget: "string", required: false, hint: "Only if it is spelled differently there. It links their picture to this person and is not shown." }
           - { label: "College", name: "college", widget: "string", required: false }
           - { label: "Portrait (4:5, at least 800 px wide)", name: "photo", widget: "image", required: false, allow_multiple: false, hint: "With the member's consent. Until there is one, their initials are shown." }
 
