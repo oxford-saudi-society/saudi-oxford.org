@@ -51,11 +51,14 @@ for (const page of pages) {
   c(!/undefined|\[object|NaN\b/.test(text), 'suspicious text (undefined/[object/NaN)');
   const main = ['', 'about', 'events', 'community', 'ideas', 'join', 'faq'];
   let route = rel.replace(/^ar[\\/]?/, '').replace(/[\\/]$/, '');
-  const isEventPage = /^events[\\/].+/.test(route);
+  const isEventPage = /^events[\\/].+/.test(route), isStory = /^news[\\/].+/.test(route);
   if (isEventPage) route = 'events'; // event pages highlight Events
   const isPast = route === 'past-events';
   if (isPast) c($('.pe').length >= 6 && $('.pe-mosaic img').length === 3 && $('#v-past-events img').toArray().slice(1).every((el) => ($(el).attr('alt') || '').trim()), 'past events need their cards, three lead photos and alt text');
-  if (main.includes(route)) c($('nav.main a[data-r].on').length === 1, `nav highlight count ${$('nav.main a[data-r].on').length}`);
+  c($('nav.main a[data-r="news"], nav.main a[data-r="ideas"]').length === 1, 'the top menu holds News once it is live, and Ideas until then');
+  if (route === 'news') c($('.nw-list > li').length >= 3 && $('.nw-list :is(h2,h3) a').length >= 3 && $('.nw-list img').toArray().every((el) => ($(el).attr('alt') || '').trim()), 'the news page needs its stories, their links and alt text');
+  if (isStory) c($('h1').length === 1 && $('.nw-text p').length > 0 && $('.nw-story .nw-meta time').length === 1, 'a story needs one headline, a date and a text');
+  if (route === 'news' || isStory || (main.includes(route) && !(route === 'ideas' && !$('nav.main a[data-r="ideas"]').length))) c($('nav.main a[data-r].on').length === 1, `nav highlight count ${$('nav.main a[data-r].on').length}`);
   const tabs = ['', 'events', 'community', 'ideas', 'join'];
   c($('nav.tabbar a[data-r]').length === 5, 'tab bar should have five tabs');
   c($('nav.tabbar a[data-r].on').length === (tabs.includes(route) || isPast ? 1 : 0), `tab highlight count ${$('nav.tabbar a[data-r].on').length}`);

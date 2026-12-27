@@ -24,6 +24,7 @@ const routes = ['', 'about', 'events', 'community', 'ideas', 'join', 'faq', 'pri
         const m = await p.evaluate(() => ({
           sw: document.documentElement.scrollWidth, iw: window.innerWidth,
           dir: document.documentElement.dir, lang: document.documentElement.lang,
+          newsLive: !!document.querySelector('nav.main a[data-r="news"]'),
           navOn: [...document.querySelectorAll('nav.main a[data-r].on')].map(a => a.dataset.r),
           tabOn: [...document.querySelectorAll('nav.tabbar a[data-r].on')].map(a => a.dataset.r),
           navShown: getComputedStyle(document.querySelector('nav.main')).display !== 'none',
@@ -37,7 +38,7 @@ const routes = ['', 'about', 'events', 'community', 'ideas', 'join', 'faq', 'pri
         c(m.sw <= m.iw + 1, `${tag} horizontal overflow ${m.sw}>${m.iw}`);
         c((m.dir === 'rtl') === (lang === 'ar'), `${tag} dir`);
         c(m.page === 1, `${tag} page count`);
-        const main = ['', 'about', 'events', 'community', 'ideas', 'join', 'faq'];
+        const main = ['', 'about', 'events', 'community', 'join', 'faq', ...(m.newsLive ? [] : ['ideas'])];
         c(main.includes(r) ? (m.navOn.length === 1 && m.navOn[0] === (r || 'home')) : m.navOn.length === 0, `${tag} nav highlight ${m.navOn}`);
         const tabs = ['', 'events', 'community', 'ideas', 'join'];
         c(tabs.includes(r) ? (m.tabOn.length === 1 && m.tabOn[0] === (r || 'home')) : m.tabOn.length === 0, `${tag} tab highlight ${m.tabOn}`);

@@ -33,6 +33,7 @@ src/content/people/*.json      one file per community-directory profile (photos 
 src/content/committees/*.json  one file per committee year (2025-26.json, 2024-25.json …); "current": true marks the sitting committee
 src/content/roles.json         the list of committee roles (rarely changes)
 src/content/gallery.json       event photos (photos in src/assets/gallery/); the Photos page appears once there is one
+src/content/news/*.json        one file per news story (photos in src/assets/news/); the News tab appears on the published site once there are four
 src/content/past-events.json   the Past events page: main event, cards and the list of talks (photos in src/assets/photos/past/)
 tools/polish_photos.py         gives event photos the shared look; tools/photos.json lists the crops. The rules are in CLAUDE.md, Photo standards
 src/content/partners.json      partner names, logos and links (logos in src/assets/partners/)
@@ -44,6 +45,7 @@ src/assets/                    seal, share image, favicons, directory photos
 admin/                         the committee desk (Decap CMS) and its configuration
 build/build.js                 turns src/ into dist/
 build/sections.js              the photo, partner, welcome, guide and "What's on" blocks
+build/news.js                  the News page, story pages and the home page's latest news
 build/check.js                 checks the built site (links, translations, forms) — run before launch changes
 netlify.toml                   tells Netlify how to build
 ```
@@ -56,6 +58,7 @@ Go to **https://www.saudi-oxford.org/admin/** and sign in with GitHub. The main 
 |---|---|---|
 | **Settings** | fees, Stripe links, bank details, society email, social links, founded year, privacy notice date | "Fees are confirmed" → tick *Fees confirmed* and the [brackets] disappear |
 | **Events** | the Events page and the "Next event" box on the home page | each term: add the programme, set *Order*, untick *Published* when it's over |
+| **News** | the News page, a page per story and the latest news on the home page | one or two short stories a month; ask the student first, and have a second person read it |
 | **Community directory** | public profiles | add a person **only with their consent** (tick the consent box); upload a square photo |
 | **Committees** | the About page grid and the Committees history page | each new year: *New committee year* → term `2027–28` → tick *This is the current committee* → add names |
 | **Photos, partners & welcome** | the Photos page, partner logos, the President's welcome | after an event: add photos, **only with consent** |

@@ -5,7 +5,7 @@ const BASE = 'http://127.0.0.1:8788';
 let n = 0, bad = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL ' + m); } };
 (async () => {
   const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
-  const pages = ['/', '/about/', '/events/', '/past-events/', '/gallery/', '/events/eid-al-fitr-celebration/', '/community/', '/committees/', '/ideas/', '/join/', '/partners/', '/contact/', '/faq/', '/photo-credits/', '/privacy/', '/terms/', '/account/', '/t/not-a-ticket', '/admin/events/', '/404.html'];
+  const pages = ['/', '/about/', '/events/', '/past-events/', '/gallery/', '/news/', '/news/ten-years-of-gatherings/', '/events/eid-al-fitr-celebration/', '/community/', '/committees/', '/ideas/', '/join/', '/partners/', '/contact/', '/faq/', '/photo-credits/', '/privacy/', '/terms/', '/account/', '/t/not-a-ticket', '/admin/events/', '/404.html'];
   for (const [w, h] of [[1280, 800], [360, 740]]) {
     const p = await (await b.newContext({ viewport: { width: w, height: h } })).newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
     for (const u of pages) {
@@ -25,6 +25,13 @@ let n = 0, bad = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log('FA
   ok(await p.locator('#home-gallery .shot img').count() === 6, 'six event photos on the home page');
   await p.goto(BASE + '/past-events/'); ok(await p.locator('.pe').count() === 15 && await p.locator('.pe-talks li').count() === 5, 'past events: fifteen cards, five talks');
   for (const u of ['/past-events/', '/gallery/']) { await p.goto(BASE + u); const lost = await p.evaluate(async () => { const all = [...document.images]; all.forEach((i) => { i.loading = 'eager'; }); await Promise.all(all.map((i) => i.decode().catch(() => {}))); return all.filter((i) => !i.naturalWidth).map((i) => i.src); }); ok(!lost.length, u + ' photos missing: ' + lost); }
+  await p.goto(BASE + '/'); ok(await p.locator('.nw-lead a').count() === 1 && await p.locator('.nw-strip li').count() === 3 && await p.locator('.nw-strip').isVisible(), 'home: one large story and three more');
+  ok((await p.locator('nav.main a').allInnerTexts()).join() === 'Home,About,Events,News,Community,Student guide,Join', 'News is in the top menu, Ideas is not');
+  await p.goto(BASE + '/news/'); const kinds = () => p.locator('.nw-list > li:visible').evaluateAll((l) => l.map((x) => x.dataset.kind)); const every = await kinds();
+  for (const k of ['society', 'achievement', 'opportunity']) { await p.locator(`.chip[data-kind="${k}"]`).click(); const got = await kinds(); ok(got.length > 0 && got.length < every.length && got.every((x) => x === k), `news filter ${k}: ${got}`); ok(await p.locator('.nw-chips [aria-pressed="true"]').count() === 1, 'one news filter is on'); }
+  await p.locator('.chip[data-kind=""]').click(); ok((await kinds()).length === every.length, 'All shows every story again');
+  await p.locator('.nw-list a').first().click(); ok(/\/news\/[a-z0-9-]+\/$/.test(p.url()) && await p.locator('.nw-text p').count() > 0 && await p.locator('nav.main a.on').innerText() === 'News', 'a headline opens its story');
+  { const later = await b.newPage(); await later.clock.setFixedTime(new Date('2028-01-01')); await later.goto(BASE + '/'); ok(!await later.locator('.nw-strip').isVisible(), 'old news leaves the home page'); await later.close(); }
   await p.goto(BASE + '/community/'); ok((await p.locator('.dir-band h2').allInnerTexts()).join() === 'Current students,Alumni', 'community sections');
   await p.goto(BASE + '/join/'); ok(await p.locator('#f-name-ar').count() === 0, 'no Arabic name field'); ok(await p.locator('[data-f="name"]').count() === 1, 'name field stays');
   console.log(`${n} checks, ${bad} failures`); await b.close(); process.exit(bad ? 1 : 0);

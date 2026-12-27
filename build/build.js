@@ -9,6 +9,7 @@ const cheerio = require('cheerio');
 const EV = require('./events');
 const FAQ = require('./faq');
 const SEC = require('./sections');
+const NEWS = require('./news');
 
 const ROOT = path.join(__dirname, '..');
 const SRC = path.join(ROOT, 'src');
@@ -41,6 +42,8 @@ const faq = FAQ.load();
 const optional = (f, d) => { const p = path.join(SRC, 'content', f); return fs.existsSync(p) ? readJson(p) : d; };
 const photos = optional('gallery.json', { photos: [] }).photos || [];
 const past = readJson(path.join(SRC, 'content/past-events.json'));
+const news = NEWS.load();
+const newsLive = NEWS.isLive(news);
 const partnerList = optional('partners.json', { partners: [] }).partners || [];
 const photoCredits = optional('photo-credits.json', { photos: [] }).photos || [];
 const hasPhotos = SEC.shots(photos).length > 0;
@@ -48,6 +51,8 @@ const welcomeNote = optional('welcome.json', { welcome: {} }).welcome || {};
 const people = readDir(path.join(SRC, 'content/people')).filter((p) => p.name && p.published !== false).sort((a, b) => String(a.name).localeCompare(String(b.name)));
 for (const p of people) if (!SEC.GROUPS.includes(p.group)) console.warn(`people: ${p.name} is neither a current student nor an alumnus, so the Community page does not list them`);
 const BASE = (settings.domain || 'https://www.saudi-oxford.org').replace(/\/$/, '');
+
+const L = (obj, lang) => (obj && typeof obj === 'object') ? (obj[lang] || obj.en || '') : (obj || '');
 
 /* ── routes ────────────────────────────────────────────────────── */
 const ROUTES = [
@@ -70,6 +75,11 @@ const ROUTES = [
   { id: 'contact', path: 'contact', nav: 'about', title: { en: 'Contact', ar: 'تواصل معنا' }, desc: { en: 'How to reach the Oxford Saudi Society committee.', ar: 'كيف تتواصل مع لجنة الجمعية السعودية في أكسفورد.' } },
 ];
 if (!hasPhotos) ROUTES.splice(ROUTES.findIndex((r) => r.id === 'gallery'), 1); // no photos yet: no page, no links
+// News joins the menu once it is live, in the place of Ideas, which stays in the full menu, the footer and on the home page
+if (newsLive) {
+  ROUTES.push({ id: 'news', path: 'news', title: { en: 'News', ar: 'الأخبار' }, desc: { en: 'News from the Oxford Saudi Society: what our members achieve, what the Society is doing and opportunities worth knowing about.', ar: 'أخبار الجمعية السعودية في أكسفورد: إنجازات أعضائها وأنشطتها وفرص تستحق المتابعة.' } });
+  for (const n of news) ROUTES.push({ id: 'news:' + n.slug, view: 'story', nav: 'news', path: 'news/' + n.slug, story: n, title: { en: L(n.title, 'en'), ar: L(n.title, 'ar') }, desc: { en: L(n.summary, 'en'), ar: L(n.summary, 'ar') }, og: n.photo || undefined });
+}
 // one page per event, in both languages
 for (const e of events) {
   ROUTES.push({ id: 'event:' + e.slug, view: 'event', nav: 'events', path: 'events/' + e.slug, event: e,
@@ -83,7 +93,6 @@ const urlFor = (routeId, lang) => {
 
 /* ── helpers ───────────────────────────────────────────────────── */
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const L = (obj, lang) => (obj && typeof obj === 'object') ? (obj[lang] || obj.en || '') : (obj || '');
 const ph = (text) => `<span class="ph">${esc(text)}</span>`;
 const CATS = { exec: ['Executive', 'اللجنة التنفيذية'], events: ['Events', 'لجنة الفعاليات'], media: ['Media, PR & Outreach', 'الإعلام والعلاقات العامة'], other: ['Committee', 'اللجنة'] };
 const TAGS = { free: ['Free', 'مجاناً'], open: ['All welcome', 'الكل مرحّب به'], booking: ['Booking', 'التسجيل مطلوب'], members: ['Members', 'للأعضاء'] };
@@ -185,6 +194,8 @@ function renderLang(lang) {
   $('#home-people').html(SEC.team(cur, lang, roleOf, partnerList));
   $('#home-gallery').html(SEC.galleryHome(photos, lang)); $('#gallery-grid').html(SEC.gallery(photos, lang));
   $('#past-lead').html(SEC.pastLead(past.lead, lang)); $('#past-cards').html(SEC.pastCards(past.events, lang)); $('#past-talks').html(SEC.pastTalks(past.talks, lang));
+  if (newsLive) { $('#news-list').html(NEWS.listHtml(news, lang, urlFor)); $('#home-news').html(NEWS.homeHtml(news, lang, urlFor)); $('nav.main a[data-r="ideas"]').remove(); }
+  else $('a[href="#news"]').each((i, el) => { const li = $(el).closest('li'); (li.length ? li : $(el)).remove(); });
   $('#partners-grid').html(SEC.partners(partnerList, lang));
   $('#credit-list').html(SEC.photoCredits(photoCredits, lang));
   $('#welcome').html(SEC.welcome(welcomeNote, lang));
@@ -223,6 +234,7 @@ function renderPage(langHtml, route, lang) {
   const keep = route.view || route.id;
   $('.view').each((i, el) => { const id = $(el).attr('id').replace('v-', ''); if (id === keep) $(el).removeClass('view on').addClass('page'); else $(el).remove(); });
   if (route.event) $('#event-detail').html(EV.detailHtml(route.event, lang, urlFor, settings));
+  if (route.story) $('#story-detail').html(NEWS.storyHtml(route.story, lang, urlFor, news));
   if (!['home', 'events', 'event'].includes(keep)) $('script[src="/js/events.js"]').remove();
   // link rewriting: #route → /route/, in-page anchors of other views → that page
   const viewIds = {}; // not needed after removal; map known ids
@@ -263,7 +275,7 @@ function renderPage(langHtml, route, lang) {
     `<meta name="theme-color" content="#002147">`,
     `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: settings.siteName.en, alternateName: ARABIC ? settings.siteName.ar : undefined, url: BASE + '/', logo: BASE + '/assets/seal-880.webp', email: settings.email || undefined, sameAs: socialLinks().map((x) => x.href) }).replace(/</g, '\\u003c')}</script>`,
   ].join('\n');
-  $('head').html($('head').html().replace('<!--PAGEMETA-->', meta.replace(/\n\n+/g, '\n') + (route.event ? '\n' + EV.jsonLd(route.event, lang, BASE, urlFor) : '')));
+  $('head').html($('head').html().replace('<!--PAGEMETA-->', meta.replace(/\n\n+/g, '\n') + (route.event ? '\n' + EV.jsonLd(route.event, lang, BASE, urlFor) : '') + (route.story ? '\n' + NEWS.jsonLd(route.story, lang, BASE, urlFor) : '')));
   $('body').attr('data-page', route.id);
   if (!ARABIC) englishOnly($);
   return '<!DOCTYPE html>\n' + $.html().replace(/^<!DOCTYPE html>\s*/i, '');

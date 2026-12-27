@@ -1,0 +1,34 @@
+{
+  "slug": "ten-years-of-gatherings",
+  "date": "2026-12-27",
+  "kind": "society",
+  "title": {
+    "en": "Ten years of gatherings, now in one place",
+    "ar": "عشر سنوات من اللقاءات في مكان واحد"
+  },
+  "summary": {
+    "en": "National Days, Eids, talks and trips since 2016: our new Past events page brings them together.",
+    "ar": "أيام وطنية وأعياد ولقاءات ورحلات منذ ٢٠١٦، تجمعها صفحة الفعاليات السابقة الجديدة."
+  },
+  "text": {
+    "en": "The earliest photo is from a National Day in 2016, with green balloons and a cake that says “I love KSA”. The newest are from a talk on ancient Mesopotamia in February 2026.\n\nIn between are Founding Days, Eids beside the water, an evening of Nabati poetry and a visit to the Oxford Union. You can now see them together on the Past events page.\n\nIf you have photos from a gathering we have missed, please send them to us. If you appear in a photo and would like it removed, tell us and we will take it down.",
+    "ar": "أقدم صورة من يوم وطني في ٢٠١٦، ببالونات خضراء وكعكة كُتب عليها حب المملكة. وأحدثها من لقاء عن بلاد الرافدين القديمة في فبراير ٢٠٢٦.\n\nوبينهما أيام تأسيس وأعياد بجانب الماء وأمسية للشعر النبطي وزيارة لاتحاد أكسفورد. كلها الآن في صفحة الفعاليات السابقة.\n\nإن كانت لديك صور من لقاء فاتنا فأرسلها إلينا. وإن ظهرت في صورة وتودّ إزالتها فأخبرنا وسنزيلها."
+  },
+  "photo": "/assets/photos/past/2023-02-founding-day-signs.webp",
+  "alt": {
+    "en": "Two guests in front of the Saudi flag, one holding a Founding Day sign",
+    "ar": "ضيفان أمام العلم السعودي، يحمل أحدهما لوحة يوم التأسيس"
+  },
+  "caption": {
+    "en": "Founding Day, 2023",
+    "ar": "يوم التأسيس ٢٠٢٣"
+  },
+  "link": {
+    "url": "/past-events/",
+    "label": {
+      "en": "See our past events",
+      "ar": "شاهد فعالياتنا السابقة"
+    }
+  },
+  "published": true
+}
