@@ -149,20 +149,10 @@
     window.addEventListener('scroll', ask, { passive: true }); window.addEventListener('resize', ask); draw();
   })();
 
-  /* ── news: filter by type, mark what has closed, and drop the home strip once the newest story is six months old ── */
+  /* ── news: the home strip goes once the newest story is six months old ── */
   (function news() {
-    var today = new Date().toISOString().slice(0, 10), all = function (q, root) { return Array.prototype.slice.call((root || document).querySelectorAll(q)); };
-    all('[data-deadline]').forEach(function (d) { if (d.getAttribute('data-deadline') < today) d.textContent = d.getAttribute('data-closed'); });
     var strip = document.querySelector('.nw-strip');
     if (strip && Date.now() - Date.parse(strip.getAttribute('data-newest')) > 183 * 864e5) strip.closest('section').hidden = true;
-    var bar = document.querySelector('.nw-chips'); if (!bar) return;
-    bar.hidden = false;
-    bar.addEventListener('click', function (e) {
-      var b = e.target.closest('.chip'); if (!b) return;
-      var k = b.getAttribute('data-kind');
-      all('.chip', bar).forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      all('.nw-list > li').forEach(function (li) { li.hidden = !!k && li.getAttribute('data-kind') !== k; });
-    });
   })();
 
   /* ── FAQ: search, topic chips, expand/collapse, deep links ───────── */

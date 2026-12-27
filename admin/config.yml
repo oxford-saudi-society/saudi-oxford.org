@@ -160,11 +160,9 @@ collections:
     fields:
       - { label: "Short name for the link (letters and hyphens, e.g. rhodes-scholar-2027)", name: "slug", widget: "string", pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "lowercase letters, digits and hyphens only"] }
       - { label: "Date", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "DD MMM YYYY", time_format: false }
-      - { label: "Type", name: "kind", widget: "select", default: "society", options: [ { label: "Society", value: "society" }, { label: "Achievement", value: "achievement" }, { label: "Opportunity", value: "opportunity" } ] }
       - { label: "Headline", name: "title", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }
       - { label: "Summary, one or two lines", name: "summary", widget: "object", fields: [ { label: "English", name: "en", widget: "text" }, { label: "Arabic", name: "ar", widget: "text", required: false } ] }
       - { label: "Full story", name: "text", widget: "object", hint: "Leave an empty line between paragraphs.", fields: [ { label: "English", name: "en", widget: "text" }, { label: "Arabic", name: "ar", widget: "text", required: false } ] }
-      - { label: "Closing date (opportunities only)", name: "deadline", widget: "datetime", format: "YYYY-MM-DD", date_format: "DD MMM YYYY", time_format: false, required: false, default: "" }
       - { label: "Photo (4:3, 1200 px wide, WebP)", name: "photo", widget: "image", required: false, allow_multiple: false, hint: "Follow the photo standards in CLAUDE.md. New photos need a written yes from anyone who can be recognised." }
       - { label: "What the photo shows (needed with a photo)", name: "alt", widget: "object", required: false, fields: [ { label: "English", name: "en", widget: "string", required: false }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }
       - { label: "Photo caption", name: "caption", widget: "object", required: false, fields: [ { label: "English", name: "en", widget: "string", required: false }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }

@@ -77,7 +77,7 @@ const ROUTES = [
 if (!hasPhotos) ROUTES.splice(ROUTES.findIndex((r) => r.id === 'gallery'), 1); // no photos yet: no page, no links
 // News joins the menu once it is live, in the place of Ideas, which stays in the full menu, the footer and on the home page
 if (newsLive) {
-  ROUTES.push({ id: 'news', path: 'news', title: { en: 'News', ar: 'الأخبار' }, desc: { en: 'News from the Oxford Saudi Society: what our members achieve, what the Society is doing and opportunities worth knowing about.', ar: 'أخبار الجمعية السعودية في أكسفورد: إنجازات أعضائها وأنشطتها وفرص تستحق المتابعة.' } });
+  ROUTES.push({ id: 'news', path: 'news', title: { en: 'News', ar: 'الأخبار' }, desc: { en: 'News from the Oxford Saudi Society: what our members achieve and what the Society is doing.', ar: 'أخبار الجمعية السعودية في أكسفورد: إنجازات أعضائها وأنشطتها.' } });
   for (const n of news) ROUTES.push({ id: 'news:' + n.slug, view: 'story', nav: 'news', path: 'news/' + n.slug, story: n, title: { en: L(n.title, 'en'), ar: L(n.title, 'ar') }, desc: { en: L(n.summary, 'en'), ar: L(n.summary, 'ar') }, og: n.photo || undefined });
 }
 // one page per event, in both languages

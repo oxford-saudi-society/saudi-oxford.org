@@ -9,7 +9,7 @@ import { createRequire } from 'node:module';
 const NEWS = createRequire(import.meta.url)('../build/news.js');
 const src = path.join(import.meta.dirname, '../src');
 const urlFor = (id) => '/' + id.replace(':', '/') + '/';
-const story = (o) => ({ slug: 'a-story', date: '2027-01-02', kind: 'society', title: { en: 'A story' }, summary: { en: 'What happened.' }, text: { en: 'One.\n\nTwo.' }, ...o });
+const story = (o) => ({ slug: 'a-story', date: '2027-01-02', title: { en: 'A story' }, summary: { en: 'What happened.' }, text: { en: 'One.\n\nTwo.' }, ...o });
 
 test('every story file is complete, named after its link and has its photo', () => {
   for (const f of fs.readdirSync(path.join(src, 'content/news')).filter((x) => x.endsWith('.json'))) {
