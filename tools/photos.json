@@ -3,7 +3,6 @@
   {"name": "2017-02-one-world-week", "shape": "card", "from": "1 No recognisable faces/2017-02 One World Week - 02.jpg", "crop": [0, 0.2, 1, 0.7625]},
   {"name": "2018-08-eid-trip", "shape": "card", "from": "1 No recognisable faces/2018-08-25 Eid trip - 03.jpg", "crop": [0, 0, 1, 1]},
   {"name": "2022-02-culture-table", "shape": "card", "from": "1 No recognisable faces/2022-02-26 Saudi culture table - 10.jpg", "crop": [0, 0.13, 1, 0.6925]},
-  {"name": "2022-02-culture-table-hosts-banner", "shape": "banner", "from": "2 With people/2022-02-26 Saudi culture table - 06.jpg", "crop": [0, 0.02, 1, 0.8]},
   {"name": "2022-02-culture-table-serving", "shape": "tall", "from": "2 With people/2022-02-26 Saudi culture table - 07.jpg", "crop": [0, 0, 1, 1]},
   {"name": "2022-02-lunch", "shape": "square", "from": "2 With people/2022-02 Lunch with Dr Ibrahim Almojel - 01.jpg", "crop": [0.25, 0.1, 1, 1]},
   {"name": "2022-09-national-day", "shape": "card", "from": "1 No recognisable faces/2022-09-25 National Day - 05.jpg", "crop": [0, 0.262, 1, 0.8245]},
