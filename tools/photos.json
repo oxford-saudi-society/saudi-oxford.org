@@ -13,7 +13,6 @@
   {"name": "2022-09-national-day-lawn", "shape": "square", "from": "2 With people/2022-09-25 National Day - 12.jpg", "crop": [0.36, 0, 0.97, 1]},
   {"name": "2023-02-founding-day-flags", "shape": "card", "from": "2 With people/2023-02-26 Founding Day - 05.jpg", "crop": [0.06, 0, 0.96, 1]},
   {"name": "2023-02-founding-day-group", "shape": "square", "from": "2 With people/2023-02-26 Founding Day - 01.jpg", "crop": [0.12, 0.2, 0.92, 1]},
-  {"name": "2023-02-founding-day-signs", "shape": "card", "from": "2 With people/2023-02-26 Founding Day - 03.jpg", "crop": [0.06, 0, 0.95, 1]},
   {"name": "2023-02-oxford-union", "shape": "card", "from": "2 With people/2023-02 Prince Turki Al-Faisal at the Oxford Union - 03.jpg", "crop": [0.12, 0.12, 1, 0.95]},
   {"name": "2023-06-nabati-poetry", "shape": "card", "from": "1 No recognisable faces/2023-06-22 Nabati poetry seminar - 04.jpg", "crop": [0, 0, 1, 1]},
   {"name": "2023-06-nabati-poetry-banner", "shape": "banner", "from": "1 No recognisable faces/2023-06-22 Nabati poetry seminar - 04.jpg", "crop": [0, 0, 1, 1]},
