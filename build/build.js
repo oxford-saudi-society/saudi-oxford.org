@@ -35,8 +35,8 @@ function englishOnly($) {
 }
 const roles = readJson(path.join(SRC, 'content/roles.json'));
 const committees = readDir(path.join(SRC, 'content/committees')).sort((a, b) => String(b.term).localeCompare(String(a.term)));
-// the sitting committee: officers in the order they are entered, then its members from A to Z
-committees.filter((c) => c.current && c.members).forEach((c) => { const plain = (m) => m.role === 'member'; c.members = [...c.members.filter((m) => !plain(m)), ...c.members.filter(plain).sort((a, b) => a.name.localeCompare(b.name, 'en'))]; });
+// the sitting committee: its management in the order they are entered, then everyone else from A to Z. A position nobody holds yet shows only with placeholders
+committees.filter((c) => c.current && c.members).forEach((c) => { const lead = (m) => (roles.find((r) => r.id === m.role) || {}).cat === 'exec', all = c.members.filter((m) => m.name || SEC.SHOW); c.members = [...all.filter(lead), ...all.filter((m) => !lead(m)).sort((a, b) => a.name.localeCompare(b.name, 'en'))]; });
 const events = EV.loadEvents();
 const faq = FAQ.load();
 const optional = (f, d) => { const p = path.join(SRC, 'content', f); return fs.existsSync(p) ? readJson(p) : d; };
@@ -126,7 +126,7 @@ function memberCard(m, lang, c0) { // c0: on the current committee, so a picture
 function committeeGrid(c, lang) {
   const label = (k) => (c.current && k === 'exec' ? ['Management committee', 'اللجنة الإدارية'] : c.current && k === 'other' ? ['Committee members', 'أعضاء اللجنة'] : CATS[k])[lang === 'ar' ? 1 : 0];
   const groups = {}; const order = ['exec', 'events', 'media', 'other'];
-  (c.members || []).forEach((m) => { const r = roleOf(m.role); const k = r ? (r.cat || 'other') : 'other'; (groups[k] = groups[k] || []).push(m); });
+  (c.members || []).forEach((m) => { const r = roleOf(m.role); const k = r && !(c.current && r.cat !== 'exec') ? (r.cat || 'other') : 'other'; (groups[k] = groups[k] || []).push(m); });
   return order.filter((k) => groups[k]).map((k) => `<div class="cat"><p class="lbl">${esc(label(k))}</p><div class="grid4 cm-grid">${groups[k].map((m) => memberCard(m, lang, c.current)).join('')}</div></div>`).join('');
 }
 const currentTerm = () => committees.find((c) => c.current) || committees[0] || null;

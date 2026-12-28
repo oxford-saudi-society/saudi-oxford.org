@@ -24,6 +24,12 @@
     "cat": "exec"
   },
   {
+    "id": "welfare",
+    "en": "Welfare Officer",
+    "ar": "مسؤول الرعاية والدعم",
+    "cat": "exec"
+  },
+  {
     "id": "senior-member",
     "en": "Senior Member",
     "ar": "المشرف الأكاديمي",
@@ -52,6 +58,24 @@
     "en": "Outreach Officer",
     "ar": "مسؤول العلاقات",
     "cat": "media"
+  },
+  {
+    "id": "alumni",
+    "en": "Alumni Relations Officer",
+    "ar": "مسؤول علاقات الخريجين",
+    "cat": "other"
+  },
+  {
+    "id": "partnerships",
+    "en": "Partnerships Officer",
+    "ar": "مسؤول الشراكات",
+    "cat": "other"
+  },
+  {
+    "id": "darb-al-tamayuz",
+    "en": "Darb Al-Tamayuz Coordinator",
+    "ar": "منسق درب التميز",
+    "cat": "other"
   },
   {
     "id": "member",

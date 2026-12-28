@@ -20,7 +20,7 @@ let n = 0, bad = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log('FA
   }
   const p = await b.newPage();
   for (const [from, to] of [['/ar', '/'], ['/ar/', '/'], ['/ar/events/eid-al-fitr-celebration/', '/events/eid-al-fitr-celebration/'], ['/ar/join/?type=mailing', '/join/?type=mailing']]) { await p.goto(BASE + from); ok(p.url() === BASE + to, `${from} opens ${p.url()}`); }
-  await p.goto(BASE + '/'); ok(await p.locator('.mate').count() === 11 && await p.locator('.mate .face').count() === 11, 'eleven committee cards, each with a portrait space');
+  await p.goto(BASE + '/'); ok(await p.locator('.mate').count() === 13 && await p.locator('.mate .face').count() === 13 && await p.locator('.mate b .ph').count() === 2, 'eleven people and two empty positions, each with a portrait space');
   for (const u of ['/', '/about/']) { await p.goto(BASE + u); ok(await p.evaluate(() => [...document.querySelectorAll('.face,.av,.portrait')].every((e) => { const r = e.getBoundingClientRect(); return r.width > 40 && Math.abs(r.width - r.height) < 1 && getComputedStyle(e).borderRadius === '50%'; })), u + ' personal photos are circles'); }
   await p.goto(BASE + '/');
   const az = await p.locator('.mates:not(.leads) .mate b').allInnerTexts(); ok(az.length > 1 && az.join() === [...az].sort((a, b) => a.localeCompare(b, 'en')).join(), 'committee members from A to Z: ' + az.join());

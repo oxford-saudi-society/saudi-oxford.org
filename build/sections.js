@@ -60,10 +60,10 @@ const who = (m) => ` data-who="${esc(m.name)}"`;
 
 /* home: the committee, each with a portrait (a silhouette until there is a photo); partners are named underneath once there are any */
 function team(term, lang, roleOf, partnerList) {
-  const members = ((term && term.members) || []).filter((m) => m.name), isExec = (m) => (roleOf(m.role) || {}).cat === 'exec';
+  const members = (term && term.members) || [], isExec = (m) => (roleOf(m.role) || {}).cat === 'exec';
   const card = (m) => {
     const name = (lang === 'ar' && m.nameAr) || m.name;
-    return `<li class="mate"${m.photo ? '' : who(m)}><div class="face">${m.photo ? `<img src="${esc(m.photo)}" alt="" loading="lazy">` : BUST + (SHOW ? `<span class="ph">[${esc(U[lang].photo)}]</span>` : '')}</div><b>${esc(name)}</b>${m.role === 'member' ? '' : `<span>${esc(L(roleOf(m.role), lang) || m.role)}</span>`}</li>`;
+    return `<li class="mate"${m.photo ? '' : who(m)}><div class="face">${m.photo ? `<img src="${esc(m.photo)}" alt="" loading="lazy">` : BUST + (SHOW ? `<span class="ph">[${esc(U[lang].photo)}]</span>` : '')}</div><b>${name ? esc(name) : `<span class="ph">${esc(U[lang].name)}</span>`}</b><span>${esc(L(roleOf(m.role), lang) || m.role)}</span></li>`;
   };
   const row = (list, cls, title) => list.length ? `<h3 class="mates-h">${title}</h3><ul class="mates ${cls}">${list.map(card).join('')}</ul>` : '';
   const named = partnerList.filter((p) => p.name).map((p) => esc(p.name));

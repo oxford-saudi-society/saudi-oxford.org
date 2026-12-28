@@ -10,9 +10,15 @@
       "photo": "/assets/people/president-2026-27.webp"
     },
     {
-      "role": "secretary",
+      "role": "vice-president",
       "name": "Mohammed Almanie",
       "nameAr": "محمد المنيع",
+      "college": ""
+    },
+    {
+      "role": "secretary",
+      "name": "",
+      "nameAr": "",
       "college": ""
     },
     {
@@ -21,6 +27,12 @@
       "nameAr": "خليفة الجبر",
       "college": "",
       "photo": "/assets/people/treasurer-2026-27.webp"
+    },
+    {
+      "role": "welfare",
+      "name": "",
+      "nameAr": "",
+      "college": ""
     },
     {
       "role": "senior-member",
@@ -36,13 +48,13 @@
       "college": ""
     },
     {
-      "role": "member",
+      "role": "media",
       "name": "Fatma Almoosa",
       "nameAr": "فاطمة الموسى",
       "college": ""
     },
     {
-      "role": "member",
+      "role": "alumni",
       "name": "Taghreed Alobaid",
       "nameAr": "",
       "college": ""
@@ -60,13 +72,13 @@
       "college": ""
     },
     {
-      "role": "member",
+      "role": "partnerships",
       "name": "Munera Alanazi",
       "nameAr": "",
       "college": ""
     },
     {
-      "role": "member",
+      "role": "darb-al-tamayuz",
       "name": "Faisal M Alshref",
       "nameAr": "",
       "college": ""
