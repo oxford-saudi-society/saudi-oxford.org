@@ -241,6 +241,7 @@ html[dir="rtl"] .ini{letter-spacing:0;line-height:1.5;font-size:30cqw}.ini{white
 
 /* the sitting committee: one group, five to a row */
 :is(#about-committee,.term.current) .cm-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:32px 18px;margin-bottom:44px}
+@media (min-width:861px){:is(#about-committee,.term.current) .cm-grid:has(> :nth-child(5n+1):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}} /* four to a row when five would leave one person alone */
 
 .nw{white-space:nowrap}
 

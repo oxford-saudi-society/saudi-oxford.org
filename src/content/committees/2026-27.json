@@ -17,7 +17,7 @@
     },
     {
       "role": "secretary",
-      "name": "",
+      "name": "Taghreed Alobaid",
       "nameAr": "",
       "college": ""
     },
@@ -30,7 +30,7 @@
     },
     {
       "role": "welfare",
-      "name": "",
+      "name": "Ragad Aldilaijan",
       "nameAr": "",
       "college": ""
     },
@@ -42,21 +42,9 @@
       "photo": "/assets/people/senior-member-2026-27.webp"
     },
     {
-      "role": "events",
-      "name": "Ragad Aldilaijan",
-      "nameAr": "",
-      "college": ""
-    },
-    {
       "role": "media",
       "name": "Fatma Almoosa",
       "nameAr": "فاطمة الموسى",
-      "college": ""
-    },
-    {
-      "role": "alumni",
-      "name": "Taghreed Alobaid",
-      "nameAr": "",
       "college": ""
     },
     {
