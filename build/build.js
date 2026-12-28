@@ -35,8 +35,8 @@ function englishOnly($) {
 }
 const roles = readJson(path.join(SRC, 'content/roles.json'));
 const committees = readDir(path.join(SRC, 'content/committees')).sort((a, b) => String(b.term).localeCompare(String(a.term)));
-// the sitting committee: its management in the order they are entered, then everyone else from A to Z. A position nobody holds yet shows only with placeholders
-committees.filter((c) => c.current && c.members).forEach((c) => { const lead = (m) => (roles.find((r) => r.id === m.role) || {}).cat === 'exec', all = c.members.filter((m) => m.name || SEC.SHOW); c.members = [...all.filter(lead), ...all.filter((m) => !lead(m)).sort((a, b) => a.name.localeCompare(b.name, 'en'))]; });
+// the sitting committee: its management in the order they are entered, then everyone else from A to Z, and the Senior Member, who advises them, last. A position nobody holds yet shows only with placeholders
+committees.filter((c) => c.current && c.members).forEach((c) => { const lead = (m) => (roles.find((r) => r.id === m.role) || {}).cat === 'exec', all = c.members.filter((m) => m.name || SEC.SHOW); const senior = (m) => m.role === 'senior-member'; c.members = [...all.filter((m) => lead(m) && !senior(m)), ...all.filter((m) => !lead(m)).sort((a, b) => a.name.localeCompare(b.name, 'en')), ...all.filter(senior)]; });
 const events = EV.loadEvents();
 const faq = FAQ.load();
 const optional = (f, d) => { const p = path.join(SRC, 'content', f); return fs.existsSync(p) ? readJson(p) : d; };

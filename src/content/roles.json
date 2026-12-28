@@ -25,8 +25,8 @@
   },
   {
     "id": "welfare",
-    "en": "Welfare Officer",
-    "ar": "مسؤول الرعاية والدعم",
+    "en": "Members & Welfare Officer",
+    "ar": "مسؤول الأعضاء والرعاية",
     "cat": "exec"
   },
   {
@@ -45,6 +45,12 @@
     "id": "social",
     "en": "Social Secretary",
     "ar": "المسؤول الاجتماعي",
+    "cat": "events"
+  },
+  {
+    "id": "events-social",
+    "en": "Events & Social Officer",
+    "ar": "مسؤول الفعاليات والأنشطة الاجتماعية",
     "cat": "events"
   },
   {
@@ -72,15 +78,15 @@
     "cat": "other"
   },
   {
-    "id": "coordination",
-    "en": "Coordination Officer",
-    "ar": "مسؤول التنسيق",
+    "id": "applicant-support",
+    "en": "Applicant Support Officer",
+    "ar": "مسؤول دعم المتقدمين",
     "cat": "other"
   },
   {
     "id": "inclusion",
-    "en": "Inclusion, Equality & Diversity Officer",
-    "ar": "مسؤول الشمول والمساواة والتنوع",
+    "en": "Inclusion Officer",
+    "ar": "مسؤول الشمول",
     "cat": "other"
   },
   {

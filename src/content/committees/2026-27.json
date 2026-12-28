@@ -35,13 +35,6 @@
       "college": ""
     },
     {
-      "role": "senior-member",
-      "name": "Christian Sahner",
-      "nameAr": "كريستيان ساهنر",
-      "college": "",
-      "photo": "/assets/people/senior-member-2026-27.webp"
-    },
-    {
       "role": "media",
       "name": "Fatma Almoosa",
       "nameAr": "فاطمة الموسى",
@@ -54,7 +47,7 @@
       "college": ""
     },
     {
-      "role": "social",
+      "role": "events-social",
       "name": "Shouq Alghannam",
       "nameAr": "",
       "college": ""
@@ -66,10 +59,17 @@
       "college": ""
     },
     {
-      "role": "coordination",
+      "role": "applicant-support",
       "name": "Faisal M Alshref",
       "nameAr": "",
       "college": ""
+    },
+    {
+      "role": "senior-member",
+      "name": "Christian Sahner",
+      "nameAr": "كريستيان ساهنر",
+      "college": "",
+      "photo": "/assets/people/senior-member-2026-27.webp"
     }
   ]
 }
