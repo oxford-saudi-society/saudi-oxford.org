@@ -15,6 +15,7 @@
     "associate": 15,
     "confirmed": true
   },
+  "paymentsOpen": false,
   "payLinks": {
     "student": "",
     "associate": ""
@@ -27,7 +28,7 @@
   "social": {
     "instagram": "https://www.instagram.com/oxfordsaudisoc",
     "x": "https://x.com/oxfordsaudisoc",
-    "linkedin": "https://www.linkedin.com/company/saudis-oxford/"
+    "linkedin": ""
   },
   "privacy": {
     "version": "2026-12-28"

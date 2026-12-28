@@ -13,7 +13,7 @@ The site is a *static* site: a small program (`build/build.js`) reads the conten
 ## What lives where
 
 ```
-src/content/settings.json      fees, payment links, bank details, email, social accounts
+src/content/settings.json      fees, payment links, bank details, email, social accounts; `paymentsOpen: false` freezes every payment (nothing is shown or emailed)
 src/content/events/*.json      one file per event (titles, copy, artwork, proposed date and venue)
 src/content/venues.json        the venues events can use
 src/content/faq.json           the FAQ: sections → questions (EN + AR) with official reference links; edited in the desk under FAQ

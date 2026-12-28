@@ -8,11 +8,17 @@ const SRC = path.join(__dirname, '..', 'src');
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const L = (o, lang) => (o && typeof o === 'object') ? (o[lang] || o.en || '') : (o || '');
 
+const PAY_CLOSED = {
+  en: 'Payments are not open yet, so there is nothing to pay now. You can still apply and get your membership number, and we will email you when payments open. Until then, please do not send money to anyone who asks for it in the Society’s name. If the committee gave you a discount or exemption code, enter it on the form before you send it.',
+  ar: 'لم يُفتح باب الدفع بعد، فلا يلزمك دفع شيء الآن. يمكنك التقديم والحصول على رقم عضويتك، وسنراسلك عند فتح باب الدفع. وحتى ذلك الحين يرجى عدم إرسال أي مبلغ لمن يطلبه باسم الجمعية. إن زوّدتك اللجنة برمز خصم أو إعفاء فأدخله في النموذج قبل الإرسال.',
+};
 function load() {
   const p = path.join(SRC, 'content/faq.json');
   if (!fs.existsSync(p)) return { sections: [] };
   const d = JSON.parse(fs.readFileSync(p, 'utf8'));
   d.sections = (d.sections || []).filter((s) => s && s.items && s.items.length);
+  // while payments are frozen, the answer in faq.json waits and this one is shown
+  if (JSON.parse(fs.readFileSync(path.join(SRC, 'content/settings.json'), 'utf8')).paymentsOpen !== true) d.sections.forEach((s) => s.items.forEach((it) => { if (it.id === 'pay-fee') it.a = PAY_CLOSED; }));
   return d;
 }
 

@@ -294,7 +294,7 @@ async function route(req, context, db) {
     }
     const body = m === 'GET' ? null : await readJson(req);
     const P = url.searchParams;
-    if (b === 'me' && m === 'GET') return json({ email: staff.email, role: staff.role, eventIds: staff.event_ids, name: staff.name, membershipEmail: E.SETTINGS.membershipEmail || E.SETTINGS.email || '' });
+    if (b === 'me' && m === 'GET') return json({ email: staff.email, role: staff.role, eventIds: staff.event_ids, name: staff.name, paymentsOpen: E.SETTINGS.paymentsOpen === true, membershipEmail: E.SETTINGS.membershipEmail || E.SETTINGS.email || '' });
     if (b === 'overview' && m === 'GET') return json(await A.overview(db, staff));
     if (b === 'events' && c && !d && m === 'GET') return json(await A.eventDetail(db, staff, c));
     if (b === 'events' && c && !d && m === 'PATCH') return json(await db.tx((q) => A.updateEvent(q, staff, c, body, site)));

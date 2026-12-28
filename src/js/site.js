@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   var lang = (document.documentElement.lang || 'en').slice(0, 2) === 'ar' ? 'ar' : 'en';
-  var SITE = { lang: lang, email: '', treasurerEmail: '', membershipEmail: '', fees: {}, payLinks: {}, bank: {}, apiBase: '/api' };
+  var SITE = { lang: lang, email: '', treasurerEmail: '', membershipEmail: '', fees: {}, paymentsOpen: false, payLinks: {}, bank: {}, apiBase: '/api' };
   try { var el0 = document.getElementById('site-settings'); if (el0) Object.assign(SITE, JSON.parse(el0.textContent)); } catch (e) {}
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -590,7 +590,8 @@
       ledeMember: 'This email address already belongs to an active membership.',
       org: 'Oxford Saudi Society', noLabel: 'Membership number', nameL: 'Name', typeL: 'Membership', appliedL: 'Applied', statusL: 'Status', feeL: 'Fee', copy: 'Copy number', copied: 'Copied',
       qL: 'Your place in the review queue', qP: 'The committee reviews applications in the order they arrive. You will get an email as soon as yours is decided.',
-      t1: 'Application received', t2: 'Committee review', t2e: 'Eligibility check', t3pay: 'Payment of {amount}', t3verify: 'Eligibility confirmed', t4: 'Membership active',
+      t1: 'Application received', t2: 'Committee review', t2e: 'Eligibility check', t3pay: 'Payment of {amount}', t3closed: 'Payment of {amount} (not open yet)', t3verify: 'Eligibility confirmed', t4: 'Membership active',
+      payClosed: 'Payments are not open yet, so there is nothing to pay now. Your application is saved, and we will email you when payments open.',
       payH: 'Membership fee: {amount}', payP: 'Use your membership number as the payment reference so the treasurer can match it. Membership becomes active once the payment is confirmed.', payLater: 'The treasurer will email you how to pay. Use your membership number as the payment reference; membership becomes active once the payment is confirmed.',
       verifyH: 'Confirming your eligibility', verifyP: 'Nothing is needed from you now. The committee’s secretary will email you later to ask for proof of Saudi nationality, if it is needed. Please do not send any identity document until you are asked. Free membership becomes active once eligibility is confirmed.',
       eligH: 'Awaiting eligibility check', eligP: 'The committee will review whether you qualify for the free Saudi Oxford Community Membership and email you its decision. You will not be asked to pay anything while it is under review.', eligSaudiP: 'The committee will review your connection to Oxford and email you its decision.',
@@ -612,7 +613,8 @@
       ledeMember: 'هذا البريد مرتبط بعضوية فعّالة.',
       org: 'الجمعية السعودية في أكسفورد', noLabel: 'رقم العضوية', nameL: 'الاسم', typeL: 'العضوية', appliedL: 'تاريخ الطلب', statusL: 'الصفة', feeL: 'الرسوم', copy: 'نسخ الرقم', copied: 'تم النسخ',
       qL: 'ترتيبك في قائمة المراجعة', qP: 'تراجع اللجنة الطلبات بحسب ترتيب وصولها، وستصلك رسالة بالبريد فور البت في طلبك.',
-      t1: 'تم استلام الطلب', t2: 'مراجعة اللجنة', t2e: 'التحقق من الأهلية', t3pay: 'سداد {amount}', t3verify: 'تأكيد الأهلية', t4: 'العضوية فعّالة',
+      t1: 'تم استلام الطلب', t2: 'مراجعة اللجنة', t2e: 'التحقق من الأهلية', t3pay: 'سداد {amount}', t3closed: 'سداد {amount} (لم يُفتح بعد)', t3verify: 'تأكيد الأهلية', t4: 'العضوية فعّالة',
+      payClosed: 'لم يُفتح باب الدفع بعد، فلا يلزمك دفع شيء الآن. طلبك محفوظ، وسنراسلك عند فتح باب الدفع.',
       payH: 'رسوم العضوية: {amount}', payP: 'اكتب رقم عضويتك مرجعًا للدفع ليتمكن أمين الصندوق من مطابقته. تُفعَّل العضوية بعد تأكيد السداد.', payLater: 'سيراسلك أمين الصندوق بطريقة الدفع. اكتب رقم عضويتك مرجعًا للدفع، وتُفعَّل العضوية بعد تأكيد السداد.',
       verifyH: 'تأكيد الأهلية', verifyP: 'لا يلزمك فعل شيء الآن. سيراسلك أمين سر مجلس إدارة الجمعية لاحقًا لطلب إثبات الجنسية السعودية عند الحاجة. يرجى عدم إرسال أي وثيقة هوية قبل أن يُطلب منك ذلك. تُفعَّل العضوية المجانية بعد تأكيد الأهلية.',
       eligH: 'بانتظار التحقق من الأهلية', eligP: 'ستراجع اللجنة أهليتك لعضوية السعوديين في أكسفورد المجانية وتبلغك بقرارها بالبريد الإلكتروني. لن تُطلب منك أي رسوم ما دام طلبك قيد المراجعة.', eligSaudiP: 'ستراجع اللجنة صلتك بأكسفورد وتبلغك بقرارها بالبريد الإلكتروني.',
@@ -728,15 +730,15 @@
     if (!isMember && mem.position) h += '<div class="qtile"><span class="mk">' + esc(m('qL')) + '</span><b class="qno">' + esc(num(mem.position)) + '</b><p>' + esc(m('qP')) + '</p></div>';
     if (!isMember) {
       var steps = [[m('t1'), 'done', fmtDay(mem.appliedAt)], [m(elig ? 't2e' : 't2'), 'now', '']];
-      if (paid && !elig) steps.push([m('t3pay', { amount: fee }), mem.paymentStatus === 'received' ? 'done' : '', '']); else if (verify) steps.push([m('t3verify'), '', '']);
+      if (paid && !elig) steps.push([m(SITE.paymentsOpen || mem.paymentStatus === 'received' ? 't3pay' : 't3closed', { amount: fee }), mem.paymentStatus === 'received' ? 'done' : '', '']); else if (verify) steps.push([m('t3verify'), '', '']);
       steps.push([m('t4'), '', '']);
       h += '<ol class="track">' + steps.map(function (s) { return '<li class="' + s[1] + '"><span class="tk" aria-hidden="true">' + (s[1] === 'done' ? '✓' : '') + '</span><span class="tt">' + esc(s[0]) + (s[2] ? '<small>' + esc(s[2]) + '</small>' : '') + '</span></li>'; }).join('') + '</ol>';
     }
     if (!isMember && elig) {
       h += '<div class="nextpanel"><h3 class="disp">' + esc(m('eligH')) + '</h3><p>' + esc(m(mem.tier === 'saudi' ? 'eligSaudiP' : 'eligP')) + '</p></div>'; // no fee is asked while this is open
     } else if (!isMember && paid && mem.paymentStatus !== 'received') {
-      var link = (SITE.payLinks || {})[mem.tier] || '', bank = SITE.bank || {}, hasBank = !!(bank.sortCode && bank.accountNumber), amount = '£' + mem.amountGbp;
-      h += '<div class="nextpanel"><h3 class="disp">' + esc(m('payH', { amount: fee })) + '</h3><p>' + esc(m(link || hasBank ? 'payP' : 'payLater')) + '</p>';
+      var link = (SITE.paymentsOpen && (SITE.payLinks || {})[mem.tier]) || '', bank = (SITE.paymentsOpen && SITE.bank) || {}, hasBank = !!(bank.sortCode && bank.accountNumber), amount = '£' + mem.amountGbp;
+      h += '<div class="nextpanel"><h3 class="disp">' + esc(m('payH', { amount: fee })) + '</h3><p>' + esc(m(!SITE.paymentsOpen ? 'payClosed' : link || hasBank ? 'payP' : 'payLater')) + '</p>';
       if (link || hasBank) {
         h += '<div class="paygrid">';
         if (link) h += '<div class="card tinted"><h3>' + esc(t('cardTitle')) + '</h3><p class="big"><bdi>' + esc(amount) + '</bdi></p><a class="btn btn-p" href="' + esc(link) + '" target="_blank" rel="noopener">' + t('cardBtn', { amount: esc(amount) }) + '</a><p style="margin-top:14px;font-size:13.5px">' + esc(t('cardNote')) + '</p></div>';

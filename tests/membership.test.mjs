@@ -53,7 +53,8 @@ test('apply: permanent number, queue position, confirmation email, committee not
   assert.ok(mail.body_text.includes(m1.memberNo)); assert.match(mail.body_text, /Place in the review queue: 1/); assert.match(mail.body_text, /Status: Application received/);
   assert.match(mail.body_text, /secretary will email you later to ask for proof of Saudi nationality/); assert.match(mail.body_text, /becomes active once eligibility is confirmed/); assert.doesNotMatch(mail.body_text, /upload/i);
   const arMail = C.lastMail('two@example.org', 'membership_received');
-  assert.match(arMail.subject, /تم استلام طلب العضوية/); assert.match(arMail.body_text, /£10/); assert.match(arMail.body_text, /تُفعَّل العضوية بعد تأكيد السداد/); assert.ok(arMail.body_text.includes(r2.body.member.memberNo));
+  assert.match(arMail.subject, /تم استلام طلب العضوية/); assert.match(arMail.body_text, /١٠ جنيهات إسترلينية سنويًا/); assert.match(arMail.body_text, /لم يُفتح بعد، فلا يلزمك دفع شيء الآن/); // payments are frozen (settings: paymentsOpen)
+  assert.ok(arMail.body_text.includes(r2.body.member.memberNo));
   const note = C.lastMail(COMMITTEE, 'membership_committee');
   assert.ok(note, 'committee is told about new applications'); assert.match(note.body_text, /Associate Membership · Friend or supporter of the Society/);
   const row = (await q(db, "SELECT consent_news, consent_privacy_version, declared_saudi, whatsapp, phone, university, uni_choice, eligibility FROM oss_members WHERE email = 'one@example.org'"))[0];
@@ -393,6 +394,25 @@ test('volunteer registration: its own register; areas and place needed; no membe
   assert.equal((await C.call('POST', '/api/volunteer/withdraw')).status, 401);
   const gone = await C.call('POST', '/api/volunteer/withdraw', { cookie: v.cookie, body: {} });
   assert.equal(gone.body.volunteer, null); assert.equal(gone.body.mailingList.subscribed, true);
+});
+
+test('payments frozen: nobody is asked to pay, and bank details or card links are never sent even if they are filled in', async () => {
+  const { SETTINGS } = await import('../netlify/lib/content.generated.mjs');
+  const keep = { paymentsOpen: SETTINGS.paymentsOpen, bank: SETTINGS.bank, payLinks: SETTINGS.payLinks };
+  const secret = /00-00-00|12345678|buy\.stripe\.com/;
+  try {
+    Object.assign(SETTINGS, { paymentsOpen: false, bank: { accountName: 'Test', sortCode: '00-00-00', accountNumber: '12345678' }, payLinks: { associate: 'https://buy.stripe.com/test' } });
+    const a = await apply({ tier: 'associate', email: 'frozen@example.org', status: 'supporter', confirm_saudi: false });
+    assert.equal(a.status, 200); assert.equal(a.body.member.paymentsOpen, false);
+    const mail = C.lastMail('frozen@example.org', 'membership_received').body_text;
+    assert.match(mail, /payments are not open yet, so there is nothing to pay now/); assert.doesNotMatch(mail, secret); assert.doesNotMatch(mail, /treasurer|payment reference/);
+    const me = (await C.call('GET', '/api/membership/me', { cookie: await C.signIn('frozen@example.org') })).body.member;
+    assert.equal(me.stage, 'awaiting_payment'); assert.equal(me.stageLabel.en, 'Payments not open yet');
+    // opened again: the details are sent
+    SETTINGS.paymentsOpen = true;
+    assert.equal((await apply({ tier: 'associate', email: 'open@example.org', status: 'supporter', confirm_saudi: false })).body.member.paymentsOpen, true);
+    assert.match(C.lastMail('open@example.org', 'membership_received').body_text, /sort code 00-00-00, account 12345678/);
+  } finally { Object.assign(SETTINGS, keep); }
 });
 
 test('free-membership assessment: asked for by choice, no fee while it is open, and nothing is active before payment or eligibility is confirmed', async () => {

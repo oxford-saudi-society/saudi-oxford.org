@@ -177,6 +177,9 @@ export const STAGE_TEXT = {
   awaiting_payment: { en: 'Awaiting payment', ar: 'بانتظار السداد' }, active: { en: 'Membership active', ar: 'العضوية فعّالة' }, needs_info: { en: 'More information needed', ar: 'يتطلب استكمال البيانات' },
   declined: { en: 'Not approved', ar: 'لم تتم الموافقة' }, revoked: { en: 'Ended', ar: 'منتهية' }, expired: { en: 'Expired', ar: 'منتهية الصلاحية' },
 };
+/* While payments are frozen (settings: paymentsOpen) nobody is told that a payment is awaited. */
+const PAY_CLOSED = { en: 'Payments not open yet', ar: 'لم يُفتح باب الدفع بعد' };
+const stageText = (stage) => (stage === 'awaiting_payment' && !SETTINGS.paymentsOpen ? PAY_CLOSED : STAGE_TEXT[stage]);
 export function stageOf(row) {
   if (row.status === 'approved') return 'active';
   if (row.status === 'info_requested') return 'needs_info';
@@ -202,7 +205,7 @@ export async function publicView(q, row) {
   const stage = stageOf(row);
   const st = (lang) => [row.uni_place && PLACES[row.uni_place] ? PLACES[row.uni_place][lang] : '', statusLabel(row.tier, row.uni_status, lang)].filter(Boolean).join(lang === 'ar' ? ' · ' : ' · ');
   return {
-    memberNo: row.member_no, status: row.status, stage, stageLabel: STAGE_TEXT[stage], tier: row.tier, tierLabel: { en: tierLabel(row.tier, 'en'), ar: tierLabel(row.tier, 'ar') },
+    memberNo: row.member_no, status: row.status, stage, stageLabel: stageText(stage), paymentsOpen: SETTINGS.paymentsOpen === true, tier: row.tier, tierLabel: { en: tierLabel(row.tier, 'en'), ar: tierLabel(row.tier, 'ar') },
     statusLabel: { en: st('en'), ar: st('ar') }, institution: row.university || null,
     name: row.name, appliedAt: row.applied_at, decidedAt: row.decided_at, validUntil: row.valid_until,
     position: await positionOf(q, row), amountGbp: row.amount_gbp, fee: { en: feeText(row.amount_gbp, 'en'), ar: feeText(row.amount_gbp, 'ar') }, paymentStatus: row.payment_status, nationalityStatus: row.nationality_status, eligibility: row.eligibility,
@@ -295,6 +298,7 @@ function nextStepText(row, lang) {
 function nextStepCore(row, lang) {
   const ar = lang === 'ar';
   if (row.amount_gbp > 0 && row.payment_status !== 'received') {
+    if (!SETTINGS.paymentsOpen) return ar ? `رسوم العضوية ${feeText(row.amount_gbp, 'ar')}، لكن باب الدفع لم يُفتح بعد، فلا يلزمك دفع شيء الآن. طلبك محفوظ، وسنراسلك عند فتح باب الدفع.` : `The membership fee is £${row.amount_gbp} per year, but payments are not open yet, so there is nothing to pay now. Your application is saved, and we will email you when payments open.`;
     const bank = SETTINGS.bank || {};
     const bankLine = bank.sortCode && bank.accountNumber ? (ar ? `أو بالتحويل البنكي: ${bank.accountName || 'Oxford Saudi Society'}، رمز الفرع ${bank.sortCode}، الحساب ${bank.accountNumber}، المرجع ${row.member_no}.` : `Or by bank transfer: ${bank.accountName || 'Oxford Saudi Society'}, sort code ${bank.sortCode}, account ${bank.accountNumber}, reference ${row.member_no}.`) : (ar ? 'ستصلك تفاصيل الدفع من أمين الصندوق.' : 'The treasurer will send you payment details.');
     const link = (SETTINGS.payLinks || {})[row.tier];
@@ -443,7 +447,7 @@ export async function apply(q, body, site, sessionEmail) {
   const u = urlsFor(site, lang);
   const token = await createPending(q, { kind: 'login', email, lang, ttlMin: 1440, payload: { redirect: (lang === 'ar' ? '/ar' : '') + '/account/' } });
   await enqueue(q, { kind: 'membership_received', to: email, lang, dedupeKey: `membership_received:${row.member_no}:${new Date(row.applied_at).getTime()}`,
-    vars: Object.assign({ name, memberNo: row.member_no, tierLabel: tierLabel(tier, lang), position, statusText: STAGE_TEXT[stageOf(row)][lang], nextStep: nextStepText(row, lang), link: `${site}/api/verify?t=${token}`, siteUrl: site }, u) });
+    vars: Object.assign({ name, memberNo: row.member_no, tierLabel: tierLabel(tier, lang), position, statusText: stageText(stageOf(row))[lang], nextStep: nextStepText(row, lang), link: `${site}/api/verify?t=${token}`, siteUrl: site }, u) });
   await notifyCommittee(q, row, position, site, row.eligibility === 'review' ? 'New membership application — eligibility check needed' : 'New membership application');
   await audit(q, email, existing ? 'membership.reapplied' : 'membership.applied', 'member:' + row.member_no, { tier });
   return { result: 'received', kind: 'membership', member: await publicOnly(q, row) };

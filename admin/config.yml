@@ -46,6 +46,7 @@ collections:
               - { label: "Other University Student fee (£)", name: "external", widget: "number", value_type: "int", min: 0 }
               - { label: "Associate fee (£)", name: "associate", widget: "number", value_type: "int", min: 0 }
               - { label: "Fees confirmed (removes the [brackets])", name: "confirmed", widget: "boolean", default: false }
+          - { label: "Payments open", name: "paymentsOpen", widget: "boolean", default: false, required: false, hint: "Off: nobody is asked to pay. The payment links and bank details below are not published or emailed, even if they are filled in." }
           - label: "Stripe payment links"
             name: "payLinks"
             widget: "object"
@@ -65,7 +66,7 @@ collections:
             fields:
               - { label: "Instagram (full link)", name: "instagram", widget: "string", required: false, hint: "e.g. https://www.instagram.com/oxfordsaudisoc — leave empty to hide it from the footer" }
               - { label: "X (full link)", name: "x", widget: "string", required: false, hint: "e.g. https://x.com/oxfordsaudisoc — leave empty to hide it from the footer" }
-              - { label: "LinkedIn (full link)", name: "linkedin", widget: "string", required: false, hint: "e.g. https://www.linkedin.com/company/saudis-oxford/ — leave empty to hide it from the footer" }
+              - { label: "LinkedIn (full link)", name: "linkedin", widget: "string", required: false, hint: "Only a page the Society runs itself — leave empty to hide it from the footer" }
           - label: "Privacy notice"
             name: "privacy"
             widget: "object"

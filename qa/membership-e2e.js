@@ -207,6 +207,7 @@ const OX = { selects: { 'f-uni-choice': 'oxford' } };
   ok(!a5.done && a5.step === 3 && /already been used/.test(await d.textContent('#fee-code-state')), 'a used-up code stops the form');
   await d.fill('#f-fee-code', ''); await d.click('#submit-btn'); await d.waitForTimeout(1500); a5 = await done(d);
   ok(a5.done && /£15 per year/.test(a5.text) && a5.stage.trim() === 'Application received', 'without the code the fee is £15 per year');
+  ok(/Payments are not open yet, so there is nothing to pay now/.test(a5.text) && !/sort code|pay by card|treasurer|payment reference/i.test(a5.text), 'payments frozen: the confirmation asks for no payment');
 
   // ── an Arabic paid application: the fee in Arabic ───────────────────────────────────────────────────────
   let a6 = await join(phone, BASE, 'ar', { tier: 'student', status: 'undergraduate', fields: { 'f-name': 'ليلى حسن', 'f-email': 'layla@example.org', 'f-college': 'Hertford College' }, checks: ['f-consent'], submit: false });
@@ -254,7 +255,7 @@ const OX = { selects: { 'f-uni-choice': 'oxford' } };
   ok(/Membership active/i.test(await d.textContent('.mem-pane .mstate')), 'active member sees "Membership active"');
   await phone.goto(link('layla@example.org', 'membership_received')); await phone.waitForTimeout(1500);
   v = await phone.evaluate(() => ({ st: document.querySelector('.mem-pane .mstate').textContent.trim(), text: document.getElementById('app').innerText }));
-  ok(v.st === 'بانتظار السداد' && /بانتظار السداد: ١٠ جنيهات إسترلينية سنويًا/.test(v.text) && /القائمة البريدية/.test(v.text) && /لم تسجّل للتطوع/.test(v.text), 'unpaid applicant (Arabic): "بانتظار السداد", with the mailing list and volunteering shown separately');
+  ok(v.st === 'لم يُفتح باب الدفع بعد' && /لم يُفتح باب الدفع بعد، فلا يلزمك دفع شيء الآن/.test(v.text) && /١٠ جنيهات إسترلينية سنويًا/.test(v.text) && /القائمة البريدية/.test(v.text) && /لم تسجّل للتطوع/.test(v.text), 'unpaid applicant (Arabic), payments frozen: "لم يُفتح باب الدفع بعد", with the mailing list and volunteering shown separately');
   await shot(phone, 'j-ar-account', true);
   const vera = await page(1280, 900);
   await vera.goto(link('vera@example.org', 'volunteer_received')); await vera.waitForTimeout(1500);
