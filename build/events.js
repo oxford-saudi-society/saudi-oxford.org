@@ -21,7 +21,7 @@ const UI = {
   en: {
     eyebrow: 'Oxford Saudi Society · 2026—2027', h1: 'Events & Gatherings', h1sub: 'فعاليات وأنشطة الجمعية',
     lede: 'Student-led celebrations, community gatherings, research conversations and shared traditions in Oxford.',
-    range: 'December 2026 – December 2027', notice: 'All dates and venues are provisional until confirmed. Registration opens only after an event is confirmed; until then you can register your interest.',
+    notice: 'All dates and venues are provisional until confirmed. Registration opens only after an event is confirmed; until then you can register your interest.',
     programme: 'Our programme', nEvents: (n) => `${n} event${n === 1 ? '' : 's'}`, search: 'Search events', searchPh: 'Search by event or venue',
     month: 'Any month', category: 'All categories', clear: 'Clear filters', grid: 'Cards', list: 'List', view: 'View', upcoming: 'Upcoming', past: 'Past events',
     none: 'No events match', change: 'Change filters', details: 'View details', featured: 'Featured', next: 'Next on the programme',
@@ -33,14 +33,14 @@ const UI = {
     venueOutdoor: 'An outdoor gathering; details of the meeting point follow once the plan is confirmed.',
     organiserText: 'Organised by the Oxford Saudi Society committee.', contact: 'Questions:', accessText: 'Tell us about any access requirements when you book; we will do what the venue allows. Prayer arrangements and family-friendly timings are considered for every gathering.',
     privacyLine: 'Registration asks only for your name and email; dietary or access requirements are optional when you book. See our', privacyLink: 'privacy notice', ticketNote: 'Tickets are issued only for confirmed events with open registration.',
-    cta: { soon: 'Registration opens after confirmation', interest: 'Register interest', book: 'Book now', waitlist: 'Join waitlist', full: 'Fully booked', member: 'Sign in as a member', cancelled: 'Event cancelled', tbc: 'Date to be confirmed', closed: 'Registration closed', none: 'No booking required', past: 'This event has taken place' },
+    cta: { soon: 'Registration opens after confirmation', interest: 'Register interest', book: 'Book now', waitlist: 'Join waitlist', full: 'Fully booked', member: 'Sign in as a member', cancelled: 'Event cancelled', tbc: 'Date to be confirmed', closed: 'Registration closed', none: 'No booking required', past: 'This date has passed' },
     interestNote: 'Registering interest is not a booking or a guaranteed place.',
     tagsAria: 'Access and price', statusAria: 'Status',
   },
   ar: {
     eyebrow: 'الجمعية السعودية في أكسفورد · ٢٠٢٦—٢٠٢٧', h1: 'فعاليات وأنشطة الجمعية', h1sub: '',
     lede: 'احتفالات ولقاءات مجتمعية وحوارات بحثية وتقاليد مشتركة يقودها الطلبة في أكسفورد.',
-    range: 'ديسمبر ٢٠٢٦ – ديسمبر ٢٠٢٧', notice: 'جميع المواعيد والأماكن مبدئية إلى أن تُؤكَّد. يُفتح التسجيل بعد تأكيد الفعالية فقط، وحتى ذلك الحين يمكنك تسجيل اهتمامك.',
+    notice: 'جميع المواعيد والأماكن مبدئية إلى أن تُؤكَّد. يُفتح التسجيل بعد تأكيد الفعالية فقط، وحتى ذلك الحين يمكنك تسجيل اهتمامك.',
     programme: 'برنامجنا', nEvents: (n) => { const N = new Intl.NumberFormat('ar-SA-u-nu-arab').format(n); return n === 0 ? 'لا توجد فعاليات' : n === 1 ? 'فعالية واحدة' : n === 2 ? 'فعاليتان' : (n % 100 >= 3 && n % 100 <= 10) ? `${N} فعاليات` : `${N} فعالية`; }, search: 'ابحث في الفعاليات', searchPh: 'ابحث باسم الفعالية أو المكان',
     month: 'كل الأشهر', category: 'كل الفئات', clear: 'مسح الخيارات', grid: 'بطاقات', list: 'قائمة', view: 'العرض', upcoming: 'القادمة', past: 'فعاليات سابقة',
     none: 'لا توجد فعاليات مطابقة', change: 'غيّر خيارات البحث', details: 'تفاصيل الفعالية', featured: 'مميّزة', next: 'التالية في البرنامج',
@@ -52,7 +52,7 @@ const UI = {
     venueOutdoor: 'لقاء في الهواء الطلق؛ تُعلن نقطة التجمّع بعد تأكيد الخطة.',
     organiserText: 'تنظّمه لجنة الجمعية السعودية في أكسفورد.', contact: 'للاستفسار:', accessText: 'أبلغنا بأي متطلبات تتعلق بإمكانية الوصول عند الحجز، وسنوفّر ما يسمح به المكان. تُراعى ترتيبات الصلاة والمواعيد المناسبة للعائلات في كل لقاء.',
     privacyLine: 'لا يطلب التسجيل سوى اسمك وبريدك الإلكتروني، وذكر المتطلبات الغذائية أو متطلبات إمكانية الوصول اختياري عند الحجز. راجع', privacyLink: 'إشعار الخصوصية', ticketNote: 'تُصدر التذاكر فقط للفعاليات المؤكدة التي فُتح تسجيلها.',
-    cta: { soon: 'يُفتح التسجيل بعد تأكيد الفعالية', interest: 'سجّل اهتمامك', book: 'احجز مقعدك', waitlist: 'انضم لقائمة الانتظار', full: 'اكتمل العدد', member: 'تسجيل دخول الأعضاء', cancelled: 'أُلغيت الفعالية', tbc: 'التاريخ قيد التأكيد', closed: 'أُغلق التسجيل', none: 'لا يتطلب التسجيل', past: 'انتهت هذه الفعالية' },
+    cta: { soon: 'يُفتح التسجيل بعد تأكيد الفعالية', interest: 'سجّل اهتمامك', book: 'احجز مقعدك', waitlist: 'انضم لقائمة الانتظار', full: 'اكتمل العدد', member: 'تسجيل دخول الأعضاء', cancelled: 'أُلغيت الفعالية', tbc: 'التاريخ قيد التأكيد', closed: 'أُغلق التسجيل', none: 'لا يتطلب التسجيل', past: 'مضى موعد هذه الفعالية' },
     interestNote: 'تسجيل الاهتمام ليس حجزًا ولا ضمانًا للمقعد.',
     tagsAria: 'الدخول والرسوم', statusAria: 'الحالة',
   },
@@ -115,9 +115,15 @@ function cardHtml(e, lang, urlFor) {
 </article>`;
 }
 
+/* a proposal nobody confirmed leaves the programme once its date has passed: it must not look like something that happened.
+   Its own page stays, for anyone holding the link. */
+const listed = (events, now = new Date()) => events.filter((e) => !(e.end < now && e.eventStatus === 'proposed'));
+const rangeText = (events, lang) => events.length ? [events[0], events[events.length - 1]].map((e) => T.fmtMonth(e.start, lang)).filter((m, i, a) => a.indexOf(m) === i).join(' – ') : '';
+
 function indexHtml(events, lang, urlFor, settings) {
   const u = UI[lang];
   const now = new Date();
+  events = listed(events, now);
   const upcoming = events.filter((e) => e.end >= now), past = events.filter((e) => e.end < now);
   const featured = nextEvent(events, lang)?.e;
   const months = [...new Map(events.map((e) => [T.monthKey(e.start), T.fmtMonth(e.start, lang)])).entries()];
@@ -129,7 +135,7 @@ function indexHtml(events, lang, urlFor, settings) {
       <div class="ev-hero-copy">
         <h1>${esc(u.h1)}</h1>
         <p class="lede">${esc(u.lede)}</p>
-        <p class="ev-range">${esc(u.range)}</p>
+        <p class="ev-range">${esc(rangeText(events, lang))}</p>
       </div>
       ${featured ? `<a class="ev-feature" href="${urlFor('event:' + featured.slug, lang)}" aria-label="${esc(u.featured)}: ${esc(L(featured.title, lang))}">
         <img src="${esc(featured.image.web)}" width="1080" height="1080" alt="${esc(L(featured.image.alt, lang))}" fetchpriority="high">
@@ -199,7 +205,7 @@ function detailHtml(e, lang, urlFor, settings) {
         <div><dt>${esc(u.time)}</dt><dd data-time>${esc(T.fmtRange(e.start, e.end, lang))} <small>${esc(lang === 'ar' ? '(بتوقيت أكسفورد)' : '(Oxford time)')}</small></dd></div>
         <div><dt>${esc(u.location)}</dt><dd data-venue>${esc(venueName)}</dd></div>
       </dl>
-      <div class="ev-banner s-${esc(e.eventStatus)}" id="ev-banner" role="note"><b data-status-label>${esc(statusText(e, lang))}</b><span class="ev-banner-note" data-proposed-note${e.eventStatus === 'proposed' ? '' : ' hidden'}>${esc(u.proposedNote)}</span></div>
+      <div class="ev-banner s-${esc(e.eventStatus)}" id="ev-banner" role="note"><b data-status-label>${esc(statusText(e, lang))}</b><span class="ev-banner-note" data-proposed-note${e.eventStatus === 'proposed' && cta.key !== 'past' ? '' : ' hidden'}>${esc(u.proposedNote)}</span></div>
       ${tagsHtml(e, lang)}
       ${notices.map((n) => `<p class="ev-note">${esc(n)}</p>`).join('')}
       <div class="reg-panel" id="reg-panel" data-cta="${cta.key}">
@@ -208,7 +214,7 @@ function detailHtml(e, lang, urlFor, settings) {
         ${cta.key === 'interest' ? `<p class="reg-sub">${esc(u.interestNote)}</p>` : ''}
         <p class="reg-sub" id="reg-msg" hidden></p>
         <div class="reg-links"><a class="lnk" href="${icsHref}" download="${esc(e.slug)}.ics">${esc(u.ics)}</a><button type="button" class="lnk" id="ev-copy" data-copied="${esc(u.copied)}">${esc(u.copy)}</button><a class="lnk" id="ev-share-wa" target="_blank" rel="noopener" href="#">WhatsApp</a></div>
-        <p class="reg-privacy">${esc(u.privacyLine)} <a href="${urlFor('privacy', lang)}">${esc(u.privacyLink)}</a>. ${esc(u.ticketNote)}</p>
+        ${cta.key === 'past' || cta.key === 'none' ? '' : `<p class="reg-privacy">${esc(u.privacyLine)} <a href="${urlFor('privacy', lang)}">${esc(u.privacyLink)}</a>. ${esc(u.ticketNote)}</p>`}
       </div>
     </div>
   </div>
@@ -250,4 +256,4 @@ function nextEvent(events, lang) {
   return { e, title: L(e.title, lang), sub: `${T.fmtDate(e.start, lang)} · ${T.fmtRange(e.start, e.end, lang)}${e.venue ? ' · ' + L(e.venue.name, lang) : ''}` };
 }
 
-module.exports = { loadEvents, indexHtml, detailHtml, icsFor, jsonLd, nextEvent, UI, CATEGORY, tagsOf, L };
+module.exports = { loadEvents, listed, indexHtml, detailHtml, icsFor, jsonLd, nextEvent, UI, CATEGORY, tagsOf, L };

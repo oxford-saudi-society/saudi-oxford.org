@@ -4,7 +4,7 @@
     "ar": "مرحبًا بالجميع"
   },
   "members": {
-    "en": "Members Only",
+    "en": "Members only",
     "ar": "للأعضاء فقط"
   },
   "free": {
@@ -12,11 +12,11 @@
     "ar": "مجاني"
   },
   "booking": {
-    "en": "Booking Required",
+    "en": "Booking required",
     "ar": "التسجيل مطلوب"
   },
   "no_booking": {
-    "en": "No Booking Required",
+    "en": "No booking required",
     "ar": "لا يتطلب التسجيل"
   },
   "tbd": {
@@ -24,7 +24,7 @@
     "ar": "الرسوم تُعلن لاحقًا"
   },
   "proposed": {
-    "en": "Proposed — Not Confirmed",
+    "en": "Proposed — not confirmed",
     "ar": "مبدئي — بانتظار التأكيد"
   },
   "booking_later": {

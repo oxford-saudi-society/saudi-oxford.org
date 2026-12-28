@@ -23,7 +23,7 @@ const USER = `user-${uniq}@example.org`, ADMIN = 'admin@example.org', MEMBER = `
   // 1. public index hydrates from the API
   await pd.goto(BASE + '/events/'); await pd.waitForTimeout(800);
   const hyd = await pd.evaluate(() => ({ n: document.querySelectorAll('.evc').length, api: !!document.querySelector('.evc[data-status]') }));
-  ok(hyd.n === 11, 'index shows 11 cards');
+  const EVB = require('../build/events.js'), want = EVB.listed(EVB.loadEvents()).length; ok(hyd.n === want, `index shows ${want} cards (${hyd.n})`);
 
   // 2. register interest on the phone → email link → banner + account
   await pp.goto(BASE + '/events/michaelmas-term-welcome/'); await pp.waitForTimeout(600);

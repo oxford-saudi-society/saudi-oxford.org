@@ -111,7 +111,7 @@ const initials = (name) => { const w = String(name || '').trim().split(/\s+/).ma
 const safeHttp = (u) => { try { const x = new URL(String(u || '').trim()); return (x.protocol === 'https:' || x.protocol === 'http:') ? x.href : ''; } catch (e) { return ''; } };
 const linkedinUrl = (u) => { u = String(u || '').trim(); if (!u) return ''; if (!/^https?:\/\//i.test(u)) u = 'https://' + u; const s = safeHttp(u); if (!s) return ''; try { if (!/(^|\.)linkedin\.com$/i.test(new URL(s).hostname)) return ''; } catch (e) { return ''; } return s; };
 /* Society social accounts (settings.social): each platform with a link filled in is listed by name in the footer. */
-const SOCIAL = [['instagram', 'Instagram', 'إنستغرام'], ['x', 'X', 'إكس'], ['snapchat', 'Snapchat', 'سناب شات'], ['tiktok', 'TikTok', 'تيك توك'], ['youtube', 'YouTube', 'يوتيوب'], ['linkedin', 'LinkedIn', 'لينكدإن'], ['facebook', 'Facebook', 'فيسبوك']];
+const SOCIAL = [['instagram', 'Instagram', 'إنستغرام'], ['x', 'X', 'إكس'], ['linkedin', 'LinkedIn', 'لينكدإن']];
 const socialLinks = () => { const so = settings.social || {}; return SOCIAL.map(([k, en, ar]) => ({ k, en, ar, href: safeHttp(so[k]) })).filter((x) => x.href); };
 const socialHtml = (lang) => socialLinks().map((x) => `<li><a href="${esc(x.href)}" target="_blank" rel="noopener me">${esc(lang === 'ar' ? x.ar : x.en)}</a></li>`).join('\n          ');
 const emailHtml = (lang) => settings.email ? `<a href="mailto:${esc(settings.email)}">${esc(settings.email)}</a>` : ph(S[lang].emailPh);
@@ -194,7 +194,7 @@ function renderLang(lang) {
   $('#up-list').html(SEC.upcoming(events, lang, urlFor));
   const answers = faq.sections.reduce((n, x) => n + x.items.length, 0);
   $('#fig-guide').text(SEC.num(answers, lang));
-  $('#fig-events').text(SEC.num(events.length, lang));
+  $('#fig-events').text(SEC.num(EV.listed(events).length, lang));
   if (lang === 'ar') $('.hero-name').attr({ lang: 'en', dir: 'ltr' });
   $('#home-people').html(SEC.team(cur, lang, roleOf, partnerList));
   $('#gallery-grid').html(SEC.gallery(photos, lang));
@@ -309,7 +309,7 @@ for (const lang of LANGS) {
     const out = path.join(DIST, urlFor(route.id, lang).replace(/^\//, ''), 'index.html');
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out, html);
-    urls.push(BASE + urlFor(route.id, lang));
+    if (!route.event || EV.listed([route.event]).length) urls.push(BASE + urlFor(route.id, lang));
   }
 }
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n') + '\n</urlset>\n');
@@ -328,7 +328,7 @@ fs.writeFileSync(path.join(DIST, '_redirects'), [
 /* 404: the site's own header and footer around one bilingual message (Netlify serves this file for any unknown address) */
 {
   const $ = cheerio.load(fs.readFileSync(path.join(DIST, 'contact/index.html'), 'utf8'));
-  $('title').text('Page not found · Oxford Saudi Society'); $('link[rel="canonical"],link[rel="alternate"],meta[property^="og:"],meta[name^="twitter:"],script[type="application/ld+json"]').remove();
+  $('title').text('Page not found · Oxford Saudi Society'); $('meta[name="description"]').attr('content', 'This page could not be found on the Oxford Saudi Society website.'); $('link[rel="canonical"],link[rel="alternate"],meta[property^="og:"],meta[name^="twitter:"],script[type="application/ld+json"]').remove();
   $('meta[name="robots"]').remove(); $('head').append('<meta name="robots" content="noindex">');
   $('[aria-current]').removeAttr('aria-current');
   $('.lang a').each((i, el) => { $(el).attr('href', $(el).attr('lang') === 'ar' || /^\/ar\//.test($(el).attr('href') || '') ? '/ar/' : '/'); });
