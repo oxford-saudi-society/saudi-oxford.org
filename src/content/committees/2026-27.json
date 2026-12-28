@@ -75,13 +75,15 @@
       "role": "member",
       "name": "Meshari Alhumayyd",
       "nameAr": "",
-      "college": ""
+      "college": "",
+      "photo": "/assets/people/member-one-2026-27.webp"
     },
     {
       "role": "member",
       "name": "Abdulaziz Alyousef",
       "nameAr": "",
-      "college": ""
+      "college": "",
+      "photo": "/assets/people/member-two-2026-27.webp"
     }
   ]
 }
