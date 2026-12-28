@@ -142,7 +142,7 @@ collections:
   - name: "news"
     label: "News"
     label_singular: "Story"
-    description: "Short stories about the Society and its members. Ask first: a student must agree in writing before their achievement or photo is published, and a second committee member should read every story. The News tab appears on the website once there are four stories."
+    description: "Short stories about the Society and its members. Ask first: a student must agree in writing before their achievement or photo is published, and a second committee member should read every story. The newest three also show on the home page."
     folder: "src/content/news"
     create: true
     format: "json"

@@ -31,9 +31,9 @@ test('incomplete, repeated and unpublished stories are left out; the rest come n
   assert.equal(said.length, 5);
 });
 
-test('the published site shows News only once there are enough stories', () => {
-  assert.equal(NEWS.isLive(Array(NEWS.MIN - 1), false), false);
-  assert.equal(NEWS.isLive(Array(NEWS.MIN), false), true);
+test('the published site shows News as soon as there is a story', () => {
+  assert.equal(NEWS.isLive([], false), false);
+  assert.equal(NEWS.isLive([story({})], false), true);
   assert.equal(NEWS.isLive([], true), true);
 });
 

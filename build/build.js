@@ -75,7 +75,7 @@ const ROUTES = [
   { id: 'contact', path: 'contact', nav: 'about', title: { en: 'Contact', ar: 'تواصل معنا' }, desc: { en: 'How to reach the Oxford Saudi Society committee.', ar: 'كيف تتواصل مع لجنة الجمعية السعودية في أكسفورد.' } },
 ];
 if (!hasPhotos) ROUTES.splice(ROUTES.findIndex((r) => r.id === 'gallery'), 1); // no photos yet: no page, no links
-// News joins the menu once it is live, in the place of Ideas, which stays in the full menu, the footer and on the home page
+// News joins the menu once there is a story; where the row of tabs gets tight, Ideas gives way (site.css) and stays in the footer and on the home page
 if (newsLive) {
   ROUTES.push({ id: 'news', path: 'news', title: { en: 'News', ar: 'الأخبار' }, desc: { en: 'News from the Oxford Saudi Society: what our members achieve and what the Society is doing.', ar: 'أخبار الجمعية السعودية في أكسفورد: إنجازات أعضائها وأنشطتها.' } });
   for (const n of news) ROUTES.push({ id: 'news:' + n.slug, view: 'story', nav: 'news', path: 'news/' + n.slug, story: n, title: { en: L(n.title, 'en'), ar: L(n.title, 'ar') }, desc: { en: L(n.summary, 'en'), ar: L(n.summary, 'ar') }, og: n.photo || undefined });
@@ -99,11 +99,11 @@ const TAGS = { free: ['Free', 'مجاناً'], open: ['All welcome', 'الكل �
 const S = {
   en: { namePh: '[Name]', termTitle: (t) => `<bdi dir="ltr">${esc(t)}</bdi> Committee`, nMembers: (n) => `${n} members`, tracing: 'Years we are still tracing', helpH: 'Did you serve on a committee?',
         trace: (email) => `We are still tracing the committees of these years. If you served on one, or know who did, email ${email} and we will add the names.`,
-        pastLink: 'Every committee since the Society began', book: 'Book a place',
+         book: 'Book a place',
         weekPh: '[Week]', datePh: '[Date]', venuePh: '[Venue]', nextPh: '[Event name]', nextSubPh: '[Date and time] · [Venue]', emailPh: '[hello@address]' },
   ar: { namePh: '[الاسم]', termTitle: (t) => `لجنة <bdi dir="ltr">${esc(t)}</bdi>`, nMembers: (n) => `${n} أعضاء`, tracing: 'أعوام ما زلنا نوثّقها', helpH: 'هل كنت عضواً في إحدى اللجان؟',
         trace: (email) => `ما زلنا نوثّق أسماء أعضاء اللجان في هذه الأعوام. إن كنت عضواً في إحداها أو تعرف أعضاءها، راسلنا على ${email} لنضيف الأسماء.`,
-        pastLink: 'كل المجالس منذ تأسيس الجمعية', book: 'احجز مقعداً',
+         book: 'احجز مقعداً',
         weekPh: '[الأسبوع]', datePh: '[التاريخ]', venuePh: '[المكان]', nextPh: '[اسم الفعالية]', nextSubPh: '[التاريخ والوقت] · [المكان]', emailPh: '[hello@address]' },
 };
 const roleOf = (id) => roles.find((r) => r.id === id) || null;
@@ -129,11 +129,6 @@ function committeeGrid(c, lang) {
   const groups = {}; const order = ['exec', 'events', 'media', 'other'];
   (c.members || []).forEach((m) => { const r = roleOf(m.role); const k = r ? (r.cat || 'other') : 'other'; (groups[k] = groups[k] || []).push(m); });
   return order.filter((k) => groups[k]).map((k) => `<div class="cat"><p class="lbl">${esc(CATS[k][lang === 'ar' ? 1 : 0])}</p>${cards(groups[k])}</div>`).join('');
-}
-// the committee's other members, who hold no position: they appear on the About page and nowhere else
-function otherMembers(c, lang) {
-  const list = (c.members || []).filter((m) => m.role === 'member' && m.name), shown = list.length ? list : SEC.SHOW ? Array(4).fill({ role: 'member' }) : [];
-  return shown.length ? `<div class="cat"><h3 class="lbl">${lang === 'ar' ? 'أعضاء اللجنة' : 'Committee members'}</h3><div class="grid4 cm-grid">${shown.map((m) => memberCard(m, lang, c.current)).join('')}</div></div>` : '';
 }
 const currentTerm = () => committees.find((c) => c.current) || committees[0] || null;
 function committeesHtml(lang) {
@@ -188,7 +183,6 @@ function renderLang(lang) {
   if (ne) { $('#next-title').html(`<a href="${urlFor('event:' + ne.e.slug, lang)}">${esc(ne.title)}</a>`); $('#next-sub').text(ne.sub); }
   else { $('#next-title').text(lang === 'ar' ? 'سنعلن عن الفعالية القادمة قريبًا' : 'Next event to be announced'); $('#next-sub').empty(); }
   const cur = currentTerm();
-  $('#about-committee').html((cur ? `<h3 class="term-label">${s.termTitle(cur.term)}</h3>` + committeeGrid(cur, lang) + otherMembers(cur, lang) : '') + `<p><a class="more" href="${urlFor('past-committees', lang)}">${esc(s.pastLink)}</a></p>`);
   $('#committees-list').html(committeesHtml(lang));
   // home, about, gallery, partners: blocks filled from the content files, with labelled placeholders until then
   $('#up-list').html(SEC.upcoming(events, lang, urlFor));
@@ -196,10 +190,10 @@ function renderLang(lang) {
   $('#fig-guide').text(SEC.num(answers, lang));
   $('#fig-events').text(SEC.num(EV.listed(events).length, lang));
   if (lang === 'ar') $('.hero-name').attr({ lang: 'en', dir: 'ltr' });
-  $('#home-people').html(SEC.team(cur, lang, roleOf, partnerList));
+  $('#about-people').html(SEC.team(cur, lang, roleOf, partnerList));
   $('#gallery-grid').html(SEC.gallery(photos, lang));
   $('#past-lead').html(SEC.pastLead(past.lead, lang)); $('#past-cards').html(SEC.pastCards(past.events, lang)); $('#past-talks').html(SEC.pastTalks(past.talks, lang));
-  if (newsLive) { $('#news-list').html(NEWS.listHtml(news, lang, urlFor)); $('nav.main a[data-r="ideas"]').remove(); }
+  if (newsLive) { $('#news-list').html(NEWS.listHtml(news, lang, urlFor)); $('#home-news').html(NEWS.homeHtml(news, lang, urlFor)); }
   else $('a[href="#news"]').each((i, el) => { const li = $(el).closest('li'); (li.length ? li : $(el)).remove(); });
   $('#partners-grid').html(SEC.partners(partnerList, lang));
   $('#credit-list').html(SEC.photoCredits(photoCredits, lang));

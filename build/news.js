@@ -1,6 +1,6 @@
 'use strict';
-/* News: one file per story in src/content/news/. The News page is a list of headlines, and each story has its own page.
-   On the published site News stays hidden, menu tab included, until there are MIN real stories; the review version always shows it, topped up with labelled examples. */
+/* News: one file per story in src/content/news/. The News page is a list of headlines, and each story has its own page. The home page shows the newest three.
+   With no story at all, News stays off the published site, menu tab included; the review version always shows it, topped up with labelled examples. */
 const fs = require('fs');
 const path = require('path');
 const PIC = require('./pictures.js');
@@ -8,7 +8,7 @@ const { SHOW, slot } = require('./sections.js');
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const L = (o, lang) => (o && typeof o === 'object') ? (o[lang] || o.en || '') : (o || '');
 const DIR = path.join(__dirname, '../src/content/news');
-const MIN = 4;
+const MIN = 1;
 const U = {
   en: { home: 'Home', news: 'News', every: 'All news', more: 'More news', crumb: 'Breadcrumb', photo: 'to come' },
   ar: { home: 'الرئيسية', news: 'الأخبار', every: 'كل الأخبار', more: 'أخبار أخرى', crumb: 'مسار الصفحة', photo: 'لاحقًا' },
@@ -52,7 +52,9 @@ const withExamples = (stories) => SHOW ? [...stories, ...EXAMPLES] : stories;
 const row = (s, lang, urlFor, tag = 'h2') => `<li${s.photo || SHOW ? '' : ' class="plain"'}>${meta(s, lang)}<div class="nw-copy">${head(s, tag, lang, urlFor)}<p>${esc(L(s.summary, lang))}</p></div>${pic(s, lang, '(max-width:860px) 104px, 240px')}</li>`;
 const listHtml = (stories, lang, urlFor) => `<ul class="nw-list">${withExamples(stories).map((s) => row(s, lang, urlFor)).join('')}</ul>`;
 
-/* home: the newest story with a photo, large, and up to three more beside it */
+/* home: the newest three */
+const homeHtml = (stories, lang, urlFor) => stories.length ? `<ul class="nw-list">${withExamples(stories).slice(0, 3).map((s) => row(s, lang, urlFor, 'h3')).join('')}</ul>` : '';
+
 function link(s, lang) {
   const url = String((s.link && s.link.url) || '').trim(), label = L(s.link && s.link.label, lang);
   if (!label || !/^(https:\/\/|\/(?!\/))/.test(url)) return '';
@@ -72,4 +74,4 @@ function storyHtml(s, lang, urlFor, stories) {
 }
 const jsonLd = (s, lang, base, urlFor) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: L(s.title, lang), description: L(s.summary, lang), datePublished: s.date, image: s.photo ? [base + s.photo] : undefined, mainEntityOfPage: base + urlFor('news:' + s.slug, lang), publisher: { '@type': 'Organization', name: 'Oxford Saudi Society', logo: { '@type': 'ImageObject', url: base + '/assets/seal-880.webp' } } }).replace(/</g, '\\u003c')}</script>`;
 
-module.exports = { MIN, load, problem, isLive, listHtml, storyHtml, jsonLd };
+module.exports = { MIN, load, problem, isLive, listHtml, homeHtml, storyHtml, jsonLd };

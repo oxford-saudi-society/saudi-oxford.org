@@ -35,7 +35,7 @@ src/content/people/*.json      one file per community-directory profile (photos 
 src/content/committees/*.json  one file per committee year (2025-26.json, 2024-25.json …); "current": true marks the sitting committee
 src/content/roles.json         the list of committee roles (rarely changes)
 src/content/gallery.json       event photos (photos in src/assets/gallery/); the Photos page appears once there is one
-src/content/news/*.json        one file per news story (photos in src/assets/news/); the News tab appears on the published site once there are four
+src/content/news/*.json        one file per news story (photos in src/assets/news/); the newest three also show on the home page
 src/content/past-events.json   the Past events page: main event, cards and the list of talks (photos in src/assets/photos/past/)
 tools/polish_photos.py         gives event photos the shared look; tools/photos.json lists the crops. The rules are in CLAUDE.md, Photo standards
 src/content/partners.json      partner names, logos and links (logos in src/assets/partners/)
@@ -47,7 +47,7 @@ src/assets/                    seal, share image, favicons, directory photos
 admin/                         the committee desk (Decap CMS) and its configuration
 build/build.js                 turns src/ into dist/
 build/sections.js              the photo, partner, welcome, guide and "What's on" blocks
-build/news.js                  the News page and the story pages
+build/news.js                  the News page, the story pages and the news on the home page
 build/check.js                 checks the built site (links, translations, forms) — run before launch changes
 netlify.toml                   tells Netlify how to build
 ```

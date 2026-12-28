@@ -58,16 +58,16 @@ const upcoming = (events, lang, urlFor) => events.filter((e) => e.start > new Da
 /* whose portrait space this is, for a picture sent through the members' form; see memberPictures in site.js */
 const who = (m) => ` data-who="${esc(m.name)}"`;
 
-/* home: the committee, each with a portrait (a silhouette until there is a photo); partners are named underneath once there are any */
+/* about: the committee, each with a portrait (a silhouette until there is a photo); partners are named underneath once there are any */
 function team(term, lang, roleOf, partnerList) {
-  const members = ((term && term.members) || []).filter((m) => m.role !== 'member'); // people without a position are on the About page only
+  const all = (term && term.members) || [], members = all.filter((m) => m.role !== 'member'), others = all.filter((m) => m.role === 'member' && m.name); // others hold no position
   const card = (m) => {
     const name = (lang === 'ar' && m.nameAr) || m.name;
-    return `<li class="mate"${m.photo ? '' : who(m)}><div class="face">${m.photo ? `<img src="${esc(m.photo)}" alt="" loading="lazy">` : BUST + (SHOW ? `<span class="ph">[${esc(U[lang].photo)}]</span>` : '')}</div><b>${name ? esc(name) : `<span class="ph">${esc(U[lang].name)}</span>`}</b><span>${esc(L(roleOf(m.role), lang) || m.role)}</span></li>`;
+    return `<li class="mate"${m.photo ? '' : who(m)}><div class="face">${m.photo ? `<img src="${esc(m.photo)}" alt="" loading="lazy">` : BUST + (SHOW ? `<span class="ph">[${esc(U[lang].photo)}]</span>` : '')}</div><b>${name ? esc(name) : `<span class="ph">${esc(U[lang].name)}</span>`}</b>${m.role === 'member' ? '' : `<span>${esc(L(roleOf(m.role), lang) || m.role)}</span>`}</li>`;
   };
   const named = partnerList.filter((p) => p.name).map((p) => esc(p.name));
   const by = named.length ? named.join(' · ') : SHOW ? `<span class="ph">${lang === 'ar' ? '[اسم الشريك]' : '[Partner name]'}</span>` : '';
-  return (members.length ? `<ul class="mates${members.length % 5 === 1 ? ' four' : ''}">${members.map(card).join('')}</ul>` : '') + (by ? `<p class="with">${lang === 'ar' ? 'بالشراكة مع' : 'In partnership with'} <b>${by}</b></p>` : '');
+  return (members.length ? `<ul class="mates${members.length % 5 === 1 ? ' four' : ''}">${members.map(card).join('')}</ul>` : '') + (others.length ? `<h3>${lang === 'ar' ? 'أعضاء اللجنة' : 'Committee members'}</h3><ul class="mates">${others.map(card).join('')}</ul>` : '') + (by ? `<p class="with">${lang === 'ar' ? 'بالشراكة مع' : 'In partnership with'} <b>${by}</b></p>` : '');
 }
 
 /* community: one section for current students, one for alumni; name, degree, LinkedIn */

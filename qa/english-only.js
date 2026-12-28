@@ -19,27 +19,30 @@ let n = 0, bad = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log('FA
     ok(menu < 80, `${w} the menu should sit at the right edge, ${menu}px away`);
   }
   const p = await b.newPage();
-  for (const w of [1280, 978, 820, 768, 390]) { // the tabs stay in one row on everything wider than a phone
+  for (const w of [1280, 1101, 1100, 978, 820, 768, 390]) { // the tabs stay in one row on everything wider than a phone
     await p.setViewportSize({ width: w, height: 800 }); await p.goto(BASE + '/');
-    const t = await p.evaluate(() => { const on = (s) => getComputedStyle(document.querySelector(s)).display !== 'none', a = [...document.querySelectorAll('nav.main a')].map((x) => x.getBoundingClientRect()); return { row: on('nav.main'), menu: on('.menu'), bottom: on('.tabbar'), one: a.every((r) => r.top === a[0].top || Math.abs(r.top - a[0].top) < 2), clear: a[0].left >= document.querySelector('.brand').getBoundingClientRect().right }; });
-    ok(w > 760 ? t.row && !t.menu && !t.bottom && t.one && t.clear : !t.row && t.menu && t.bottom, `${w} tabs: ${JSON.stringify(t)}`);
+    const t = await p.evaluate(() => { const on = (s) => getComputedStyle(document.querySelector(s)).display !== 'none', all = [...document.querySelectorAll('nav.main a')], a = all.map((x) => x.getBoundingClientRect()).filter((r) => r.width), gone = all.filter((x) => !x.getBoundingClientRect().width).map((x) => x.innerText.trim() || x.textContent.trim()).join(); return { row: on('nav.main'), menu: on('.menu'), bottom: on('.tabbar'), one: a.every((r) => r.top === a[0].top || Math.abs(r.top - a[0].top) < 2), clear: !!a.length && a[0].left >= document.querySelector('.brand').getBoundingClientRect().right, gone }; });
+    ok(w > 760 ? t.row && !t.menu && !t.bottom && t.one && t.clear && t.gone === (w > 1100 ? '' : 'Ideas') : !t.row && t.menu && t.bottom, `${w} tabs: ${JSON.stringify(t)}`);
   }
   await p.setViewportSize({ width: 1280, height: 720 });
   for (const [from, to] of [['/ar', '/'], ['/ar/', '/'], ['/ar/events/eid-al-fitr-celebration/', '/events/eid-al-fitr-celebration/'], ['/ar/join/?type=mailing', '/join/?type=mailing']]) { await p.goto(BASE + from); ok(p.url() === BASE + to, `${from} opens ${p.url()}`); }
-  await p.goto(BASE + '/'); ok(await p.locator('.mate').count() === 11 && await p.locator('.mate .face').count() === 11 && await p.locator('.mate b .ph').count() === 0, 'eleven people, no empty positions, each with a portrait space'); ok(await p.locator('.mate').last().locator(':scope > span').innerText() === 'Senior Member', 'the Senior Member is listed last');
+  await p.goto(BASE + '/about/'); ok(await p.locator('.mates').first().locator('.mate').count() === 11 && await p.locator('.mate').count() === await p.locator('.mate .face').count() && await p.locator('.mate b .ph').count() === 0, 'eleven people, no empty positions, each with a portrait space'); ok(await p.locator('.mates').first().locator('.mate').last().locator(':scope > span').innerText() === 'Senior Member', 'the Senior Member is listed last');
   for (const [u, n] of [['/', 0], ['/committees/', 0], ['/about/', 1]]) { await p.goto(BASE + u); ok(await p.locator('h3', { hasText: /^Committee members$/ }).count() === n, u + (n ? ' lists' : ' leaves out') + ' the committee members who hold no position'); }
   await p.goto(BASE + '/contact/'); for (const l of ['.fsocial', '.social-list']) ok(await p.locator(l + ' a').allInnerTexts().then((t) => t.join()) === 'Instagram,X,LinkedIn', l + ' lists the three accounts the Society has');
   await p.goto(BASE + '/about/'); ok(await p.locator('.welcome-by b').innerText() === 'Hassan Bucklain' && await p.locator('.welcome .portrait img').count() === 1, 'the President’s statement is signed, with a portrait');
   await p.goto(BASE + '/events/'); ok(await p.locator('.evc[data-slug="winter-welcome-first-society-meeting"]').count() === 0, 'a proposal whose date passed unconfirmed is not listed');
   for (const u of ['/', '/about/']) { await p.goto(BASE + u); ok(await p.evaluate(() => [...document.querySelectorAll('.face,.av,.portrait')].every((e) => { const r = e.getBoundingClientRect(); return r.width > 40 && Math.abs(r.width - r.height) < 1 && getComputedStyle(e).borderRadius === '50%'; })), u + ' personal photos are circles'); }
-  await p.goto(BASE + '/');
-  const az = (await p.locator('.mate b').allInnerTexts()).slice(5, -1); ok(az.length > 1 && az.join() === [...az].sort((a, b) => a.localeCompare(b, 'en')).join(), 'one group: the five leading positions, everyone else from A to Z, then the Senior Member: ' + az.join());
-  ok(await p.locator('.flags img').count() === 2 && await p.evaluate(() => [...document.querySelectorAll('.flags')].every((f) => f.children.length === 1 && f.firstChild.naturalWidth)), 'one joined flag in each place');
-  ok((await p.locator('main h2').allInnerTexts()).filter((x) => /Become a member|New to Oxford|Latest news|Moments together/.test(x)).length === 0, 'home: membership, guide, news and photos have their own pages');
+  await p.goto(BASE + '/about/');
+  const az = (await p.locator('.mates').first().locator('.mate b').allInnerTexts()).slice(5, -1); ok(az.length > 1 && az.join() === [...az].sort((a, b) => a.localeCompare(b, 'en')).join(), 'one group: the five leading positions, everyone else from A to Z, then the Senior Member: ' + az.join());
+  await p.goto(BASE + '/'); ok(await p.locator('.mate').count() === 0, 'the committee is on the About page, not the home page');
+  ok(await p.locator('.home-news .nw-list > li').count() === Math.min(3, rows) && await p.locator('.home-news a.more').getAttribute('href') === '/news/', 'home: the newest stories, with a link to all of them');
+  await p.locator('.home-news .nw-list a').first().click(); ok(p.url().includes('/news/' + stories[0].slug + '/'), 'the first headline on the home page is the newest story'); await p.goto(BASE + '/');
+  ok(await p.locator('.flags img').count() === 1 && await p.evaluate(() => [...document.querySelectorAll('.flags')].every((f) => f.children.length === 1 && f.firstChild.naturalWidth)), 'one joined flag in each place');
+  ok((await p.locator('main h2').allInnerTexts()).filter((x) => /Become a member|New to Oxford|Moments together/.test(x)).length === 0, 'home: membership, guide and photos have their own pages');
   await p.goto(BASE + '/past-events/'); ok(await p.locator('.pe').count() === 15 && await p.locator('.pe-talks li').count() === 5, 'past events: fifteen cards, five talks');
   for (const u of ['/past-events/', '/gallery/']) { await p.goto(BASE + u); const lost = await p.evaluate(async () => { const all = [...document.images]; all.forEach((i) => { i.loading = 'eager'; }); await Promise.all(all.map((i) => i.decode().catch(() => {}))); return all.filter((i) => !i.naturalWidth).map((i) => i.src); }); ok(!lost.length, u + ' photos missing: ' + lost); }
   await p.goto(BASE + '/');
-  ok((await p.locator('nav.main a').allInnerTexts()).join() === 'Home,About,Events,News,Community,Student guide,Join', 'News is in the top menu, Ideas is not');
+  ok((await p.locator('nav.main a').allInnerTexts()).join() === 'Home,About,Events,News,Community,Student guide,Ideas,Join', 'News and Ideas are both in the top menu');
   await p.goto(BASE + '/news/'); ok(await p.locator('.nw-list > li').count() === rows && await p.locator('.nw-list a').count() === stories.length && await p.locator('.chip').count() === 0, 'news: one plain list, every story and two examples');
   await p.locator('.nw-list a').first().click(); ok(/\/news\/[a-z0-9-]+\/$/.test(p.url()) && await p.locator('.nw-text p').count() > 0 && await p.locator('nav.main a.on').innerText() === 'News', 'a headline opens its story');
   await p.goto(BASE + '/community/'); ok((await p.locator('.dir-band h2').allInnerTexts()).join() === 'Current students,Alumni', 'community sections');
