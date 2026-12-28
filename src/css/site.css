@@ -202,6 +202,11 @@ html[dir="rtl"] .shot-scene .sub p{line-height:1.75}
 .split > a > div{position:relative;z-index:2}
 .split h2{font-size:clamp(27px,2.9vw,43px);margin-bottom:18px}html[dir="rtl"] .split h2{font-size:clamp(36px,4vw,60px);margin-bottom:8px}.split p{max-width:33em}.split .go{margin-top:16px;font-weight:600;color:var(--lamp);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
 
+/* ── people: one format for every personal photo, a circle with a fine gold ring. portrait-frames.json matches the faces ── */
+.face,.av,.portrait{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--raise);box-shadow:0 0 0 5px var(--gap,var(--night)),0 0 0 7px var(--gold)}
+:is(.face,.av,.portrait) img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+:is(.face,.av,.portrait) img.framed{position:absolute;height:auto;max-width:none}
+
 /* ── home: the committee ── */
 .credits{text-align:center}.credits .big-h::after{margin-inline:auto}
 .credits .sec-row{justify-content:center;flex-direction:column;align-items:center;gap:22px;margin-bottom:52px}
@@ -211,8 +216,8 @@ html[dir="rtl"] .shot-scene .sub p{line-height:1.75}
 .mates.leads{grid-template-columns:repeat(auto-fit,minmax(0,250px));justify-content:center;margin-bottom:44px}
 .mate b{display:block;font:400 clamp(17.5px,1.5vw,21px)/1.3 var(--credit);text-wrap:balance}.mate > span{color:var(--ink-3);font-size:16.5px}
 .leads .mate b{font-size:clamp(19px,1.9vw,27px)}
-.face{position:relative;aspect-ratio:4/5;margin-bottom:16px;border-radius:var(--r-lg);overflow:hidden;background:linear-gradient(180deg,#153A66,var(--raise))}
-.face img{width:100%;height:100%;object-fit:cover}.face .ph{position:absolute;inset:14px 0 auto;margin:auto;width:max-content;font-size:15px;line-height:1.5}
+.face{width:min(100% - 14px,200px);margin:7px auto 22px;background:linear-gradient(180deg,#153A66,var(--raise))}.mates:not(.leads) .face{width:min(100% - 14px,150px)}
+.face .ph{position:absolute;inset:11% 0 auto;margin:auto;width:max-content;font-size:15px;line-height:1.5}
 .with{margin-top:52px;color:var(--ink-3)}.with b{font:400 clamp(18px,1.5vw,22px)/1.3 var(--credit);color:var(--ink);margin-inline-start:.3em}
 .credits .thanks{margin-top:52px;color:var(--ink-3)}
 
@@ -226,12 +231,11 @@ html[dir="rtl"] .shot-scene .sub p{line-height:1.75}
 
 /* people */
 .people,.cm-grid,.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px}
-.person .av{position:relative;aspect-ratio:4/5;border-radius:var(--r-lg);overflow:hidden;background:var(--raise);margin-bottom:14px}
-.person .av img{width:100%;height:100%;object-fit:cover}
+.person .av{width:min(100% - 14px,150px);margin:7px 7px 20px}
 .bust{position:absolute;inset:auto 0 0 0;margin-inline:auto;width:86%;fill:var(--field);opacity:.45}
-.ini{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--title);font-weight:400;font-size:44cqw;line-height:1;color:var(--lamp)}
+.ini{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--title);font-weight:400;font-size:36cqw;line-height:1;color:var(--lamp)}
 .person .av{container-type:inline-size}
-html[dir="rtl"] .ini{letter-spacing:0;line-height:1.5;font-size:36cqw}.ini{white-space:nowrap}
+html[dir="rtl"] .ini{letter-spacing:0;line-height:1.5;font-size:30cqw}.ini{white-space:nowrap}
 .person .nm{font-family:var(--display);font-size:18.5px;font-weight:600;line-height:1.35}
 .person .rl{font-size:15.5px;color:var(--ink-3)}
 .cat{margin-bottom:44px}
@@ -240,10 +244,10 @@ html[dir="rtl"] .ini{letter-spacing:0;line-height:1.5;font-size:36cqw}.ini{white
 
 /* the two leading officers sit side by side as wide cards, everyone else follows five to a row */
 #about-committee .cat:not(.cat ~ .cat) .cm-grid,.term.current .cat:not(.cat ~ .cat) .cm-grid{grid-template-columns:1fr 1fr}
-:is(#about-committee,.term.current) .cat:not(.cat ~ .cat) .person{display:grid;grid-template-columns:minmax(120px,38%) 1fr;column-gap:26px;align-content:center;background:var(--raise);border-radius:var(--r-lg);overflow:hidden}
-#committees-list .term.current .cat:not(.cat ~ .cat) .person{background:var(--panel)}
-:is(#about-committee,.term.current) .cat:not(.cat ~ .cat) .av{grid-row:1/3;margin:0;border-radius:0;aspect-ratio:1/1}
-:is(#about-committee,.term.current) .cat:not(.cat ~ .cat) .nm{align-self:end;font-size:clamp(19px,2vw,27px);padding-inline-end:16px}
+:is(#about-committee,.term.current) .cat:not(.cat ~ .cat) .person{display:grid;grid-template-columns:minmax(96px,38%) minmax(0,1fr);column-gap:clamp(16px,2vw,26px);align-content:center;padding:18px;--gap:var(--raise);background:var(--raise);border-radius:var(--r-lg)}
+#committees-list .term.current .cat:not(.cat ~ .cat) .person{--gap:var(--panel);background:var(--panel)}
+:is(#about-committee,.term.current) .cat:not(.cat ~ .cat) .av{grid-row:1/3;margin:7px;width:calc(100% - 14px)}
+:is(#about-committee,.term.current) .cat:not(.cat ~ .cat) .nm{align-self:end;font-size:clamp(19px,2vw,27px)}
 :is(#about-committee,.term.current) .cat:not(.cat ~ .cat) .rl{font-size:17px}
 :is(#about-committee,.term.current) .cat ~ .cat .cm-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 18px}
 
@@ -303,8 +307,7 @@ html[dir="rtl"] :is(.nw-list :is(h2,h3),.nw-text){line-height:1.7}
 .figures dd{font-family:var(--credit);font-weight:400;font-size:40px;line-height:1.2;color:var(--lamp)}
 .figures .ph{border:0}
 .welcome{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:center}
-.portrait{position:relative;aspect-ratio:4/5;border-radius:var(--r-lg);overflow:hidden;background:var(--raise)}
-.portrait img{width:100%;height:100%;object-fit:cover}
+.portrait{margin:7px}
 .welcome-text{font-size:clamp(20px,2vw,26px);line-height:1.5;max-width:32em}
 html[dir="rtl"] .welcome-text{line-height:1.8}
 .todo{display:inline-block;border:2px dashed var(--lamp);color:var(--lamp);border-radius:var(--r);padding:6px 14px;font-size:15.5px;font-weight:500;margin-bottom:18px}
@@ -525,7 +528,7 @@ html[dir="rtl"] .mno{text-align:right}
 .dir-empty{padding:30px 0;text-align:center;font-family:var(--display);font-weight:500;font-size:20px}
 .pcard{display:flex;flex-direction:column;gap:4px;padding:26px 24px 22px;border:1px solid var(--hair);border-radius:var(--r-lg);background:var(--raise)}.pcard[hidden]{display:none}
 .pcard.blank{border-style:dashed;border-color:var(--field)}
-.pcard.pic{display:grid;grid-template-columns:104px 1fr;gap:20px;align-items:center;padding:16px}.pcard.pic img{width:104px;height:130px;object-fit:cover;border-radius:var(--r)}
+.pcard.pic{display:grid;grid-template-columns:104px 1fr;gap:20px;align-items:center;padding:16px}.pcard.pic .face{--gap:var(--raise);width:90px;margin:7px}
 .pcard .nm{font:600 22px/1.3 var(--display)}.pcard .deg{color:var(--ink-2)}
 .pcard .li{margin-top:auto;padding-top:16px;width:max-content;max-width:100%;font-weight:600}
 .badge{display:inline-block;font-size:14.5px;font-weight:600;padding:2px 10px;border-radius:4px;background:var(--info-bg);color:var(--ink);margin-top:4px}

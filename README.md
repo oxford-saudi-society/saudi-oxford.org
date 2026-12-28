@@ -20,7 +20,8 @@ src/content/faq.json           the FAQ: sections → questions (EN + AR) with of
 src/assets/photos/             real photographs used across the site (1920 px + 960 px; past/ holds our own event photos, made by tools/polish_photos.py).
                                Photographers and licences: src/content/photo-credits.json → /photo-credits/. Add a line there for every photo added.
 src/assets/flags/              sa-gb.svg is the joined flag icon on the home page; the Saudi inscription and sword stay whole and upright. sa.svg and gb.svg are its sources
-src/assets/people/             committee portraits not sent through the members' form: 4:5, named by year and role, with the person's consent
+src/assets/people/             committee portraits not sent through the members' form: square, named by role and year, with the person's consent
+src/content/portrait-frames.json  how each picture from the members' form sits in its circle; tools/portrait_frames.swift writes it
 src/assets/events/             the earlier event posters supplied by the committee (kept, no longer shown)
 netlify/functions/api.mjs      the events API (/api/*): interest, bookings, tickets, check-in, committee desk
 netlify/functions/jobs.mjs     every 10 minutes: send queued email, expire waitlist offers, reminders, data-retention deletions

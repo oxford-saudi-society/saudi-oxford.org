@@ -42,3 +42,16 @@ test('every event photo exists, is described, and appears once', () => {
   for (const p of gallery) assert.ok(p.caption.en, `${p.photo}: needs a caption`);
   for (const list of [shown, gallery]) assert.equal(new Set(list.map((p) => p.photo)).size, list.length, 'the same photo appears twice on one page');
 });
+
+test('portraits are square, small and carry no hidden data, and every frame stays inside its picture', () => {
+  const dir = path.join(src, 'assets/people');
+  for (const f of fs.readdirSync(dir).filter((x) => !x.startsWith('.'))) {
+    const full = path.join(dir, f), size = webp(full), raw = fs.readFileSync(full).toString('latin1');
+    assert.match(f, /^[a-z]+(-[a-z]+)*-\d{4}-\d{2}\.webp$/, `${f}: named by role and year, without the person's name`);
+    assert.ok(size && size.width === size.height, `${f}: must be square`);
+    assert.ok(fs.statSync(full).size <= 350 * 1024 && !raw.includes('EXIF') && !raw.includes('XMP '), `${f}: too large, or has hidden data`);
+  }
+  for (const [code, [left, top, side]] of Object.entries(read('portrait-frames.json'))) {
+    assert.match(code, /^[0-9a-f]{8}$/); assert.ok(left >= 0 && top >= 0 && side > 0 && left + side <= 1.002, `${code}: the frame leaves the picture`);
+  }
+});

@@ -266,7 +266,7 @@ collections:
           - { label: "Name", name: "name", widget: "string", required: false }
           - { label: "Name in Arabic", name: "nameAr", widget: "string", required: false }
           - { label: "College", name: "college", widget: "string", required: false }
-          - { label: "Portrait (4:5, at least 800 px wide)", name: "photo", widget: "image", required: false, allow_multiple: false, hint: "With the member's consent. Until there is one, their initials are shown." }
+          - { label: "Portrait (square, shown as a circle, at least 800 px wide)", name: "photo", widget: "image", required: false, allow_multiple: false, hint: "With the member's consent. Until there is one, their initials are shown." }
 
   - name: "pages"
     label: "Photos, partners & welcome"
@@ -356,4 +356,4 @@ collections:
               - { label: "Text", name: "text", widget: "object", fields: [ { label: "English", name: "en", widget: "text", required: false }, { label: "Arabic", name: "ar", widget: "text", required: false } ] }
               - { label: "Name", name: "name", widget: "string", required: false }
               - { label: "Name in Arabic", name: "nameAr", widget: "string", required: false }
-              - { label: "Portrait (4:5)", name: "photo", widget: "image", required: false, allow_multiple: false }
+              - { label: "Portrait (square, shown as a circle)", name: "photo", widget: "image", required: false, allow_multiple: false }

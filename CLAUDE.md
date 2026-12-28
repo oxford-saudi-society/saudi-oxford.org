@@ -64,10 +64,11 @@ If a photo needs more than this to look good, choose another photo.
 | Card 4:3 | past events, photo grid | 1200 and 640 px wide | 350 KB |
 | Tall 3:4 | feature photos, tall grid spaces | 960 and 480 px wide | 350 KB |
 | Square 1:1 | upcoming events | up to 1080, and 440 px wide | 350 KB |
-| Portrait 4:5 | committee and members | at least 800 px wide | 350 KB |
+| Portrait 1:1, shown as a circle | committee and members | at least 800 px wide | 350 KB |
 
 - Banners are cropped on phones and carry a heading, so keep the subject near the middle and the lower third calm.
-- Portraits: head and shoulders, face to camera, plain background, eyes about a third of the way down.
+- Portraits: head and shoulders, face to camera, plain background, with space above the hair or headwear.
+- Every personal photo is a circle with a fine gold ring. The face is just under half the circle's width and the eyes sit just above the middle, so all faces match. `swift tools/portrait_frames.swift <pictures>` works this out (on a Mac): it saves the framing of pictures sent through the members' form, and prints it for any other picture so it can be cropped by hand.
 - Format is WebP. Hidden data, such as the location a phone records, is removed.
 - File names: `year-month-event.webp`, for example `2025-04-eid-al-fitr.webp`. Lower case, no people's names.
 

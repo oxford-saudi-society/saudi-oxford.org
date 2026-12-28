@@ -87,7 +87,11 @@
     if (!from || !window.fetch || !(spaces.length || lists.student)) return;
     if (/^(localhost|127\.)/.test(location.hostname) && !/[?&]pictures/.test(location.search)) return;
     var key = function (s) { return String(s || '').normalize('NFD').toLowerCase().replace(/^\s*(prof|professor|dr)\.?\s+/, '').replace(/[^a-z\u0621-\u064a]/g, ''); };
-    var img = function (p) { var i = new Image(); i.alt = ''; i.loading = 'lazy'; i.src = from + '/photo/' + encodeURIComponent(p.id); return i; };
+    var img = function (p) {
+      var i = new Image(), f = (SITE.frames || {})[String(p.id).slice(0, 8)]; i.alt = ''; i.loading = 'lazy'; i.src = from + '/photo/' + encodeURIComponent(p.id);
+      if (f) { i.className = 'framed'; i.style.width = 100 / f[2] + '%'; i.style.left = -100 * f[0] / f[2] + '%'; i.style.top = -100 * f[1] / f[2] + '%'; } // [left, top, side] in parts of the picture's width
+      return i;
+    };
     fetch(from + '/people').then(function (r) { return r.ok ? r.json() : []; }).then(function (people) {
       var committee = {}; (SITE.committee || []).forEach(function (names) { names.forEach(function (n) { if (key(n)) committee[key(n)] = key(names[0]); }); });
       people.forEach(function (p) {
@@ -98,9 +102,9 @@
           i.loading = 'eager'; i.onload = function () { box.textContent = ''; box.appendChild(i); };
         });
         var list = lists[p.group]; if (!list || committee[k]) return;
-        var card = document.createElement('li'), name = document.createElement('b'), blank = list.querySelector('.blank, .none');
+        var card = document.createElement('li'), face = document.createElement('div'), name = document.createElement('b'), blank = list.querySelector('.blank, .none');
         card.className = 'pcard pic'; card.setAttribute('data-search', p.name.toLowerCase()); name.className = 'nm'; name.dir = 'auto'; name.textContent = p.name;
-        card.appendChild(img(p)); card.appendChild(name); if (blank) list.replaceChild(card, blank); else list.appendChild(card);
+        face.className = 'face'; face.appendChild(img(p)); card.appendChild(face); card.appendChild(name); if (blank) list.replaceChild(card, blank); else list.appendChild(card);
         if ($('dir-tools')) $('dir-tools').hidden = false;
       });
     }).catch(function () {});
