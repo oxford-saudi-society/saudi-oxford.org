@@ -24,8 +24,6 @@ function photo(p, lang) {
 }
 const shots = (list) => list.filter((p) => p.photo || SHOW);
 const gallery = (list, lang) => shots(list).map((p) => photo(p, lang)).join('');
-const SHAPES = ['wide', 'tall', '', '', '', '']; // six photos that fill the home mosaic exactly
-const galleryHome = (list, lang) => { const six = shots(list).slice(0, 6); return six.length < 6 ? '' : six.map((p, i) => photo(Object.assign({}, p, { shape: SHAPES[i] }), lang)).join(''); };
 
 /* past events: one told at length, the rest as cards, then the talks and courses as a list */
 const KINDS = { talk: { en: 'Talk', ar: 'لقاء' }, celebration: { en: 'Celebration', ar: 'احتفال' }, culture: { en: 'Culture', ar: 'ثقافة' }, workshop: { en: 'Workshop', ar: 'ورشة' }, social: { en: 'Social', ar: 'لقاء اجتماعي' } };
@@ -49,7 +47,6 @@ function welcome(w, lang) {
       <p class="welcome-by"><b>${name ? esc(name) : `<span class="ph">${esc(U[lang].name)}</span>`}</b><br>${esc(U[lang].president)}</p></div>`;
 }
 
-const guide = (faq, lang, href) => faq.sections.map((s) => `<li><a href="${href}#faq-${esc(s.id)}"><span>${esc(L(s.title, lang))}</span><b>${num(s.items.length, lang)}</b></a></li>`).join('');
 
 /* home: the year ahead as a strip of frames; the script opens the frame you point at */
 const upcoming = (events, lang, urlFor) => events.filter((e) => e.start > new Date() && ['proposed', 'confirmed'].includes(e.eventStatus)).map((e, i) => {
@@ -90,4 +87,4 @@ function directory(people, group, lang, linkedinUrl) {
 /* who took each photograph and under which licence */
 const photoCredits = (list, lang) => list.map((p) => `<li><b>${esc(L(p.title, lang))}</b><span><bdi>${esc(p.by)}</bdi> · ${p.licenceUrl ? `<a href="${esc(p.licenceUrl)}" target="_blank" rel="license noopener"><bdi>${esc(p.licence)}</bdi></a>` : (lang === 'ar' ? 'ملكية عامة' : esc(p.licence))} · <a href="${esc(p.source)}" target="_blank" rel="noopener">${lang === 'ar' ? 'المصدر' : 'Source'}</a></span></li>`).join('');
 
-module.exports = { SHOW, pastLead, pastCards, pastTalks, galleryHome, shots, BUST, slot, gallery, partners, welcome, guide, upcoming, team, who, GROUPS, directory, photoCredits, num };
+module.exports = { SHOW, pastLead, pastCards, pastTalks, shots, BUST, slot, gallery, partners, welcome, upcoming, team, who, GROUPS, directory, photoCredits, num };

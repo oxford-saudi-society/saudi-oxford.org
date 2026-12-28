@@ -1,5 +1,5 @@
 'use strict';
-/* News: one file per story in src/content/news/. The News page is a list of headlines, each story has its own page, and the home page shows the latest few.
+/* News: one file per story in src/content/news/. The News page is a list of headlines, and each story has its own page.
    On the published site News stays hidden, menu tab included, until there are MIN real stories; the review version always shows it, topped up with labelled examples. */
 const fs = require('fs');
 const path = require('path');
@@ -53,13 +53,6 @@ const row = (s, lang, urlFor, tag = 'h2') => `<li${s.photo || SHOW ? '' : ' clas
 const listHtml = (stories, lang, urlFor) => `<ul class="nw-list">${withExamples(stories).map((s) => row(s, lang, urlFor)).join('')}</ul>`;
 
 /* home: the newest story with a photo, large, and up to three more beside it */
-function homeHtml(stories, lang, urlFor) {
-  const all = withExamples(stories); if (!stories.length) return '';
-  const lead = stories.find((s) => s.photo) || stories[0], rest = all.filter((s) => s !== lead).slice(0, 3);
-  return `<div class="nw-strip" data-newest="${stories[0].date}"><div class="nw-lead">${pic(lead, lang, '(max-width:860px) 100vw, 50vw')}${meta(lead, lang)}${head(lead, 'h3', lang, urlFor)}<p>${esc(L(lead.summary, lang))}</p></div>
-      <ul>${rest.map((s) => `<li>${meta(s, lang)}${head(s, 'h3', lang, urlFor)}<p>${esc(L(s.summary, lang))}</p></li>`).join('')}</ul></div>`;
-}
-
 function link(s, lang) {
   const url = String((s.link && s.link.url) || '').trim(), label = L(s.link && s.link.label, lang);
   if (!label || !/^(https:\/\/|\/(?!\/))/.test(url)) return '';
@@ -79,4 +72,4 @@ function storyHtml(s, lang, urlFor, stories) {
 }
 const jsonLd = (s, lang, base, urlFor) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: L(s.title, lang), description: L(s.summary, lang), datePublished: s.date, image: s.photo ? [base + s.photo] : undefined, mainEntityOfPage: base + urlFor('news:' + s.slug, lang), publisher: { '@type': 'Organization', name: 'Oxford Saudi Society', logo: { '@type': 'ImageObject', url: base + '/assets/seal-880.webp' } } }).replace(/</g, '\\u003c')}</script>`;
 
-module.exports = { MIN, load, problem, isLive, listHtml, homeHtml, storyHtml, jsonLd };
+module.exports = { MIN, load, problem, isLive, listHtml, storyHtml, jsonLd };

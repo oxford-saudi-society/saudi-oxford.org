@@ -282,7 +282,7 @@ collections:
             name: "photos"
             widget: "list"
             summary: "{{fields.caption.en}}"
-            hint: "The Photos page opens with the first photo; the home page shows a block of six once there are six."
+            hint: "The Photos page opens with the first photo."
             fields:
               - { label: "Photo (about 1600 px wide, under 500 KB)", name: "photo", widget: "image", required: false, allow_multiple: false, hint: "Follow the photo standards in CLAUDE.md. New photos need a written yes from anyone who can be recognised." }
               - { label: "Caption", name: "caption", widget: "object", fields: [ { label: "English", name: "en", widget: "string" }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }

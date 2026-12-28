@@ -186,15 +186,14 @@ function renderLang(lang) {
   $('#committees-list').html(committeesHtml(lang));
   // home, about, gallery, partners: blocks filled from the content files, with labelled placeholders until then
   $('#up-list').html(SEC.upcoming(events, lang, urlFor));
-  $('#guide-list').html(SEC.guide(faq, lang, urlFor('faq', lang)));
   const answers = faq.sections.reduce((n, x) => n + x.items.length, 0);
-  $('[id="guide-total"], #fig-guide').text(SEC.num(answers, lang)); $('[id="guide-total"]').removeAttr('id');
+  $('#fig-guide').text(SEC.num(answers, lang));
   $('#fig-events').text(SEC.num(events.length, lang));
   if (lang === 'ar') $('.hero-name').attr({ lang: 'en', dir: 'ltr' });
   $('#home-people').html(SEC.team(cur, lang, roleOf, partnerList));
-  $('#home-gallery').html(SEC.galleryHome(photos, lang)); $('#gallery-grid').html(SEC.gallery(photos, lang));
+  $('#gallery-grid').html(SEC.gallery(photos, lang));
   $('#past-lead').html(SEC.pastLead(past.lead, lang)); $('#past-cards').html(SEC.pastCards(past.events, lang)); $('#past-talks').html(SEC.pastTalks(past.talks, lang));
-  if (newsLive) { $('#news-list').html(NEWS.listHtml(news, lang, urlFor)); $('#home-news').html(NEWS.homeHtml(news, lang, urlFor)); $('nav.main a[data-r="ideas"]').remove(); }
+  if (newsLive) { $('#news-list').html(NEWS.listHtml(news, lang, urlFor)); $('nav.main a[data-r="ideas"]').remove(); }
   else $('a[href="#news"]').each((i, el) => { const li = $(el).closest('li'); (li.length ? li : $(el)).remove(); });
   $('#partners-grid').html(SEC.partners(partnerList, lang));
   $('#credit-list').html(SEC.photoCredits(photoCredits, lang));

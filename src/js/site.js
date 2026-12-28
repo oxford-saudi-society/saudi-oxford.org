@@ -149,12 +149,6 @@
     window.addEventListener('scroll', ask, { passive: true }); window.addEventListener('resize', ask); draw();
   })();
 
-  /* ── news: the home strip goes once the newest story is six months old ── */
-  (function news() {
-    var strip = document.querySelector('.nw-strip');
-    if (strip && Date.now() - Date.parse(strip.getAttribute('data-newest')) > 183 * 864e5) strip.closest('section').hidden = true;
-  })();
-
   /* ── FAQ: search, topic chips, expand/collapse, deep links ───────── */
   (function faq() {
     var page = $('faq-page'); if (!page || !page.children.length) return;
