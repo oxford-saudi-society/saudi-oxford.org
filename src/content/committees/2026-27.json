@@ -17,8 +17,8 @@
     },
     {
       "role": "secretary",
-      "name": "Taghreed Alobaid",
-      "nameAr": "",
+      "name": "Fatma Almoosa",
+      "nameAr": "فاطمة الموسى",
       "college": ""
     },
     {
@@ -36,8 +36,8 @@
     },
     {
       "role": "media",
-      "name": "Fatma Almoosa",
-      "nameAr": "فاطمة الموسى",
+      "name": "Taghreed Alobaid",
+      "nameAr": "",
       "college": ""
     },
     {
@@ -70,6 +70,18 @@
       "nameAr": "كريستيان ساهنر",
       "college": "",
       "photo": "/assets/people/senior-member-2026-27.webp"
+    },
+    {
+      "role": "member",
+      "name": "Meshari Alhumayyd",
+      "nameAr": "",
+      "college": ""
+    },
+    {
+      "role": "member",
+      "name": "Abdulaziz Alyousef",
+      "nameAr": "",
+      "college": ""
     }
   ]
 }
