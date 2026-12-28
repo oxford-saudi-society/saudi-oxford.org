@@ -210,13 +210,10 @@ html[dir="rtl"] .shot-scene .sub p{line-height:1.75}
 /* ── home: the committee ── */
 .credits{text-align:center}.credits .big-h::after{margin-inline:auto}
 .credits .sec-row{justify-content:center;flex-direction:column;align-items:center;gap:22px;margin-bottom:52px}
-.mates{list-style:none;padding:0;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:36px 24px;max-width:1160px}
-.mates-h{font:400 clamp(21px,2vw,28px)/1.3 var(--title);text-align:center;margin:0 0 26px}
-@media(min-width:861px){.mates.leads:has(> :nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,250px))}.mates.leads:has(> :nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,280px))}.mates:not(.leads){display:flex;flex-wrap:wrap;justify-content:center;max-width:900px}.mates:not(.leads) .mate{width:200px}}
-.mates.leads{grid-template-columns:repeat(auto-fit,minmax(0,250px));justify-content:center;margin-bottom:44px}
+.mates{list-style:none;padding:0;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:40px 24px;max-width:1100px}.mates.four{max-width:880px}
+.mate{width:200px}
 .mate b{display:block;font:400 clamp(17.5px,1.5vw,21px)/1.3 var(--credit);text-wrap:balance}.mate > span{color:var(--ink-3);font-size:16.5px}
-.leads .mate b{font-size:clamp(19px,1.9vw,27px)}
-.face{width:min(100% - 14px,200px);margin:7px auto 22px;background:linear-gradient(180deg,#153A66,var(--raise))}.mates:not(.leads) .face{width:min(100% - 14px,150px)}
+.face{width:min(100% - 14px,170px);margin:7px auto 22px;background:linear-gradient(180deg,#153A66,var(--raise))}
 .face .ph{position:absolute;inset:11% 0 auto;margin:auto;width:max-content;font-size:15px;line-height:1.5}
 .with{margin-top:52px;color:var(--ink-3)}.with b{font:400 clamp(18px,1.5vw,22px)/1.3 var(--credit);color:var(--ink);margin-inline-start:.3em}
 .credits .thanks{margin-top:52px;color:var(--ink-3)}
@@ -242,14 +239,8 @@ html[dir="rtl"] .ini{letter-spacing:0;line-height:1.5;font-size:30cqw}.ini{white
 .cat .lbl,.lbl.decade{font-weight:600;font-size:16px;color:var(--ink-2);padding-bottom:10px;border-bottom:1px solid var(--hair);margin-bottom:22px}
 .term-label{font-size:26px;margin-bottom:22px}
 
-/* the two leading officers sit side by side as wide cards, everyone else follows five to a row */
-#about-committee .cat:not(.cat ~ .cat) .cm-grid,.term.current .cat:not(.cat ~ .cat) .cm-grid{grid-template-columns:1fr 1fr}
-:is(#about-committee,.term.current) .cat:not(.cat ~ .cat) .person{display:grid;grid-template-columns:minmax(96px,38%) minmax(0,1fr);column-gap:clamp(16px,2vw,26px);align-content:center;padding:18px;--gap:var(--raise);background:var(--raise);border-radius:var(--r-lg)}
-#committees-list .term.current .cat:not(.cat ~ .cat) .person{--gap:var(--panel);background:var(--panel)}
-:is(#about-committee,.term.current) .cat:not(.cat ~ .cat) .av{grid-row:1/3;margin:7px;width:calc(100% - 14px)}
-:is(#about-committee,.term.current) .cat:not(.cat ~ .cat) .nm{align-self:end;font-size:clamp(19px,2vw,27px)}
-:is(#about-committee,.term.current) .cat:not(.cat ~ .cat) .rl{font-size:17px}
-:is(#about-committee,.term.current) .cat ~ .cat .cm-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 18px}
+/* the sitting committee: one group, five to a row */
+:is(#about-committee,.term.current) .cm-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:32px 18px;margin-bottom:44px}
 
 .nw{white-space:nowrap}
 
@@ -556,11 +547,18 @@ html[dir="rtl"] .term summary .n{font-family:var(--arabic)}
 /* ── responsive ── */
 @media (max-width:1180px){nav.main a{padding-inline:8px;font-size:14.5px}.brand .bs{display:none}.brand .bs,.brand br{display:none}}
 @media (max-width:1040px){
-  :root{--tabbar:64px;--head:66px}
-  nav.main{display:none}.lang{margin-inline-start:auto}.menu{display:block}.tabbar{display:block}
+  :root{--head:66px}
   header.site .bar{gap:10px}.brand img{width:52px;height:52px}
   .values{grid-template-columns:1fr 1fr}
   footer.site .top{grid-template-columns:1fr 1fr}
+}
+/* the row of tabs stays on every screen wider than a phone; only phones get the menu button and the bar at the bottom */
+@media (max-width:900px){nav.main{gap:0}nav.main a{padding-inline:7px}nav.main a.nav-join{padding-inline:16px;margin-inline-start:6px}.brand{gap:8px}.brand .bn{display:block;font-size:15px;line-height:1.2;white-space:normal;max-width:8.2em}}
+@media (max-width:980px){.bar:has(.lang) .brand > span{display:none}}
+@media (min-width:861px){.open-bar .btn{white-space:nowrap}}
+@media (max-width:760px){
+  :root{--tabbar:64px}
+  nav.main{display:none}.lang{margin-inline-start:auto}.menu{display:block}.tabbar{display:block}.bar:has(.lang) .brand > span{display:block}
 }
 @media (max-width:860px){
   .open-bar{flex-direction:column;align-items:stretch;gap:14px;padding-block:16px 18px}.open-bar .next{order:2;text-align:center}.open-bar .btn{flex:1;padding-inline:12px}.open-bar .flags{order:3;justify-content:center}.open-bar .flags img{height:34px}.open-bar .next{margin:0}
@@ -570,11 +568,10 @@ html[dir="rtl"] .term summary .n{font-family:var(--arabic)}
   .up-item,.up-item.on{flex:0 0 min(76vw,340px);scroll-snap-align:start}.up-item img{height:auto;aspect-ratio:1;filter:none}
   .up-item .cap,.up-item.on .cap{position:static;display:block;height:auto;padding-top:14px}.cap .go{display:none}
   .split{grid-template-columns:1fr}.split > a{min-height:62svh;padding-inline:var(--edge)}
-  .mates{grid-template-columns:1fr 1fr;gap:28px 16px}.mates.leads{grid-template-columns:1fr 1fr}.mate:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 8px)}
+  .mates{gap:28px 16px}.mate{width:calc(50% - 8px)}
   .band.head:has(.head-img){min-height:56svh}
   .story,.contact,.grid2,.grid3{grid-template-columns:minmax(0,1fr)}
-  .people,.cm-grid,.grid4,:is(#about-committee,.term.current) .cat ~ .cat .cm-grid{grid-template-columns:1fr 1fr;gap:24px 16px}
-  :is(#about-committee,.term.current) .cat:not(.cat ~ .cat) .cm-grid{grid-template-columns:1fr;gap:16px}
+  .people,.cm-grid,.grid4,:is(#about-committee,.term.current) .cm-grid{grid-template-columns:1fr 1fr;gap:24px 16px}
   .shots{grid-template-columns:1fr 1fr;grid-auto-rows:44vw}
   .welcome{grid-template-columns:1fr}.portrait{width:180px}
   .tiers,.form,.paygrid,.chks,#tiers,.trace-panel{grid-template-columns:minmax(0,1fr)}#tiers .tier:nth-child(n){grid-column:auto;padding:22px}

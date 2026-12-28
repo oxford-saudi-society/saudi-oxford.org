@@ -42,7 +42,7 @@
       "photo": "/assets/people/senior-member-2026-27.webp"
     },
     {
-      "role": "member",
+      "role": "events",
       "name": "Ragad Aldilaijan",
       "nameAr": "",
       "college": ""
@@ -60,13 +60,13 @@
       "college": ""
     },
     {
-      "role": "member",
+      "role": "inclusion",
       "name": "Bassam Alshammari",
       "nameAr": "",
       "college": ""
     },
     {
-      "role": "member",
+      "role": "social",
       "name": "Shouq Alghannam",
       "nameAr": "",
       "college": ""
@@ -78,7 +78,7 @@
       "college": ""
     },
     {
-      "role": "darb-al-tamayuz",
+      "role": "coordination",
       "name": "Faisal M Alshref",
       "nameAr": "",
       "college": ""

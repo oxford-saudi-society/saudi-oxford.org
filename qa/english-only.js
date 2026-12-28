@@ -15,15 +15,21 @@ let n = 0, bad = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log('FA
       ok(!m.ar, `${w}${u} shows Arabic: ${m.ar}`); ok(!m.btn, `${w}${u} still has language buttons`); ok(m.lang === 'en', `${w}${u} lang`); ok(m.wide <= 1, `${w}${u} is ${m.wide}px too wide`);
     }
     ok(!errs.length, `${w} script errors: ${errs.join(' | ')}`);
-    const menu = await p.goto(BASE + '/').then(() => p.evaluate(() => { const r = document.querySelector(innerWidth < 1000 ? 'header .menu' : 'header nav.main').getBoundingClientRect(); return innerWidth - r.right; }));
+    const menu = await p.goto(BASE + '/').then(() => p.evaluate(() => { const r = document.querySelector(innerWidth <= 760 ? 'header .menu' : 'header nav.main').getBoundingClientRect(); return innerWidth - r.right; }));
     ok(menu < 80, `${w} the menu should sit at the right edge, ${menu}px away`);
   }
   const p = await b.newPage();
+  for (const w of [1280, 978, 820, 768, 390]) { // the tabs stay in one row on everything wider than a phone
+    await p.setViewportSize({ width: w, height: 800 }); await p.goto(BASE + '/');
+    const t = await p.evaluate(() => { const on = (s) => getComputedStyle(document.querySelector(s)).display !== 'none', a = [...document.querySelectorAll('nav.main a')].map((x) => x.getBoundingClientRect()); return { row: on('nav.main'), menu: on('.menu'), bottom: on('.tabbar'), one: a.every((r) => r.top === a[0].top || Math.abs(r.top - a[0].top) < 2), clear: a[0].left >= document.querySelector('.brand').getBoundingClientRect().right }; });
+    ok(w > 760 ? t.row && !t.menu && !t.bottom && t.one && t.clear : !t.row && t.menu && t.bottom, `${w} tabs: ${JSON.stringify(t)}`);
+  }
+  await p.setViewportSize({ width: 1280, height: 720 });
   for (const [from, to] of [['/ar', '/'], ['/ar/', '/'], ['/ar/events/eid-al-fitr-celebration/', '/events/eid-al-fitr-celebration/'], ['/ar/join/?type=mailing', '/join/?type=mailing']]) { await p.goto(BASE + from); ok(p.url() === BASE + to, `${from} opens ${p.url()}`); }
   await p.goto(BASE + '/'); ok(await p.locator('.mate').count() === 13 && await p.locator('.mate .face').count() === 13 && await p.locator('.mate b .ph').count() === 2, 'eleven people and two empty positions, each with a portrait space');
   for (const u of ['/', '/about/']) { await p.goto(BASE + u); ok(await p.evaluate(() => [...document.querySelectorAll('.face,.av,.portrait')].every((e) => { const r = e.getBoundingClientRect(); return r.width > 40 && Math.abs(r.width - r.height) < 1 && getComputedStyle(e).borderRadius === '50%'; })), u + ' personal photos are circles'); }
   await p.goto(BASE + '/');
-  const az = await p.locator('.mates:not(.leads) .mate b').allInnerTexts(); ok(az.length > 1 && az.join() === [...az].sort((a, b) => a.localeCompare(b, 'en')).join(), 'committee members from A to Z: ' + az.join());
+  const az = (await p.locator('.mate b').allInnerTexts()).slice(6); ok(az.length > 1 && az.join() === [...az].sort((a, b) => a.localeCompare(b, 'en')).join(), 'one group: the six leading positions, then everyone else from A to Z: ' + az.join());
   ok(await p.locator('.flags img').count() === 2 && await p.evaluate(() => [...document.querySelectorAll('.flags')].every((f) => f.children.length === 1 && f.firstChild.naturalWidth)), 'one joined flag in each place');
   ok((await p.locator('main h2').allInnerTexts()).filter((x) => /Become a member|New to Oxford|Latest news|Moments together/.test(x)).length === 0, 'home: membership, guide, news and photos have their own pages');
   await p.goto(BASE + '/past-events/'); ok(await p.locator('.pe').count() === 15 && await p.locator('.pe-talks li').count() === 5, 'past events: fifteen cards, five talks');

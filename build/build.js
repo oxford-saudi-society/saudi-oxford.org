@@ -124,10 +124,11 @@ function memberCard(m, lang, c0) { // c0: on the current committee, so a picture
   return `<div class="person"${m.photo || !c0 ? '' : SEC.who(m)}><div class="av">${av}</div><p class="nm">${shown ? esc(shown).replace(/\S+-\S+/g, '<span class="nw">$&</span>') : ph(S[lang].namePh)}</p><p class="rl">${esc(role)}${m.college ? ' · ' + esc(m.college) : ''}</p></div>`;
 }
 function committeeGrid(c, lang) {
-  const label = (k) => (c.current && k === 'exec' ? ['Management committee', 'اللجنة الإدارية'] : c.current && k === 'other' ? ['Committee members', 'أعضاء اللجنة'] : CATS[k])[lang === 'ar' ? 1 : 0];
+  const cards = (list) => `<div class="grid4 cm-grid">${list.map((m) => memberCard(m, lang, c.current)).join('')}</div>`;
+  if (c.current) return cards(c.members || []); // the sitting committee is one group
   const groups = {}; const order = ['exec', 'events', 'media', 'other'];
-  (c.members || []).forEach((m) => { const r = roleOf(m.role); const k = r && !(c.current && r.cat !== 'exec') ? (r.cat || 'other') : 'other'; (groups[k] = groups[k] || []).push(m); });
-  return order.filter((k) => groups[k]).map((k) => `<div class="cat"><p class="lbl">${esc(label(k))}</p><div class="grid4 cm-grid">${groups[k].map((m) => memberCard(m, lang, c.current)).join('')}</div></div>`).join('');
+  (c.members || []).forEach((m) => { const r = roleOf(m.role); const k = r ? (r.cat || 'other') : 'other'; (groups[k] = groups[k] || []).push(m); });
+  return order.filter((k) => groups[k]).map((k) => `<div class="cat"><p class="lbl">${esc(CATS[k][lang === 'ar' ? 1 : 0])}</p>${cards(groups[k])}</div>`).join('');
 }
 const currentTerm = () => committees.find((c) => c.current) || committees[0] || null;
 function committeesHtml(lang) {

@@ -72,9 +72,15 @@
     "cat": "other"
   },
   {
-    "id": "darb-al-tamayuz",
-    "en": "Darb Al-Tamayuz Coordinator",
-    "ar": "منسق درب التميز",
+    "id": "coordination",
+    "en": "Coordination Officer",
+    "ar": "مسؤول التنسيق",
+    "cat": "other"
+  },
+  {
+    "id": "inclusion",
+    "en": "Inclusion, Equality & Diversity Officer",
+    "ar": "مسؤول الشمول والمساواة والتنوع",
     "cat": "other"
   },
   {
