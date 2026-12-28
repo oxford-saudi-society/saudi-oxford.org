@@ -121,14 +121,19 @@ function memberCard(m, lang, c0) { // c0: on the current committee, so a picture
   const name = m.name || '', shown = name ? (lang === 'ar' && m.nameAr ? m.nameAr : name) : '';
   const r = roleOf(m.role); const role = r ? r[lang] || r.en : (m.role || '');
   const av = m.photo ? `<img src="${esc(m.photo)}" alt="" loading="lazy">` : (name ? `<span class="ini" aria-hidden="true">${esc(initials(shown))}</span>` : SEC.BUST);
-  return `<div class="person"${m.photo || !c0 ? '' : SEC.who(m)}><div class="av">${av}</div><p class="nm">${shown ? esc(shown).replace(/\S+-\S+/g, '<span class="nw">$&</span>') : ph(S[lang].namePh)}</p><p class="rl">${esc(role)}${m.college ? ' · ' + esc(m.college) : ''}</p></div>`;
+  return `<div class="person"${m.photo || !c0 ? '' : SEC.who(m)}><div class="av">${av}</div><p class="nm">${shown ? esc(shown).replace(/\S+-\S+/g, '<span class="nw">$&</span>') : ph(S[lang].namePh)}</p>${c0 && m.role === 'member' ? (m.college ? `<p class="rl">${esc(m.college)}</p>` : '') : `<p class="rl">${esc(role)}${m.college ? ' · ' + esc(m.college) : ''}</p>`}</div>`;
 }
 function committeeGrid(c, lang) {
   const cards = (list) => `<div class="grid4 cm-grid">${list.map((m) => memberCard(m, lang, c.current)).join('')}</div>`;
-  if (c.current) return cards(c.members || []); // the sitting committee is one group
+  if (c.current) return cards((c.members || []).filter((m) => m.role !== 'member')); // the sitting committee: the people who hold a position, as one group
   const groups = {}; const order = ['exec', 'events', 'media', 'other'];
   (c.members || []).forEach((m) => { const r = roleOf(m.role); const k = r ? (r.cat || 'other') : 'other'; (groups[k] = groups[k] || []).push(m); });
   return order.filter((k) => groups[k]).map((k) => `<div class="cat"><p class="lbl">${esc(CATS[k][lang === 'ar' ? 1 : 0])}</p>${cards(groups[k])}</div>`).join('');
+}
+// the committee's other members, who hold no position: they appear on the About page and nowhere else
+function otherMembers(c, lang) {
+  const list = (c.members || []).filter((m) => m.role === 'member' && m.name), shown = list.length ? list : SEC.SHOW ? Array(4).fill({ role: 'member' }) : [];
+  return shown.length ? `<div class="cat"><h3 class="lbl">${lang === 'ar' ? 'أعضاء اللجنة' : 'Committee members'}</h3><div class="grid4 cm-grid">${shown.map((m) => memberCard(m, lang, c.current)).join('')}</div></div>` : '';
 }
 const currentTerm = () => committees.find((c) => c.current) || committees[0] || null;
 function committeesHtml(lang) {
@@ -183,7 +188,7 @@ function renderLang(lang) {
   if (ne) { $('#next-title').html(`<a href="${urlFor('event:' + ne.e.slug, lang)}">${esc(ne.title)}</a>`); $('#next-sub').text(ne.sub); }
   else { $('#next-title').text(lang === 'ar' ? 'سنعلن عن الفعالية القادمة قريبًا' : 'Next event to be announced'); $('#next-sub').empty(); }
   const cur = currentTerm();
-  $('#about-committee').html((cur ? `<h3 class="term-label">${s.termTitle(cur.term)}</h3>` + committeeGrid(cur, lang) : '') + `<p><a class="more" href="${urlFor('past-committees', lang)}">${esc(s.pastLink)}</a></p>`);
+  $('#about-committee').html((cur ? `<h3 class="term-label">${s.termTitle(cur.term)}</h3>` + committeeGrid(cur, lang) + otherMembers(cur, lang) : '') + `<p><a class="more" href="${urlFor('past-committees', lang)}">${esc(s.pastLink)}</a></p>`);
   $('#committees-list').html(committeesHtml(lang));
   // home, about, gallery, partners: blocks filled from the content files, with labelled placeholders until then
   $('#up-list').html(SEC.upcoming(events, lang, urlFor));

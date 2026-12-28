@@ -60,7 +60,7 @@ const who = (m) => ` data-who="${esc(m.name)}"`;
 
 /* home: the committee, each with a portrait (a silhouette until there is a photo); partners are named underneath once there are any */
 function team(term, lang, roleOf, partnerList) {
-  const members = (term && term.members) || [];
+  const members = ((term && term.members) || []).filter((m) => m.role !== 'member'); // people without a position are on the About page only
   const card = (m) => {
     const name = (lang === 'ar' && m.nameAr) || m.name;
     return `<li class="mate"${m.photo ? '' : who(m)}><div class="face">${m.photo ? `<img src="${esc(m.photo)}" alt="" loading="lazy">` : BUST + (SHOW ? `<span class="ph">[${esc(U[lang].photo)}]</span>` : '')}</div><b>${name ? esc(name) : `<span class="ph">${esc(U[lang].name)}</span>`}</b><span>${esc(L(roleOf(m.role), lang) || m.role)}</span></li>`;
