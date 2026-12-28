@@ -31,8 +31,8 @@
 
   var S = {
     en: {
-      status: { proposed: 'Proposed — Not Confirmed', confirmed: 'Confirmed', cancelled: 'Event cancelled', postponed: 'Date to be confirmed', completed: 'Past event' },
-      cta: { soon: 'Registration opens after confirmation', interest: 'Register interest', book: 'Book now', waitlist: 'Join waitlist', full: 'Fully booked', member: 'Sign in as a member', cancelled: 'Event cancelled', tbc: 'Date to be confirmed', closed: 'Registration closed', none: 'No booking required', past: 'This event has taken place' },
+      status: { proposed: 'Proposed — not confirmed', confirmed: 'Confirmed', cancelled: 'Event cancelled', postponed: 'Date to be confirmed', completed: 'Past event' },
+      cta: { soon: 'Registration opens after confirmation', interest: 'Register interest', book: 'Book now', waitlist: 'Join waitlist', full: 'Fully booked', member: 'Sign in as a member', cancelled: 'Event cancelled', tbc: 'Date to be confirmed', closed: 'Registration closed', none: 'No booking required', past: 'This date has passed' },
       count: function (n) { return n + ' event' + (n === 1 ? '' : 's'); },
       seats: function (n) { return n === 1 ? '1 place left' : n + ' places left'; }, waitOnly: 'Fully booked — waitlist open',
       kind: { interest: 'Register interest', book: 'Book your place', waitlist: 'Join the waitlist', login: 'Member sign-in' },
@@ -80,7 +80,7 @@
     },
     ar: {
       status: { proposed: 'مبدئي — بانتظار التأكيد', confirmed: 'مؤكدة', cancelled: 'أُلغيت الفعالية', postponed: 'التاريخ قيد التأكيد', completed: 'فعالية سابقة' },
-      cta: { soon: 'يُفتح التسجيل لاحقًا', interest: 'سجّل اهتمامك', book: 'احجز مقعدك', waitlist: 'انضم لقائمة الانتظار', full: 'اكتمل العدد', member: 'تسجيل دخول الأعضاء', cancelled: 'أُلغيت الفعالية', tbc: 'التاريخ قيد التأكيد', closed: 'أُغلق التسجيل', none: 'لا يتطلب التسجيل', past: 'انتهت هذه الفعالية' },
+      cta: { soon: 'يُفتح التسجيل لاحقًا', interest: 'سجّل اهتمامك', book: 'احجز مقعدك', waitlist: 'انضم لقائمة الانتظار', full: 'اكتمل العدد', member: 'تسجيل دخول الأعضاء', cancelled: 'أُلغيت الفعالية', tbc: 'التاريخ قيد التأكيد', closed: 'أُغلق التسجيل', none: 'لا يتطلب التسجيل', past: 'مضى موعد هذه الفعالية' },
       count: function (n) { return n === 0 ? 'لا توجد فعاليات' : n === 1 ? 'فعالية واحدة' : n === 2 ? 'فعاليتان' : (n % 100 >= 3 && n % 100 <= 10) ? num(n) + ' فعاليات' : num(n) + ' فعالية'; },
       seats: function (n) { return n === 1 ? 'مقعد واحد متبقٍ' : 'المقاعد المتبقية: ' + num(n); }, waitOnly: 'اكتمل العدد — قائمة الانتظار مفتوحة',
       kind: { interest: 'تسجيل الاهتمام', book: 'حجز مقعد', waitlist: 'الانضمام لقائمة الانتظار', login: 'تسجيل دخول الأعضاء' },
@@ -144,15 +144,28 @@
       if (!ev) {
         homeTitle.textContent = lang === 'ar' ? 'سنعلن عن الفعالية القادمة قريبًا' : 'Next event to be announced';
         sub.textContent = '';
+        // nothing left to announce: no countdown and no past event stays behind
+        if ($('next-count')) $('next-count').hidden = true;
+        if ($('up-list')) $('up-list').closest('.band').hidden = true;
         return;
       }
       var link = homeTitle.querySelector('a') || document.createElement('a');
       link.href = ev.href;
       link.textContent = ev.title;
       if (!link.parentNode) homeTitle.replaceChildren(link);
+      // the strip below never shows a date that has passed or an event that was called off
+      document.querySelectorAll('.up-item').forEach(function (li) { var x = schedule.find(function (e) { return e.slug === li.dataset.slug; }); li.hidden = !x || !canFeature(x.startUtc, x.eventStatus, now); });
+      var open = document.querySelector('.up-item.on'), first = document.querySelector('.up-item:not([hidden])');
+      if (first && (!open || open.hidden)) { if (open) open.classList.remove('on'); first.classList.add('on'); }
       var a = new Date(ev.startUtc), b = new Date(ev.endUtc);
+      var cd = $('next-count');
+      if (cd) {
+        var ymd = function (d) { return Date.parse(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(d)); };
+        cd.textContent = ' · ' + new Intl.RelativeTimeFormat(lang === 'ar' ? 'ar-SA-u-nu-arab' : 'en-GB', { numeric: 'auto' }).format(Math.round((ymd(a) - ymd(new Date(now))) / 864e5), 'day');
+        cd.hidden = false;
+      }
       sub.textContent = [fmt(a, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }),
-        fmtRange(a, b), ev.venue, ev.eventStatus === 'proposed' ? s.status.proposed : ''].filter(Boolean).join(' · ');
+        fmtRange(a, b), ev.venue].filter(Boolean).join(' · ');
     }
     showNext();
     setInterval(showNext, 60000);
@@ -222,6 +235,8 @@
     // upcoming ↔ past regrouping at runtime (the HTML was grouped at build time)
     function regroup() {
       var now = Date.now();
+      // a proposal nobody confirmed leaves the programme once its date has passed
+      cards = cards.filter(function (c) { var drop = new Date(c.getAttribute('data-end')).getTime() < now && c.getAttribute('data-status') === 'proposed'; if (drop) c.remove(); return !drop; });
       cards.forEach(function (c) {
         var ended = new Date(c.getAttribute('data-end')).getTime() < now;
         if (ended && c.parentNode !== past) past.appendChild(c);

@@ -1,0 +1,89 @@
+{
+  "term": "2026–27",
+  "current": true,
+  "members": [
+    {
+      "role": "president",
+      "name": "Hassan Bucklain",
+      "nameAr": "حسن بقلين",
+      "college": "",
+      "photo": "/assets/people/president-2026-27.webp"
+    },
+    {
+      "role": "vice-president",
+      "name": "Mohammed Almanie",
+      "nameAr": "محمد المنيع",
+      "college": ""
+    },
+    {
+      "role": "secretary",
+      "name": "Fatma Almoosa",
+      "nameAr": "فاطمة الموسى",
+      "college": ""
+    },
+    {
+      "role": "treasurer",
+      "name": "Khalifa Aljabr",
+      "nameAr": "خليفة الجبر",
+      "college": "",
+      "photo": "/assets/people/treasurer-2026-27.webp"
+    },
+    {
+      "role": "welfare",
+      "name": "Ragad Aldilaijan",
+      "nameAr": "",
+      "college": ""
+    },
+    {
+      "role": "media",
+      "name": "Taghreed Alobaid",
+      "nameAr": "",
+      "college": ""
+    },
+    {
+      "role": "inclusion",
+      "name": "Bassam Alshammari",
+      "nameAr": "",
+      "college": ""
+    },
+    {
+      "role": "events-social",
+      "name": "Shouq Alghannam",
+      "nameAr": "",
+      "college": ""
+    },
+    {
+      "role": "partnerships",
+      "name": "Munera Alanazi",
+      "nameAr": "",
+      "college": ""
+    },
+    {
+      "role": "applicant-support",
+      "name": "Faisal M Alshref",
+      "nameAr": "",
+      "college": ""
+    },
+    {
+      "role": "senior-member",
+      "name": "Christian Sahner",
+      "nameAr": "كريستيان ساهنر",
+      "college": "",
+      "photo": "/assets/people/senior-member-2026-27.webp"
+    },
+    {
+      "role": "member",
+      "name": "Meshari Alhumayyd",
+      "nameAr": "",
+      "college": "",
+      "photo": "/assets/people/member-one-2026-27.webp"
+    },
+    {
+      "role": "member",
+      "name": "Abdulaziz Alyousef",
+      "nameAr": "",
+      "college": "",
+      "photo": "/assets/people/member-two-2026-27.webp"
+    }
+  ]
+}

@@ -24,6 +24,18 @@
     "cat": "exec"
   },
   {
+    "id": "welfare",
+    "en": "Members & Welfare Officer",
+    "ar": "مسؤول الأعضاء والرعاية",
+    "cat": "exec"
+  },
+  {
+    "id": "senior-member",
+    "en": "Senior Member",
+    "ar": "المشرف الأكاديمي",
+    "cat": "exec"
+  },
+  {
     "id": "events",
     "en": "Events Officer",
     "ar": "مسؤول الفعاليات",
@@ -33,6 +45,12 @@
     "id": "social",
     "en": "Social Secretary",
     "ar": "المسؤول الاجتماعي",
+    "cat": "events"
+  },
+  {
+    "id": "events-social",
+    "en": "Events & Social Officer",
+    "ar": "مسؤول الفعاليات والأنشطة الاجتماعية",
     "cat": "events"
   },
   {
@@ -46,6 +64,30 @@
     "en": "Outreach Officer",
     "ar": "مسؤول العلاقات",
     "cat": "media"
+  },
+  {
+    "id": "alumni",
+    "en": "Alumni Relations Officer",
+    "ar": "مسؤول علاقات الخريجين",
+    "cat": "other"
+  },
+  {
+    "id": "partnerships",
+    "en": "Partnerships Officer",
+    "ar": "مسؤول الشراكات",
+    "cat": "other"
+  },
+  {
+    "id": "applicant-support",
+    "en": "Applicant Support Officer",
+    "ar": "مسؤول دعم المتقدمين",
+    "cat": "other"
+  },
+  {
+    "id": "inclusion",
+    "en": "Inclusion Officer",
+    "ar": "مسؤول الشمول",
+    "cat": "other"
   },
   {
     "id": "member",

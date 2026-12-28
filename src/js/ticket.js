@@ -20,7 +20,7 @@
     else if (t.status === 'checked_in') { state = s.used; cls = 'used'; note = s.checkedAt.replace('{t}', O.fmtStamp(t.checkedInAt)); }
     else if (t.valid) { state = s.valid; cls = 'ok'; }
     else { state = s.bad; cls = 'bad'; note = t.status === 'cancelled' ? s.cancelled : s.revoked; }
-    app.innerHTML = '<div class="ticket"><p class="eyebrow">' + esc(s.eyebrow) + '</p><h1>' + esc(title) + '</h1><p class="alt" lang="' + (O.ar ? 'en' : 'ar') + '" dir="' + (O.ar ? 'ltr' : 'rtl') + '">' + esc(other) + '</p>' +
+    app.innerHTML = '<div class="ticket"><p class="eyebrow">' + esc(s.eyebrow) + '</p><h1>' + esc(title) + '</h1>' + (O.multi ? '<p class="alt" lang="' + (O.ar ? 'en' : 'ar') + '" dir="' + (O.ar ? 'ltr' : 'rtl') + '">' + esc(other) + '</p>' : '') +
       '<p class="when"><b>' + esc(O.fmtLong(ev.startUtc)) + '</b><br>' + esc(O.fmtRange(ev.startUtc, ev.endUtc)) + ' ' + esc(s.oxford) + '<br>' + esc(O.L(ev.venue)) + '</p>' +
       (t.qrSvg ? '<div class="qr" aria-label="QR code">' + t.qrSvg + '</div>' : '<div class="qr" aria-hidden="true" style="opacity:.25"></div>') +
       '<p class="name">' + esc(t.attendee) + '</p><span class="state ' + cls + '">' + esc(state) + '</span>' + (note ? '<p class="alt" style="margin-top:10px">' + esc(note) + '</p>' : '') +

@@ -21,7 +21,7 @@ const UI = {
   en: {
     eyebrow: 'Oxford Saudi Society · 2026—2027', h1: 'Events & Gatherings', h1sub: 'فعاليات وأنشطة الجمعية',
     lede: 'Student-led celebrations, community gatherings, research conversations and shared traditions in Oxford.',
-    range: 'December 2026 – December 2027', notice: 'All dates and venues are provisional until confirmed. Registration opens only after an event is confirmed; until then you can register your interest.',
+    notice: 'All dates and venues are provisional until confirmed. Registration opens only after an event is confirmed; until then you can register your interest.',
     programme: 'Our programme', nEvents: (n) => `${n} event${n === 1 ? '' : 's'}`, search: 'Search events', searchPh: 'Search by event or venue',
     month: 'Any month', category: 'All categories', clear: 'Clear filters', grid: 'Cards', list: 'List', view: 'View', upcoming: 'Upcoming', past: 'Past events',
     none: 'No events match', change: 'Change filters', details: 'View details', featured: 'Featured', next: 'Next on the programme',
@@ -33,14 +33,14 @@ const UI = {
     venueOutdoor: 'An outdoor gathering; details of the meeting point follow once the plan is confirmed.',
     organiserText: 'Organised by the Oxford Saudi Society committee.', contact: 'Questions:', accessText: 'Tell us about any access requirements when you book; we will do what the venue allows. Prayer arrangements and family-friendly timings are considered for every gathering.',
     privacyLine: 'Registration asks only for your name and email; dietary or access requirements are optional when you book. See our', privacyLink: 'privacy notice', ticketNote: 'Tickets are issued only for confirmed events with open registration.',
-    cta: { soon: 'Registration opens after confirmation', interest: 'Register interest', book: 'Book now', waitlist: 'Join waitlist', full: 'Fully booked', member: 'Sign in as a member', cancelled: 'Event cancelled', tbc: 'Date to be confirmed', closed: 'Registration closed', none: 'No booking required', past: 'This event has taken place' },
+    cta: { soon: 'Registration opens after confirmation', interest: 'Register interest', book: 'Book now', waitlist: 'Join waitlist', full: 'Fully booked', member: 'Sign in as a member', cancelled: 'Event cancelled', tbc: 'Date to be confirmed', closed: 'Registration closed', none: 'No booking required', past: 'This date has passed' },
     interestNote: 'Registering interest is not a booking or a guaranteed place.',
     tagsAria: 'Access and price', statusAria: 'Status',
   },
   ar: {
     eyebrow: 'الجمعية السعودية في أكسفورد · ٢٠٢٦—٢٠٢٧', h1: 'فعاليات وأنشطة الجمعية', h1sub: '',
     lede: 'احتفالات ولقاءات مجتمعية وحوارات بحثية وتقاليد مشتركة يقودها الطلبة في أكسفورد.',
-    range: 'ديسمبر ٢٠٢٦ – ديسمبر ٢٠٢٧', notice: 'جميع المواعيد والأماكن مبدئية إلى أن تُؤكَّد. يُفتح التسجيل بعد تأكيد الفعالية فقط، وحتى ذلك الحين يمكنك تسجيل اهتمامك.',
+    notice: 'جميع المواعيد والأماكن مبدئية إلى أن تُؤكَّد. يُفتح التسجيل بعد تأكيد الفعالية فقط، وحتى ذلك الحين يمكنك تسجيل اهتمامك.',
     programme: 'برنامجنا', nEvents: (n) => { const N = new Intl.NumberFormat('ar-SA-u-nu-arab').format(n); return n === 0 ? 'لا توجد فعاليات' : n === 1 ? 'فعالية واحدة' : n === 2 ? 'فعاليتان' : (n % 100 >= 3 && n % 100 <= 10) ? `${N} فعاليات` : `${N} فعالية`; }, search: 'ابحث في الفعاليات', searchPh: 'ابحث باسم الفعالية أو المكان',
     month: 'كل الأشهر', category: 'كل الفئات', clear: 'مسح الخيارات', grid: 'بطاقات', list: 'قائمة', view: 'العرض', upcoming: 'القادمة', past: 'فعاليات سابقة',
     none: 'لا توجد فعاليات مطابقة', change: 'غيّر خيارات البحث', details: 'تفاصيل الفعالية', featured: 'مميّزة', next: 'التالية في البرنامج',
@@ -52,7 +52,7 @@ const UI = {
     venueOutdoor: 'لقاء في الهواء الطلق؛ تُعلن نقطة التجمّع بعد تأكيد الخطة.',
     organiserText: 'تنظّمه لجنة الجمعية السعودية في أكسفورد.', contact: 'للاستفسار:', accessText: 'أبلغنا بأي متطلبات تتعلق بإمكانية الوصول عند الحجز، وسنوفّر ما يسمح به المكان. تُراعى ترتيبات الصلاة والمواعيد المناسبة للعائلات في كل لقاء.',
     privacyLine: 'لا يطلب التسجيل سوى اسمك وبريدك الإلكتروني، وذكر المتطلبات الغذائية أو متطلبات إمكانية الوصول اختياري عند الحجز. راجع', privacyLink: 'إشعار الخصوصية', ticketNote: 'تُصدر التذاكر فقط للفعاليات المؤكدة التي فُتح تسجيلها.',
-    cta: { soon: 'يُفتح التسجيل بعد تأكيد الفعالية', interest: 'سجّل اهتمامك', book: 'احجز مقعدك', waitlist: 'انضم لقائمة الانتظار', full: 'اكتمل العدد', member: 'تسجيل دخول الأعضاء', cancelled: 'أُلغيت الفعالية', tbc: 'التاريخ قيد التأكيد', closed: 'أُغلق التسجيل', none: 'لا يتطلب التسجيل', past: 'انتهت هذه الفعالية' },
+    cta: { soon: 'يُفتح التسجيل بعد تأكيد الفعالية', interest: 'سجّل اهتمامك', book: 'احجز مقعدك', waitlist: 'انضم لقائمة الانتظار', full: 'اكتمل العدد', member: 'تسجيل دخول الأعضاء', cancelled: 'أُلغيت الفعالية', tbc: 'التاريخ قيد التأكيد', closed: 'أُغلق التسجيل', none: 'لا يتطلب التسجيل', past: 'مضى موعد هذه الفعالية' },
     interestNote: 'تسجيل الاهتمام ليس حجزًا ولا ضمانًا للمقعد.',
     tagsAria: 'الدخول والرسوم', statusAria: 'الحالة',
   },
@@ -87,7 +87,7 @@ function tagsOf(e, lang) {
   t.push({ k: bk, text: label(bk, lang) });
   return t;
 }
-const tagsHtml = (e, lang) => `<ul class="tags etags" aria-label="${esc(UI[lang].tagsAria)}">${tagsOf(e, lang).map((t) => `<li data-k="${t.k}">${esc(t.text)}</li>`).join('')}</ul>`;
+const tagsHtml = (e, lang, card) => `<ul class="tags etags" aria-label="${esc(UI[lang].tagsAria)}">${tagsOf(e, lang).filter((t) => !(card && t.k === 'booking_later')).map((t) => `<li data-k="${t.k}">${esc(t.text)}</li>`).join('')}</ul>`;
 
 function statusText(e, lang) {
   if (e.eventStatus === 'cancelled') return UI[lang].cta.cancelled;
@@ -105,34 +105,37 @@ function cardHtml(e, lang, urlFor) {
   return `<article class="evc" data-art="${esc(e.image.web)}" data-slug="${esc(e.slug)}" data-start="${e.start.toISOString()}" data-end="${e.end.toISOString()}" data-month="${T.monthKey(e.start)}" data-cat="${esc(e.category)}" data-aud="${esc(e.audience)}" data-fee="${esc(e.price && e.price.status)}" data-booking="${e.bookingRequired ? '1' : '0'}" data-status="${esc(e.eventStatus)}" data-search="${esc((L(e.title, 'en') + ' ' + L(e.title, 'ar') + ' ' + venueName + ' ' + (e.venue ? L(e.venue.name, otherLang) : '')).toLowerCase())}">
   <div class="evc-img"><img src="${esc(e.image.thumb)}" width="440" height="440" loading="lazy" decoding="async" alt="${esc(L(e.image.alt, lang))}"></div>
   <div class="evc-body">
-    <div class="evc-top"><time class="pill" datetime="${e.start.toISOString()}">${esc(T.fmtPill(e.start, lang))}</time><span class="status s-${esc(e.eventStatus)}" data-status-label>${esc(statusText(e, lang))}</span></div>
+    <div class="evc-top"><time class="pill" datetime="${e.start.toISOString()}">${esc(T.fmtPill(e.start, lang))}</time><span class="status s-${esc(e.eventStatus)}" data-status-label>${esc(e.eventStatus === 'proposed' ? (lang === 'ar' ? 'موعد مبدئي' : 'Provisional date') : statusText(e, lang))}</span></div>
     <h3 class="evc-title">${esc(L(e.title, lang))}</h3>
     <p class="evc-title-alt" lang="${otherLang}" dir="${otherLang === 'ar' ? 'rtl' : 'ltr'}">${esc(L(e.title, otherLang))}</p>
     <p class="evc-meta"><span class="evc-time">${esc(T.fmtRange(e.start, e.end, lang))}</span>${venueName ? `<span class="evc-venue">${esc(venueName)}</span>` : ''}</p>
-    ${tagsHtml(e, lang)}
+    ${tagsHtml(e, lang, true)}
     <a class="btn btn-s evc-cta" href="${href}" aria-label="${esc(u.details)}: ${esc(L(e.title, lang))}">${esc(u.details)}</a>
   </div>
 </article>`;
 }
 
+/* a proposal nobody confirmed leaves the programme once its date has passed: it must not look like something that happened.
+   Its own page stays, for anyone holding the link. */
+const listed = (events, now = new Date()) => events.filter((e) => !(e.end < now && e.eventStatus === 'proposed'));
+const rangeText = (events, lang) => events.length ? [events[0], events[events.length - 1]].map((e) => T.fmtMonth(e.start, lang)).filter((m, i, a) => a.indexOf(m) === i).join(' – ') : '';
+
 function indexHtml(events, lang, urlFor, settings) {
   const u = UI[lang];
   const now = new Date();
+  events = listed(events, now);
   const upcoming = events.filter((e) => e.end >= now), past = events.filter((e) => e.end < now);
   const featured = nextEvent(events, lang)?.e;
   const months = [...new Map(events.map((e) => [T.monthKey(e.start), T.fmtMonth(e.start, lang)])).entries()];
   const cats = [...new Set(events.map((e) => e.category))];
   const chips = [['public', label('public', lang)], ['free', label('free', lang)], ['booking', lang === 'ar' ? 'تتطلب التسجيل' : 'Registration needed'], ['members', label('members', lang)]];
   const hero = `
-  <section class="band tint head ev-head">
+  <section class="band head on-navy ev-head">
     <div class="wrap ev-hero">
       <div class="ev-hero-copy">
-        <p class="eyebrow">${esc(u.eyebrow)}</p>
-        <h2>${esc(u.h1)}</h2>
-        ${u.h1sub ? `<p class="h1-alt" lang="ar" dir="rtl">${esc(u.h1sub)}</p>` : ''}
-        <hr class="gold-rule">
+        <h1>${esc(u.h1)}</h1>
         <p class="lede">${esc(u.lede)}</p>
-        <p class="ev-range">${esc(u.range)}</p>
+        <p class="ev-range">${esc(rangeText(events, lang))}</p>
       </div>
       ${featured ? `<a class="ev-feature" href="${urlFor('event:' + featured.slug, lang)}" aria-label="${esc(u.featured)}: ${esc(L(featured.title, lang))}">
         <img src="${esc(featured.image.web)}" width="1080" height="1080" alt="${esc(L(featured.image.alt, lang))}" fetchpriority="high">
@@ -153,9 +156,9 @@ function indexHtml(events, lang, urlFor, settings) {
         <p class="ev-count" id="ev-count" aria-live="polite">${esc(u.nEvents(events.length))}</p>
         <div class="seg" role="group" aria-label="${esc(u.view)}"><button type="button" class="on" data-view="grid" aria-pressed="true">${esc(u.grid)}</button><button type="button" data-view="list" aria-pressed="false">${esc(u.list)}</button></div>
       </div>
-      <h3 class="eyebrow ev-sec" id="ev-up-h">${esc(u.upcoming)}</h3>
+      <h2 class="ev-sec" id="ev-up-h">${esc(u.upcoming)}</h2>
       <div class="ev-grid" id="ev-upcoming" aria-labelledby="ev-up-h">${upcoming.map((e) => cardHtml(e, lang, urlFor)).join('')}</div>
-      <h3 class="eyebrow ev-sec" id="ev-past-h"${past.length ? '' : ' hidden'}>${esc(u.past)}</h3>
+      <h2 class="ev-sec" id="ev-past-h"${past.length ? '' : ' hidden'}>${esc(u.past)}</h2>
       <div class="ev-grid ev-past" id="ev-past" aria-labelledby="ev-past-h"${past.length ? '' : ' hidden'}>${past.map((e) => cardHtml(e, lang, urlFor)).join('')}</div>
       <div class="dir-empty" id="ev-empty" hidden><p>${esc(u.none)}</p><button type="button" class="btn btn-s" id="ev-change">${esc(u.change)}</button></div>
     </div>
@@ -183,7 +186,7 @@ function detailHtml(e, lang, urlFor, settings) {
   const cta = ctaFor(e, lang);
   const venueName = e.venue ? L(e.venue.name, lang) : (lang === 'ar' ? 'يُعلن لاحقًا' : 'To be announced');
   const venueNote = e.venue && e.venue.bookingStatus === 'confirmed' && e.venue.addressVerified ? esc(e.venue.addressVerified) : esc(e.venue && e.venue.type === 'outdoor' ? u.venueOutdoor : u.venueUnconfirmed);
-  const agenda = (e.agenda && e.agenda[lang] && e.agenda[lang].length) ? `<section class="ev-block"><h3>${esc(e.eventStatus === 'confirmed' || e.eventStatus === 'completed' ? u.agenda : u.agendaDraft)}</h3><ol class="ev-agenda">${e.agenda[lang].map((x) => `<li>${esc(x)}</li>`).join('')}</ol></section>` : '';
+  const agenda = (e.agenda && e.agenda[lang] && e.agenda[lang].length) ? `<section class="ev-block"><h2>${esc(e.eventStatus === 'confirmed' || e.eventStatus === 'completed' ? u.agenda : u.agendaDraft)}</h2><ol class="ev-agenda">${e.agenda[lang].map((x) => `<li>${esc(x)}</li>`).join('')}</ol></section>` : '';
   const email = settings.email ? `<a href="mailto:${esc(settings.email)}">${esc(settings.email)}</a>` : `<span class="ph">[hello@address]</span>`;
   const notices = [];
   if (e.eid) notices.push(u.eid);
@@ -192,17 +195,17 @@ function detailHtml(e, lang, urlFor, settings) {
   return `
   <nav class="crumbs" aria-label="${esc(lang === 'ar' ? 'مسار الصفحة' : 'Breadcrumb')}"><a href="${urlFor('home', lang)}">${esc(u.crumbHome)}</a><span>/</span><a href="${urlFor('events', lang)}">${esc(u.crumbEvents)}</a><span>/</span><span aria-current="page">${esc(L(e.title, lang))}</span></nav>
   <div class="ev-detail" data-slug="${esc(e.slug)}" data-status="${esc(e.eventStatus)}" data-mode="${esc(e.registrationMode)}" data-aud="${esc(e.audience)}" data-start="${e.start.toISOString()}" data-end="${e.end.toISOString()}" data-cta="${cta.key}">
-    <figure class="ev-art"><img src="${esc(e.image.web)}" width="1080" height="1080" alt="${esc(L(e.image.alt, lang))}" fetchpriority="high"></figure>
+    <figure class="ev-art"><img src="${esc(e.image.web)}" width="1080" height="1080" alt="${esc(L(e.image.alt, lang))}" fetchpriority="high"><figcaption><a href="${urlFor('photo-credits', lang)}">${lang === 'ar' ? 'الصورة' : 'Photo'}: ${esc(L(e.image.alt, lang).replace(/\.$/, ''))}. <bdi>${esc(e.image.credit)}</bdi></a></figcaption></figure>
     <div class="ev-info">
       <div class="evc-top"><time class="pill" datetime="${e.start.toISOString()}">${esc(T.fmtPill(e.start, lang))}</time></div>
-      <div class="ev-banner s-${esc(e.eventStatus)}" id="ev-banner" role="note"><b data-status-label>${esc(statusText(e, lang))}</b><span class="ev-banner-note" data-proposed-note${e.eventStatus === 'proposed' ? '' : ' hidden'}>${esc(u.proposedNote)}</span></div>
-      <h2 class="ev-title">${esc(L(e.title, lang))}</h2>
+      <h1 class="ev-title">${esc(L(e.title, lang))}</h1>
       <p class="ev-title-alt" lang="${otherLang}" dir="${otherLang === 'ar' ? 'rtl' : 'ltr'}">${esc(L(e.title, otherLang))}</p>
       <dl class="ev-facts">
         <div><dt>${esc(u.date)}</dt><dd data-when>${esc(T.fmtDateLong(e.start, lang))}</dd></div>
         <div><dt>${esc(u.time)}</dt><dd data-time>${esc(T.fmtRange(e.start, e.end, lang))} <small>${esc(lang === 'ar' ? '(بتوقيت أكسفورد)' : '(Oxford time)')}</small></dd></div>
         <div><dt>${esc(u.location)}</dt><dd data-venue>${esc(venueName)}</dd></div>
       </dl>
+      <div class="ev-banner s-${esc(e.eventStatus)}" id="ev-banner" role="note"><b data-status-label>${esc(statusText(e, lang))}</b><span class="ev-banner-note" data-proposed-note${e.eventStatus === 'proposed' && cta.key !== 'past' ? '' : ' hidden'}>${esc(u.proposedNote)}</span></div>
       ${tagsHtml(e, lang)}
       ${notices.map((n) => `<p class="ev-note">${esc(n)}</p>`).join('')}
       <div class="reg-panel" id="reg-panel" data-cta="${cta.key}">
@@ -211,18 +214,18 @@ function detailHtml(e, lang, urlFor, settings) {
         ${cta.key === 'interest' ? `<p class="reg-sub">${esc(u.interestNote)}</p>` : ''}
         <p class="reg-sub" id="reg-msg" hidden></p>
         <div class="reg-links"><a class="lnk" href="${icsHref}" download="${esc(e.slug)}.ics">${esc(u.ics)}</a><button type="button" class="lnk" id="ev-copy" data-copied="${esc(u.copied)}">${esc(u.copy)}</button><a class="lnk" id="ev-share-wa" target="_blank" rel="noopener" href="#">WhatsApp</a></div>
-        <p class="reg-privacy">${esc(u.privacyLine)} <a href="${urlFor('privacy', lang)}">${esc(u.privacyLink)}</a>. ${esc(u.ticketNote)}</p>
+        ${cta.key === 'past' || cta.key === 'none' ? '' : `<p class="reg-privacy">${esc(u.privacyLine)} <a href="${urlFor('privacy', lang)}">${esc(u.privacyLink)}</a>. ${esc(u.ticketNote)}</p>`}
       </div>
     </div>
   </div>
   <div class="ev-more">
-    <section class="ev-block"><h3>${esc(u.about)}</h3><p>${esc(L(e.description, lang))}</p></section>
+    <section class="ev-block"><h2>${esc(u.about)}</h2><p>${esc(L(e.description, lang))}</p></section>
     ${agenda}
-    <section class="ev-block"><h3>${esc(u.venue)}</h3><p><strong>${esc(venueName)}</strong></p><p>${venueNote}</p></section>
-    <section class="ev-block"><h3>${esc(u.organiser)}</h3><p>${esc(u.organiserText)} ${esc(u.contact)} ${email}</p></section>
-    <section class="ev-block"><h3>${esc(u.access)}</h3><p>${esc(u.accessText)}</p></section>
+    <section class="ev-block"><h2>${esc(u.venue)}</h2><p><strong>${esc(venueName)}</strong></p><p>${venueNote}</p></section>
+    <section class="ev-block"><h2>${esc(u.organiser)}</h2><p>${esc(u.organiserText)} ${esc(u.contact)} ${email}</p></section>
+    <section class="ev-block"><h2>${esc(u.access)}</h2><p>${esc(u.accessText)}</p></section>
   </div>
-  <div class="cta-bar" id="cta-bar" hidden><span class="cta-bar-title">${esc(L(e.title, lang))}</span><button type="button" class="btn btn-p" data-key="${cta.key}">${esc(cta.text)}</button></div>`;
+  <div class="cta-bar" id="cta-bar" hidden><span class="cta-bar-title">${esc(T.fmtPill(e.start, lang))}${e.price && e.price.status === 'free' ? ' · ' + esc(label('free', lang)) : ''}</span><button type="button" class="btn btn-p" data-key="${cta.key}">${esc(cta.text)}</button></div>`;
 }
 
 /* ── static ICS + JSON-LD ────────────────────────────────────────── */
@@ -250,7 +253,7 @@ function nextEvent(events, lang) {
   const now = new Date();
   const e = events.find((x) => x.start > now && ['proposed', 'confirmed'].includes(x.eventStatus));
   if (!e) return null;
-  return { e, title: L(e.title, lang), sub: `${T.fmtDate(e.start, lang)} · ${T.fmtRange(e.start, e.end, lang)}${e.venue ? ' · ' + L(e.venue.name, lang) : ''}${e.eventStatus === 'proposed' ? ' · ' + label('proposed', lang) : ''}` };
+  return { e, title: L(e.title, lang), sub: `${T.fmtDate(e.start, lang)} · ${T.fmtRange(e.start, e.end, lang)}${e.venue ? ' · ' + L(e.venue.name, lang) : ''}` };
 }
 
-module.exports = { loadEvents, indexHtml, detailHtml, icsFor, jsonLd, nextEvent, UI, CATEGORY, tagsOf, L };
+module.exports = { loadEvents, listed, indexHtml, detailHtml, icsFor, jsonLd, nextEvent, UI, CATEGORY, tagsOf, L };

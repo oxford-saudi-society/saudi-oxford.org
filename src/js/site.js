@@ -79,22 +79,79 @@
     apply();
   })();
 
-  /* ── community directory: filter + search over server-rendered cards ── */
-  var grid = $('dir-grid');
-  if (grid) {
-    var filter = 'all', q = '';
-    var cards = Array.prototype.slice.call(grid.querySelectorAll('.pcard'));
-    var empty = $('dir-empty');
-    function applyDir() {
-      var shown = 0, qq = q.trim().toLowerCase();
-      cards.forEach(function (c) { var ok = (filter === 'all' || c.getAttribute('data-group') === filter) && (!qq || (c.getAttribute('data-search') || '').indexOf(qq) !== -1); c.hidden = !ok; if (ok) shown++; });
-      if (cards.length && empty) { empty.hidden = shown > 0; empty.textContent = t('dirNoMatch'); }
+  /* ── community directory: search over server-rendered cards ── */
+  /* Pictures members send through the members' form, once they have said yes. Someone on the committee fills their own
+     portrait space; a current student or alum gets a card on the Community page. Without the form the spaces stay as they are. */
+  (function memberPictures() {
+    var from = SITE.memberPictures, spaces = document.querySelectorAll('[data-who]'), lists = { student: $('dir-student'), alumni: $('dir-alumni') };
+    if (!from || !window.fetch || !(spaces.length || lists.student)) return;
+    if (/^(localhost|127\.)/.test(location.hostname) && !/[?&]pictures/.test(location.search)) return;
+    var key = function (s) { return String(s || '').normalize('NFD').toLowerCase().replace(/^\s*(prof|professor|dr)\.?\s+/, '').replace(/[^a-z\u0621-\u064a]/g, ''); };
+    var img = function (p) {
+      var i = new Image(), f = (SITE.frames || {})[String(p.id).slice(0, 8)]; i.alt = ''; i.loading = 'lazy'; i.src = from + '/photo/' + encodeURIComponent(p.id);
+      if (f) { i.className = 'framed'; i.style.width = 100 / f[2] + '%'; i.style.left = -100 * f[0] / f[2] + '%'; i.style.top = -100 * f[1] / f[2] + '%'; } // [left, top, side] in parts of the picture's width
+      return i;
+    };
+    fetch(from + '/people').then(function (r) { return r.ok ? r.json() : []; }).then(function (people) {
+      var committee = {}; (SITE.committee || []).forEach(function (names) { names.forEach(function (n) { if (key(n)) committee[key(n)] = key(names[0]); }); });
+      people.forEach(function (p) {
+        var k = key(p.name); if (!k) return;
+        spaces.forEach(function (s) {
+          if (key(s.getAttribute('data-who')) !== (committee[k] || k)) return;
+          var box = s.querySelector('.face, .av'), i = img(p); if (box.querySelector('img')) return;
+          i.loading = 'eager'; i.onload = function () { box.textContent = ''; box.appendChild(i); };
+        });
+        var list = lists[p.group]; if (!list || committee[k]) return;
+        var card = document.createElement('li'), face = document.createElement('div'), name = document.createElement('b'), blank = list.querySelector('.blank, .none');
+        card.className = 'pcard pic'; card.setAttribute('data-search', p.name.toLowerCase()); name.className = 'nm'; name.dir = 'auto'; name.textContent = p.name;
+        face.className = 'face'; face.appendChild(img(p)); card.appendChild(face); card.appendChild(name); if (blank) list.replaceChild(card, blank); else list.appendChild(card);
+        if ($('dir-tools')) $('dir-tools').hidden = false;
+      });
+    }).catch(function () {});
+  })();
+  if ($('dir-q')) $('dir-q').addEventListener('input', function () {
+    var q = this.value.trim().toLowerCase(), shown = 0;
+    document.querySelectorAll('.pcard[data-search]').forEach(function (c) { c.hidden = c.getAttribute('data-search').indexOf(q) === -1; if (!c.hidden) shown++; });
+    $('dir-empty').hidden = shown > 0; $('dir-empty').textContent = t('dirNoMatch');
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var m = e.key === 'Escape' && document.querySelector('details.menu[open]');
+    if (m) { m.open = false; m.querySelector('summary').focus(); }
+  });
+
+  /* ── home: hold the opening picture on whichever city is showing ─────────────── */
+  if ($('hold')) $('hold').addEventListener('click', function () { this.setAttribute('aria-pressed', String(this.closest('.open').classList.toggle('held'))); });
+
+  /* ── home: scenes that crossfade on one screen, and the strip of frames ─────────────── */
+  (function () {
+    var reel = $('reel'), strip = $('up-list');
+    if (!reel) return;
+    if (strip) {
+      var wait, wide = window.matchMedia('(min-width:861px)');
+      var open = function (li) { if (li && !li.classList.contains('on')) { Array.prototype.forEach.call(strip.children, function (x) { x.classList.toggle('on', x === li); }); } };
+      strip.addEventListener('pointerover', function (e) { var li = e.target.closest('.up-item'); clearTimeout(wait); if (li && e.pointerType === 'mouse') wait = setTimeout(function () { open(li); }, 90); });
+      strip.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) open(e.target.closest('.up-item')); });
+      // on a touch screen the first tap opens the frame, the second one follows the link
+      strip.addEventListener('click', function (e) { var li = e.target.closest('.up-item'); if (wide.matches && li && !li.classList.contains('on')) { e.preventDefault(); open(li); } });
     }
-    document.querySelectorAll('#dir-filters .chip').forEach(function (b) {
-      b.addEventListener('click', function () { filter = b.getAttribute('data-g'); document.querySelectorAll('#dir-filters .chip').forEach(function (x) { x.classList.toggle('on', x === b); }); applyDir(); });
-    });
-    var qi = $('dir-q'); if (qi) qi.addEventListener('input', function () { q = this.value; applyDir(); });
-  }
+    if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) return; // the scenes stay stacked
+    var shots = Array.prototype.slice.call(reel.querySelectorAll('.shot-scene')), last = shots.length - 1, screen = reel.firstElementChild, due = 0;
+    var cl = function (x) { return Math.min(1, Math.max(0, x)); };
+    reel.classList.add('play');
+    function draw() {
+      due = 0;
+      var r = reel.getBoundingClientRect(), p = cl(-(r.top - parseFloat(getComputedStyle(screen).top)) / (r.height - screen.offsetHeight)) * shots.length;
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      shots.forEach(function (s, i) {
+        var x = p - i, o = i ? cl((x + .18) / .36) : 1;
+        s.style.setProperty('--o', o); s.style.setProperty('--v', o > 0 && !(i < last && x > 1.2) ? 'visible' : 'hidden'); s.style.setProperty('--z', 1.14 - .1 * cl(x));
+        s.style.setProperty('--so', Math.min(i ? cl((x + .02) * 7) : 1, i < last ? cl((.86 - x) * 7) : 1)); s.style.setProperty('--y', (1 - cl((x + .3) / .5)) * 40 + 'px');
+      });
+    }
+    var ask = function () { if (!due) due = requestAnimationFrame(draw); };
+    window.addEventListener('scroll', ask, { passive: true }); window.addEventListener('resize', ask); draw();
+  })();
 
   /* ── FAQ: search, topic chips, expand/collapse, deep links ───────── */
   (function faq() {

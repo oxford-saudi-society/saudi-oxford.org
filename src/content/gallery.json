@@ -1,0 +1,174 @@
+{
+  "photos": [
+    {
+      "caption": {
+        "en": "Founding Day, 2023",
+        "ar": "يوم التأسيس ٢٠٢٣"
+      },
+      "photo": "/assets/photos/past/2023-02-founding-day-flags.webp",
+      "shape": "wide",
+      "focus": "50% 14%"
+    },
+    {
+      "caption": {
+        "en": "Science and mission, 2025",
+        "ar": "بين العلم والرسالة ٢٠٢٥"
+      },
+      "photo": "/assets/photos/past/2025-05-hayat-sindi-tall.webp",
+      "shape": "tall"
+    },
+    {
+      "caption": {
+        "en": "Oxford Union, 2023",
+        "ar": "اتحاد أكسفورد ٢٠٢٣"
+      },
+      "photo": "/assets/photos/past/2023-02-oxford-union.webp",
+      "shape": ""
+    },
+    {
+      "caption": {
+        "en": "National Day, 2024",
+        "ar": "اليوم الوطني ٢٠٢٤"
+      },
+      "photo": "/assets/photos/past/2024-09-national-day.webp",
+      "shape": ""
+    },
+    {
+      "caption": {
+        "en": "One World Week, 2017",
+        "ar": "أسبوع العالم الواحد ٢٠١٧"
+      },
+      "photo": "/assets/photos/past/2017-02-one-world-week.webp",
+      "shape": ""
+    },
+    {
+      "caption": {
+        "en": "National Day, 2016",
+        "ar": "اليوم الوطني ٢٠١٦"
+      },
+      "photo": "/assets/photos/past/2016-09-national-day-cake.webp",
+      "shape": ""
+    },
+    {
+      "caption": {
+        "en": "Founding Day coffee, 2025",
+        "ar": "قهوة يوم التأسيس ٢٠٢٥"
+      },
+      "photo": "/assets/photos/past/2025-02-founding-day-coffee.webp",
+      "shape": "tall"
+    },
+    {
+      "caption": {
+        "en": "Nabati poetry evening, 2023",
+        "ar": "أمسية الشعر النبطي ٢٠٢٣"
+      },
+      "photo": "/assets/photos/past/2023-06-nabati-poetry.webp",
+      "shape": "wide",
+      "focus": "50% 78%"
+    },
+    {
+      "caption": {
+        "en": "Founding Day, 2024",
+        "ar": "يوم التأسيس ٢٠٢٤"
+      },
+      "photo": "/assets/photos/past/2024-02-founding-day-guests.webp",
+      "shape": ""
+    },
+    {
+      "caption": {
+        "en": "National Day, 2022",
+        "ar": "اليوم الوطني ٢٠٢٢"
+      },
+      "photo": "/assets/photos/past/2022-09-national-day-friends.webp",
+      "shape": ""
+    },
+    {
+      "caption": {
+        "en": "Between two rivers, 2026",
+        "ar": "بين النهرين ٢٠٢٦"
+      },
+      "photo": "/assets/photos/past/2026-02-mesopotamia-speaker.webp",
+      "shape": ""
+    },
+    {
+      "caption": {
+        "en": "Eid al-Adha dinner, 2025",
+        "ar": "عشاء عيد الأضحى ٢٠٢٥"
+      },
+      "photo": "/assets/photos/past/2025-06-eid-al-adha-dinner.webp",
+      "shape": "wide"
+    },
+    {
+      "caption": {
+        "en": "Eid al-Fitr, 2025",
+        "ar": "عيد الفطر ٢٠٢٥"
+      },
+      "photo": "/assets/photos/past/2025-04-eid-al-fitr.webp",
+      "shape": ""
+    },
+    {
+      "caption": {
+        "en": "A table from home, 2022",
+        "ar": "مائدة من الوطن ٢٠٢٢"
+      },
+      "photo": "/assets/photos/past/2022-02-culture-table-serving.webp",
+      "shape": "tall"
+    },
+    {
+      "caption": {
+        "en": "Founding Day, 2025",
+        "ar": "يوم التأسيس ٢٠٢٥"
+      },
+      "photo": "/assets/photos/past/2025-02-founding-day-table.webp",
+      "shape": ""
+    },
+    {
+      "caption": {
+        "en": "Leading change, 2025",
+        "ar": "قيادة التحوّل ٢٠٢٥"
+      },
+      "photo": "/assets/photos/past/2025-07-leadership-talk.webp",
+      "shape": "wide"
+    },
+    {
+      "caption": {
+        "en": "Football evening, 2024",
+        "ar": "أمسية كرة القدم ٢٠٢٤"
+      },
+      "photo": "/assets/photos/past/2024-02-football-team.webp",
+      "shape": ""
+    },
+    {
+      "caption": {
+        "en": "Founding Day display, 2024",
+        "ar": "معرض يوم التأسيس ٢٠٢٤"
+      },
+      "photo": "/assets/photos/past/2024-02-founding-day-display.webp",
+      "shape": ""
+    },
+    {
+      "caption": {
+        "en": "National Day cake, 2022",
+        "ar": "كعك اليوم الوطني ٢٠٢٢"
+      },
+      "photo": "/assets/photos/past/2022-09-national-day.webp",
+      "shape": ""
+    },
+    {
+      "caption": {
+        "en": "Founding Day lunch, 2025",
+        "ar": "غداء يوم التأسيس ٢٠٢٥"
+      },
+      "photo": "/assets/photos/past/2025-02-founding-day-food.webp",
+      "shape": ""
+    },
+    {
+      "caption": {
+        "en": "Eid by the lake, 2018",
+        "ar": "عيد على البحيرة ٢٠١٨"
+      },
+      "photo": "/assets/photos/past/2018-08-eid-trip.webp",
+      "shape": ""
+    }
+  ]
+}

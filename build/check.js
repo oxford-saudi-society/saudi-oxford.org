@@ -6,6 +6,7 @@ const path = require('path');
 const cheerio = require('cheerio');
 const DIST = path.join(__dirname, '..', 'dist');
 
+const ARABIC = fs.existsSync(path.join(DIST, 'ar')); // the Arabic version is optional (settings.arabic)
 const pages = [];
 (function walk(dir) { for (const f of fs.readdirSync(dir)) { const p = path.join(dir, f); if (fs.statSync(p).isDirectory()) walk(p); else if (f === 'index.html' && !p.includes(path.sep + 'admin' + path.sep) && !/[\\/](account|t)[\\/]index\.html$/.test(p)) pages.push(p); } })(DIST); // app shells (/account, /t, /admin) render client-side
 
@@ -30,7 +31,12 @@ for (const page of pages) {
   c(($('html').attr('dir') === 'rtl') === isAr, 'html dir does not match language');
   c($('title').text().trim().length > 0, 'missing <title>');
   c($('link[rel="canonical"]').length === 1, 'missing canonical');
-  c($('link[rel="alternate"][hreflang]').length === 3, 'expected 3 hreflang links');
+  c($('link[rel="alternate"][hreflang]').length === (ARABIC ? 3 : 0), 'wrong number of hreflang links');
+  if (!ARABIC) {
+    c($('.lang').length === 0 && $('[lang="ar"]').length === 0, 'language buttons or Arabic lines left on an English-only page');
+    const $x = cheerio.load($.html()); $x('.faq-a').remove(); // guide answers quote the Arabic button names of the Safir portal
+    c(!/[\u0600-\u06FF]/.test($x.html()), 'Arabic text left on an English-only page: ' + (/.{0,40}[\u0600-\u06FF].{0,40}/.exec($x.html()) || [''])[0]);
+  }
   c($('meta[property="og:image"]').length === 1 && exists($('meta[property="og:image"]').attr('content').replace(/^https?:\/\/[^/]+/, '')), 'og:image missing or not built');
   const ids = new Set(); $('[id]').each((i, el) => ids.add($(el).attr('id')));
   $('a[href]').each((i, el) => {
@@ -45,28 +51,35 @@ for (const page of pages) {
   c(!/undefined|\[object|NaN\b/.test(text), 'suspicious text (undefined/[object/NaN)');
   const main = ['', 'about', 'events', 'community', 'ideas', 'join', 'faq'];
   let route = rel.replace(/^ar[\\/]?/, '').replace(/[\\/]$/, '');
-  const isEventPage = /^events[\\/].+/.test(route);
+  const isEventPage = /^events[\\/].+/.test(route), isStory = /^news[\\/].+/.test(route);
   if (isEventPage) route = 'events'; // event pages highlight Events
-  if (main.includes(route)) c($('nav.main a[data-r].on').length === 1, `nav highlight count ${$('nav.main a[data-r].on').length}`);
+  const isPast = route === 'past-events';
+  if (isPast) c($('.pe').length >= 6 && $('.pe-mosaic img').length === 3 && $('#v-past-events img').toArray().slice(1).every((el) => ($(el).attr('alt') || '').trim()), 'past events need their cards, three lead photos and alt text');
+  c($('nav.main a[data-r="news"], nav.main a[data-r="ideas"]').length === 1, 'the top menu holds News once it is live, and Ideas until then');
+  if (route === 'news') c($('.nw-list :is(h2,h3) a').length === fs.readdirSync(path.join(DIST, 'news')).filter((f) => f !== 'index.html').length && $('.nw-list img').toArray().every((el) => ($(el).attr('alt') || '').trim()), 'the news page needs its stories, their links and alt text');
+  if (isStory) c($('h1').length === 1 && $('.nw-text p').length > 0 && $('.nw-story .nw-meta time').length === 1, 'a story needs one headline, a date and a text');
+  if (route === 'news' || isStory || (main.includes(route) && !(route === 'ideas' && !$('nav.main a[data-r="ideas"]').length))) c($('nav.main a[data-r].on').length === 1, `nav highlight count ${$('nav.main a[data-r].on').length}`);
   const tabs = ['', 'events', 'community', 'ideas', 'join'];
   c($('nav.tabbar a[data-r]').length === 5, 'tab bar should have five tabs');
-  c($('nav.tabbar a[data-r].on').length === (tabs.includes(route) ? 1 : 0), `tab highlight count ${$('nav.tabbar a[data-r].on').length}`);
+  c($('nav.tabbar a[data-r].on').length === (tabs.includes(route) || isPast ? 1 : 0), `tab highlight count ${$('nav.tabbar a[data-r].on').length}`);
   if (isEventPage) {
     c($('.ev-detail').length === 1 && $('.ev-art img[alt]').length === 1, 'event page needs one detail block with alt text');
     c($('#reg-cta').length === 1 && $('#reg-dialog').length === 1, 'event page needs the registration control and dialog');
     c(!/Your seat is confirmed|seat is confirmed/i.test(text), 'event page must not claim a confirmed seat');
-    if ($('.ev-detail').attr('data-status') === 'proposed') { const all = $('#event-detail').text(); const n = (all.match(/Proposed — Not Confirmed|مبدئي — بانتظار التأكيد/g) || []).length;
-      c(/Proposed — Not Confirmed|مبدئي — بانتظار التأكيد/.test($('#ev-banner').text()), 'proposed event must say so in its banner');
+    if ($('.ev-detail').attr('data-status') === 'proposed') { const all = $('#event-detail').text(); const n = (all.match(/Proposed — not confirmed|مبدئي — بانتظار التأكيد/g) || []).length;
+      c(/Proposed — not confirmed|مبدئي — بانتظار التأكيد/.test($('#ev-banner').text()), 'proposed event must say so in its banner');
       c(n === 1, 'the proposed notice appears once per event page, not ' + n + ' times');
       c($('#event-detail .etags li[data-k="booking"]').length === 0, 'an unconfirmed event must not say booking is required');
       c(!/Concept artwork|صورة تصوّرية/.test(all), 'no concept-artwork label'); }
     c($('a[href$="/event.ics"]').length === 1 && exists($('a[href$="/event.ics"]').attr('href')), 'event page needs its .ics file');
   }
   if (route === 'events' && !isEventPage) {
-    c($('.evc').length === 11, `events index should list 11 events, found ${$('.evc').length}`);
-    c($('.evc-img img[alt]').length === 11 && $('.evc-img img').toArray().every((el) => $(el).attr('width') === $(el).attr('height')), 'event cards need square images with alt text');
+    const E = require('./events.js'), want = E.listed(E.loadEvents()).length;
+    c($('.evc').length === want, `events index should list ${want} events, found ${$('.evc').length}`);
+    c($('.evc-img img[alt]').length === want && $('.evc-img img').toArray().every((el) => $(el).attr('width') === $(el).attr('height')), 'event cards need square images with alt text');
     c($('#ev-q').length === 1 && $('.ev-chips .chip').length === 4 && $('#ev-clear').length === 1, 'events filters incomplete');
   }
+  if (route === 'community') c($('#dir-student').children().length > 0 && $('#dir-alumni').children().length > 0, 'community needs its Current students and Alumni sections');
   if (route === 'faq') {
     const faqData = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'src/content/faq.json'), 'utf8'));
     const want = faqData.sections.reduce((n, sec) => n + sec.items.length, 0);
@@ -89,8 +102,9 @@ for (const page of pages) {
     c($('form#join-form[data-netlify]').length === 0, 'join form must not also be a Netlify form');
     c($('form#join-form input[name="website"]').length === 1, 'honeypot missing');
   }
-  c($('#en').attr('href') && $('#ar').attr('href') && exists($('#en').attr('href')) && exists($('#ar').attr('href')), 'language switch links broken');
+  if (ARABIC) c($('#en').attr('href') && $('#ar').attr('href') && exists($('#en').attr('href')) && exists($('#ar').attr('href')), 'language switch links broken');
 }
+if (!ARABIC) { checks++; if (!/^\/ar\/\*\s+\/:splat\s+302$/m.test(fs.readFileSync(path.join(DIST, '_redirects'), 'utf8'))) fails.push('_redirects: old Arabic addresses must open the English page'); }
 for (const f of ['sitemap.xml', 'robots.txt', '_redirects', '_headers', 'favicon.ico', 'admin/index.html', 'admin/config.yml']) { checks++; if (!fs.existsSync(path.join(DIST, f))) fails.push(`missing ${f}`); }
 // every page (app shells included) must load scripts/styles by content-versioned URL, matching the file shipped
 (function walk(dir) {

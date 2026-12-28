@@ -5,6 +5,11 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# Review links on pull requests show the labelled placeholders, so the team can see what is still missing.
+# The published site never does.
+[context.deploy-preview.environment]
+  PLACEHOLDERS = "1"
+
 # Events API (/api/*) and the 10-minute housekeeping job live in netlify/functions.
 # Shared code is in netlify/lib and shared/; the programme content is bundled at build time
 # (netlify/lib/content.generated.mjs is written by `npm run build`).
