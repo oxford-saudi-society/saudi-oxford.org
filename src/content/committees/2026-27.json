@@ -6,7 +6,8 @@
       "role": "president",
       "name": "Hassan Bucklain",
       "nameAr": "حسن بقلين",
-      "college": ""
+      "college": "",
+      "photo": "/assets/people/2026-27-president.webp"
     },
     {
       "role": "secretary",
@@ -18,13 +19,15 @@
       "role": "treasurer",
       "name": "Khalifa Aljabr",
       "nameAr": "خليفة الجبر",
-      "college": ""
+      "college": "",
+      "photo": "/assets/people/2026-27-treasurer.webp"
     },
     {
       "role": "senior-member",
       "name": "Christian Sahner",
       "nameAr": "كريستيان ساهنر",
-      "college": ""
+      "college": "",
+      "photo": "/assets/people/2026-27-senior-member.webp"
     },
     {
       "role": "member",
