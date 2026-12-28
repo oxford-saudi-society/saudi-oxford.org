@@ -272,6 +272,7 @@ function renderPage(langHtml, route, lang) {
     `<meta property="og:locale" content="${lang === 'ar' ? 'ar_SA' : 'en_GB'}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta name="theme-color" content="#002147">`,
+    ...(route.id === 'home' ? (settings.googleVerification || []).map((code) => `<meta name="google-site-verification" content="${esc(code)}">`) : []), // proves to Google Search Console that the site is ours; one code per owner
     `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: settings.siteName.en, alternateName: ARABIC ? settings.siteName.ar : undefined, url: BASE + '/', logo: BASE + '/assets/seal-880.webp', email: settings.email || undefined, sameAs: socialLinks().map((x) => x.href) }).replace(/</g, '\\u003c')}</script>`,
   ].join('\n');
   $('head').html($('head').html().replace('<!--PAGEMETA-->', meta.replace(/\n\n+/g, '\n') + (route.event ? '\n' + EV.jsonLd(route.event, lang, BASE, urlFor) : '') + (route.story ? '\n' + NEWS.jsonLd(route.story, lang, BASE, urlFor) : '')));

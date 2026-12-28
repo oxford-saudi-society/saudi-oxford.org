@@ -122,6 +122,7 @@ for (const f of ['sitemap.xml', 'robots.txt', '_redirects', '_headers', 'favicon
     });
   }
 })(DIST);
+{ const codes = JSON.parse(fs.readFileSync(path.join(__dirname, '../src/content/settings.json'), 'utf8')).googleVerification || [], home = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8'); checks++; if (!codes.every((x) => home.includes(`<meta name="google-site-verification" content="${x}">`))) fails.push('index.html: a Google verification code is missing'); }
 for (const h of ['stemmania.ai', 'oxsss.org', 'ousss.org']) { checks++; if (!new RegExp('^https://' + h.replace('.', '\\.') + '/\\*\\s+https://\\S+/:splat\\s+301!$', 'm').test(fs.readFileSync(path.join(DIST, '_redirects'), 'utf8'))) fails.push(`_redirects: ${h} must forward to the primary domain`); }
 checks++; if (!/\/js\/\*\n\s+Cache-Control: public, max-age=0, must-revalidate/.test(fs.readFileSync(path.join(DIST, '_headers'), 'utf8'))) fails.push('_headers: /js/* must revalidate on every visit');
 console.log(`${pages.length} pages, ${checks} checks, ${fails.length} failures`);

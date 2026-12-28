@@ -78,6 +78,7 @@ collections:
               - { label: "Canny board token (Canny → Settings → Widget)", name: "cannyBoardToken", widget: "string", required: false, hint: "Embeds the board on the Ideas page" }
               - { label: "Hosted board link (e.g. https://oxford-saudi.canny.io/ideas)", name: "url", widget: "string", required: false, hint: "The 'Open the ideas board' button opens this link" }
               - { label: "Other provider embed link (optional)", name: "embedUrl", widget: "string", required: false, hint: "Any embeddable board page; used only if no Canny token" }
+          - { label: "Google Search Console codes (one per owner; removing a code ends that owner's access)", name: "googleVerification", widget: "list", required: false }
           - label: "Visitor analytics (Cloudflare Web Analytics)"
             name: "analytics"
             widget: "object"
