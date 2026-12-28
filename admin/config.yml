@@ -161,6 +161,7 @@ collections:
       - { label: "Full story", name: "text", widget: "object", hint: "Leave an empty line between paragraphs.", fields: [ { label: "English", name: "en", widget: "text" }, { label: "Arabic", name: "ar", widget: "text", required: false } ] }
       - { label: "Photo (4:3, 1200 px wide, WebP)", name: "photo", widget: "image", required: false, allow_multiple: false, hint: "Follow the photo standards in CLAUDE.md. New photos need a written yes from anyone who can be recognised." }
       - { label: "What the photo shows (needed with a photo)", name: "alt", widget: "object", required: false, fields: [ { label: "English", name: "en", widget: "string", required: false }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }
+      - { label: "Part of the photo to keep on phones, across and down (e.g. 100% 50% keeps the right side)", name: "focus", widget: "string", required: false, pattern: ["^\\d{1,3}% \\d{1,3}%$", "two percentages, such as 100% 50%"] }
       - { label: "Photo caption", name: "caption", widget: "object", required: false, fields: [ { label: "English", name: "en", widget: "string", required: false }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }
       - label: "Button under the story"
         name: "link"

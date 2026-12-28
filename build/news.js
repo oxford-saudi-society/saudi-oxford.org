@@ -46,7 +46,7 @@ const day = (d, lang) => new Intl.DateTimeFormat(lang === 'ar' ? 'ar-SA-u-ca-gre
 const meta = (s, lang) => `<p class="nw-meta">${s.example ? `<span class="ph">[${lang === 'ar' ? 'التاريخ' : 'Date'}]</span>` : `<time datetime="${s.date}">${esc(day(s.date, lang))}</time>`}</p>`;
 const title = (s, lang) => esc(L(s.title, lang)).replace(/[\d٠-٩]+–[\d٠-٩]+/g, '<span class="nw">$&</span>'); // years stay on one line
 const head = (s, tag, lang, urlFor) => `<${tag}>${s.example ? title(s, lang) : `<a href="${urlFor('news:' + s.slug, lang)}">${title(s, lang)}</a>`}</${tag}>`;
-const pic = (s, lang, sizes) => s.photo ? `<div class="nw-pic">${PIC.img(s.photo, L(s.alt, lang), sizes)}</div>` : SHOW ? `<div class="nw-pic">${slot(U[lang].photo, lang)}</div>` : '';
+const pic = (s, lang, sizes) => s.photo ? `<div class="nw-pic">${PIC.img(s.photo, L(s.alt, lang), sizes, `loading="lazy" decoding="async"${/^\d{1,3}% \d{1,3}%$/.test(s.focus || '') ? ` style="object-position:${s.focus}"` : ''}`)}</div>` : SHOW ? `<div class="nw-pic">${slot(U[lang].photo, lang)}</div>` : '';
 const withExamples = (stories) => SHOW ? [...stories, ...EXAMPLES] : stories;
 
 const row = (s, lang, urlFor, tag = 'h2') => `<li${s.photo || SHOW ? '' : ' class="plain"'}>${meta(s, lang)}<div class="nw-copy">${head(s, tag, lang, urlFor)}<p>${esc(L(s.summary, lang))}</p></div>${pic(s, lang, '(max-width:860px) 104px, 240px')}</li>`;

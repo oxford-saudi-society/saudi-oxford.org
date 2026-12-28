@@ -84,6 +84,6 @@ function directory(people, group, lang, linkedinUrl) {
 }
 
 /* who took each photograph and under which licence */
-const photoCredits = (list, lang) => list.map((p) => `<li><b>${esc(L(p.title, lang))}</b><span><bdi>${esc(p.by)}</bdi> · ${p.licenceUrl ? `<a href="${esc(p.licenceUrl)}" target="_blank" rel="license noopener"><bdi>${esc(p.licence)}</bdi></a>` : (lang === 'ar' ? 'ملكية عامة' : esc(p.licence))} · <a href="${esc(p.source)}" target="_blank" rel="noopener">${lang === 'ar' ? 'المصدر' : 'Source'}</a></span></li>`).join('');
+const photoCredits = (list, lang) => list.map((p) => `<li><b>${esc(L(p.title, lang))}</b><span><bdi>${esc(p.by)}</bdi> · ${p.licenceUrl ? `<a href="${esc(p.licenceUrl)}" target="_blank" rel="license noopener"><bdi>${esc(p.licence)}</bdi></a>` : esc(lang === 'ar' && p.licence === 'Public domain' ? 'ملكية عامة' : L(p.licence, lang))} · <a href="${esc(p.source)}" target="_blank" rel="noopener">${lang === 'ar' ? 'المصدر' : 'Source'}</a></span></li>`).join('');
 
 module.exports = { SHOW, pastLead, pastCards, pastTalks, shots, BUST, slot, gallery, partners, welcome, upcoming, team, who, GROUPS, directory, photoCredits, num };

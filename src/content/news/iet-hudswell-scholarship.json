@@ -1,0 +1,34 @@
+{
+  "slug": "iet-hudswell-scholarship",
+  "date": "2026-06-12",
+  "title": {
+    "en": "Latifah Almulla wins an international engineering scholarship",
+    "ar": "منحة دولية في الهندسة من نصيب لطيفة الملا"
+  },
+  "summary": {
+    "en": "The Oxford DPhil researcher received the IET Hudswell International Research Scholarship for work on implants that deliver medicine to the brain.",
+    "ar": "منحة هدزويل الدولية للأبحاث من معهد الهندسة والتقنية، تقديرًا لأبحاث في جامعة أكسفورد عن غرسات توصل الدواء إلى الدماغ."
+  },
+  "text": {
+    "en": "Congratulations to Latifah Almulla, a DPhil researcher at Oxford’s Institute of Biomedical Engineering, on winning the Hudswell International Research Scholarship. The Institution of Engineering and Technology (IET) gives the award each year to outstanding postgraduate researchers from around the world.\n\nLatifah works in the Oxford Bioelectronics Laboratory on small implants that deliver medicine directly to the brain. The aim is to improve treatment for neurological disorders and to bring the technology closer to use with patients. The scholarship will support the next stage of this research.\n\nLatifah also received an IET International Travel Award.",
+    "ar": "نبارك للطيفة الملا، من معهد الهندسة الطبية الحيوية في جامعة أكسفورد، الحصول على منحة هدزويل الدولية للأبحاث. يقدّم معهد الهندسة والتقنية هذه المنحة كل عام لباحثين متميزين في الدراسات العليا من أنحاء العالم.\n\nيجري هذا البحث في مختبر أكسفورد للإلكترونيات الحيوية، ويتناول غرسات صغيرة توصل الدواء مباشرة إلى الدماغ. والهدف تحسين علاج الاضطرابات العصبية وتقريب هذه التقنية من الاستخدام مع المرضى، وستدعم المنحة المرحلة القادمة منه.\n\nوشمل التكريم أيضًا جائزة السفر الدولية من المعهد نفسه."
+  },
+  "photo": "/assets/news/2026-06-iet-scholarship.webp",
+  "focus": "100% 50%",
+  "alt": {
+    "en": "Latifah Almulla in a blue lab coat, working beside a microscope and a screen",
+    "ar": "لطيفة الملا بمعطف مختبر أزرق بجانب مجهر وشاشة"
+  },
+  "caption": {
+    "en": "Latifah Almulla in the laboratory. Photo: Institute of Biomedical Engineering, University of Oxford",
+    "ar": "لطيفة الملا في المختبر. الصورة: معهد الهندسة الطبية الحيوية، جامعة أكسفورد"
+  },
+  "link": {
+    "url": "https://ibme.ox.ac.uk/2026/06/12/ibme-researcher-awarded-iet-hudswell-international-research-scholarship/",
+    "label": {
+      "en": "Read the Institute’s announcement",
+      "ar": "اقرأ إعلان المعهد"
+    }
+  },
+  "published": true
+}
