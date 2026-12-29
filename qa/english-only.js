@@ -26,14 +26,18 @@ let n = 0, bad = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log('FA
   }
   await p.setViewportSize({ width: 1280, height: 720 });
   for (const [from, to] of [['/ar', '/'], ['/ar/', '/'], ['/ar/events/eid-al-fitr-celebration/', '/events/eid-al-fitr-celebration/'], ['/ar/join/?type=mailing', '/join/?type=mailing']]) { await p.goto(BASE + from); ok(p.url() === BASE + to, `${from} opens ${p.url()}`); }
-  await p.goto(BASE + '/about/'); ok(await p.locator('.mates').first().locator('.mate').count() === 11 && await p.locator('.mate').count() === await p.locator('.mate .face').count() && await p.locator('.mate b .ph').count() === 0, 'eleven people, no empty positions, each with a portrait space'); ok(await p.locator('.mates').first().locator('.mate').last().locator(':scope > span').innerText() === 'Senior Member', 'the Senior Member is listed last');
-  for (const [u, n] of [['/', 0], ['/committees/', 0], ['/about/', 1]]) { await p.goto(BASE + u); ok(await p.locator('h3', { hasText: /^Committee members$/ }).count() === n, u + (n ? ' lists' : ' leaves out') + ' the committee members who hold no position'); }
+  // the sitting committee: the management committee, then everyone who supports it; volunteers are on About only
+  for (const [u, h, card, nm, rl, more] of [['/about/', '#about-people h3', '#about-people .mates', '.mate b', '.mate > span', ['Volunteers']], ['/committees/', '.term.current .cat > .lbl', '.term.current .cat', '.nm', '.rl', []]]) {
+    await p.goto(BASE + u); ok((await p.locator(h).allInnerTexts()).join() === ['Management Committee', 'Supporting Committee', ...more].join(), u + ' groups: Management Committee, Supporting Committee ' + more);
+    const [lead, rest] = [p.locator(card).nth(0), p.locator(card).nth(1)];
+    ok((await lead.locator(rl).allInnerTexts()).join() === 'President,Secretary,Treasurer,Senior Member', u + ' management: ' + (await lead.locator(nm).allInnerTexts()).join());
+    const az = await rest.locator(nm).allInnerTexts(); ok(az.length === 7 && az.join() === [...az].sort((a, b) => a.localeCompare(b, 'en')).join() && (await rest.locator(rl).allInnerTexts()).filter(Boolean).length === 7, u + ' supporting, from A to Z, each with a title: ' + az.join());
+  }
+  await p.goto(BASE + '/about/'); ok((await p.locator('.mates').nth(2).locator('.mate b').allInnerTexts()).join() === 'Abdulaziz Alyousef,Meshari Alhumayyd' && await p.locator('.mates').nth(2).locator('img').count() === 2, 'the volunteers, with their photos'); ok(await p.locator('.mate').count() === await p.locator('.mate .face').count() && await p.locator('.mate b .ph').count() === 0, 'no empty positions, each with a portrait space');
   await p.goto(BASE + '/contact/'); for (const l of ['.fsocial', '.social-list']) ok(await p.locator(l + ' a').allInnerTexts().then((t) => t.join()) === 'Instagram,X', l + ' lists the two accounts the Society has');
   await p.goto(BASE + '/about/'); ok(await p.locator('.welcome-by b').innerText() === 'Hassan Bucklain' && await p.locator('.welcome .portrait img').count() === 1, 'the President’s statement is signed, with a portrait');
   await p.goto(BASE + '/events/'); ok(await p.locator('.evc[data-slug="winter-welcome-first-society-meeting"]').count() === 0, 'a proposal whose date passed unconfirmed is not listed');
   for (const u of ['/', '/about/']) { await p.goto(BASE + u); ok(await p.evaluate(() => [...document.querySelectorAll('.face,.av,.portrait')].every((e) => { const r = e.getBoundingClientRect(); return r.width > 40 && Math.abs(r.width - r.height) < 1 && getComputedStyle(e).borderRadius === '50%'; })), u + ' personal photos are circles'); }
-  await p.goto(BASE + '/about/');
-  const az = (await p.locator('.mates').first().locator('.mate b').allInnerTexts()).slice(5, -1); ok(az.length > 1 && az.join() === [...az].sort((a, b) => a.localeCompare(b, 'en')).join(), 'one group: the five leading positions, everyone else from A to Z, then the Senior Member: ' + az.join());
   await p.goto(BASE + '/'); ok(await p.locator('.mate').count() === 0, 'the committee is on the About page, not the home page');
   ok(await p.locator('.home-news .nw-list > li').count() === Math.min(3, rows) && await p.locator('.home-news a.more').getAttribute('href') === '/news/', 'home: the newest stories, with a link to all of them');
   await p.locator('.home-news .nw-list a').first().click(); ok(p.url().includes('/news/' + stories[0].slug + '/'), 'the first headline on the home page is the newest story'); await p.goto(BASE + '/');

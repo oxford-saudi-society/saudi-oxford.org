@@ -10,13 +10,13 @@
       "photo": "/assets/people/president-2026-27.webp"
     },
     {
-      "role": "vice-president",
+      "role": "secretary",
       "name": "Mohammed Almanie",
       "nameAr": "محمد المنيع",
       "college": ""
     },
     {
-      "role": "secretary",
+      "role": "member",
       "name": "Fatma Almoosa",
       "nameAr": "فاطمة الموسى",
       "college": ""
@@ -72,14 +72,14 @@
       "photo": "/assets/people/senior-member-2026-27.webp"
     },
     {
-      "role": "member",
+      "role": "volunteer",
       "name": "Meshari Alhumayyd",
       "nameAr": "",
       "college": "",
       "photo": "/assets/people/member-one-2026-27.webp"
     },
     {
-      "role": "member",
+      "role": "volunteer",
       "name": "Abdulaziz Alyousef",
       "nameAr": "",
       "college": "",

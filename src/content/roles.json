@@ -94,5 +94,11 @@
     "en": "Committee member",
     "ar": "عضو اللجنة",
     "cat": "other"
+  },
+  {
+    "id": "volunteer",
+    "en": "Volunteer",
+    "ar": "متطوع",
+    "cat": "other"
   }
 ]

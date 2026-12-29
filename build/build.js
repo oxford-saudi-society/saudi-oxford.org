@@ -35,8 +35,8 @@ function englishOnly($) {
 }
 const roles = readJson(path.join(SRC, 'content/roles.json'));
 const committees = readDir(path.join(SRC, 'content/committees')).sort((a, b) => String(b.term).localeCompare(String(a.term)));
-// the sitting committee: its management in the order they are entered, then everyone else from A to Z, and the Senior Member, who advises them, last. A position nobody holds yet shows only with placeholders
-committees.filter((c) => c.current && c.members).forEach((c) => { const lead = (m) => (roles.find((r) => r.id === m.role) || {}).cat === 'exec', all = c.members.filter((m) => m.name || SEC.SHOW); const senior = (m) => m.role === 'senior-member'; c.members = [...all.filter((m) => lead(m) && !senior(m)), ...all.filter((m) => !lead(m)).sort((a, b) => a.name.localeCompare(b.name, 'en')), ...all.filter(senior)]; });
+// the sitting committee, see committeeGroups: the management committee in the order entered, with the Senior Member, who advises them, last; then everyone else from A to Z. A position nobody holds yet shows only with placeholders
+committees.filter((c) => c.current && c.members).forEach((c) => { const all = c.members.filter((m) => m.name || SEC.SHOW), senior = (m) => m.role === 'senior-member'; c.members = [...all.filter((m) => SEC.manages(m) && !senior(m)), ...all.filter(senior), ...all.filter((m) => !SEC.manages(m)).sort((a, b) => a.name.localeCompare(b.name, 'en'))]; });
 const events = EV.loadEvents();
 const faq = FAQ.load();
 const optional = (f, d) => { const p = path.join(SRC, 'content', f); return fs.existsSync(p) ? readJson(p) : d; };
@@ -121,14 +121,15 @@ function memberCard(m, lang, c0) { // c0: on the current committee, so a picture
   const name = m.name || '', shown = name ? (lang === 'ar' && m.nameAr ? m.nameAr : name) : '';
   const r = roleOf(m.role); const role = r ? r[lang] || r.en : (m.role || '');
   const av = m.photo ? `<img src="${esc(m.photo)}" alt="" loading="lazy">` : (name ? `<span class="ini" aria-hidden="true">${esc(initials(shown))}</span>` : SEC.BUST);
-  return `<div class="person"${m.photo || !c0 ? '' : SEC.who(m)}><div class="av">${av}</div><p class="nm">${shown ? esc(shown).replace(/\S+-\S+/g, '<span class="nw">$&</span>') : ph(S[lang].namePh)}</p>${c0 && m.role === 'member' ? (m.college ? `<p class="rl">${esc(m.college)}</p>` : '') : `<p class="rl">${esc(role)}${m.college ? ' · ' + esc(m.college) : ''}</p>`}</div>`;
+  return `<div class="person"${m.photo || !c0 ? '' : SEC.who(m)}><div class="av">${av}</div><p class="nm">${shown ? esc(shown).replace(/\S+-\S+/g, '<span class="nw">$&</span>') : ph(S[lang].namePh)}</p><p class="rl">${esc(role)}${m.college ? ' · ' + esc(m.college) : ''}</p></div>`;
 }
 function committeeGrid(c, lang) {
   const cards = (list) => `<div class="grid4 cm-grid">${list.map((m) => memberCard(m, lang, c.current)).join('')}</div>`;
-  if (c.current) return cards((c.members || []).filter((m) => m.role !== 'member')); // the sitting committee: the people who hold a position, as one group
+  const cat = (title, list) => (list.length ? `<div class="cat"><p class="lbl">${esc(title)}</p>${cards(list)}</div>` : '');
+  if (c.current) return SEC.committeeGroups((c.members || []).filter((m) => m.role !== 'volunteer'), lang).map((g) => cat(...g)).join(''); // volunteers are on the About page only
   const groups = {}; const order = ['exec', 'events', 'media', 'other'];
   (c.members || []).forEach((m) => { const r = roleOf(m.role); const k = r ? (r.cat || 'other') : 'other'; (groups[k] = groups[k] || []).push(m); });
-  return order.filter((k) => groups[k]).map((k) => `<div class="cat"><p class="lbl">${esc(CATS[k][lang === 'ar' ? 1 : 0])}</p>${cards(groups[k])}</div>`).join('');
+  return order.filter((k) => groups[k]).map((k) => cat(CATS[k][lang === 'ar' ? 1 : 0], groups[k])).join('');
 }
 const currentTerm = () => committees.find((c) => c.current) || committees[0] || null;
 function committeesHtml(lang) {
