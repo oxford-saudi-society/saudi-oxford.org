@@ -129,10 +129,10 @@ Every story has the same parts, in this order. No part is skipped except where i
 | **Date** | the day it happened or was announced, not the day it was written |
 | **Headline** | 5 to 10 words, present tense: *who* + *does what*. Capitals only for the first word and names. No full stop |
 | **Summary** | one sentence, 30 words at most, past tense. It adds a fact the headline does not have |
-| **Photo** | one, 4:3, following the photo standards above. Leave it out if there is no suitable one |
+| **Photo** | one, 4:3, following the photo standards above. A portrait will do when there is none of the person at work. Leave it out if there is no suitable one |
 | **Caption** | one sentence saying what is happening, then the credit: "Photo: *name*". For our own: "Photo: Oxford Saudi Society" |
 | **Text** | exactly three short paragraphs, 60 to 150 words in all |
-| **Button** | a link to the source, if there is one: "Read the Institute's announcement" |
+| **Button** | a link to the source, if there is one: "Read the Institute's announcement". A second one only for a film: "Watch the film" |
 
 The three paragraphs:
 

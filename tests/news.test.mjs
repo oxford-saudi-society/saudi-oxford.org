@@ -22,7 +22,7 @@ test('every story file is complete, named after its link and has its photo', () 
 
 // the measurable part of the news standards in CLAUDE.md
 function style(s) {
-  const out = [], words = (t) => String(t || '').trim().split(/\s+/).filter(Boolean).length, { title, summary, text, caption, alt, photo, link } = s;
+  const out = [], words = (t) => String(t || '').trim().split(/\s+/).filter(Boolean).length, { title, summary, text, caption, alt, photo, link, film } = s;
   const need = (ok, what) => { if (!ok) out.push(what); };
   need(words(title.en) >= 5 && words(title.en) <= 10, `the headline has ${words(title.en)} words, not 5 to 10`);
   need(!/[.!]$/.test(title.en.trim()), 'the headline ends with a full stop or exclamation mark');
@@ -31,7 +31,7 @@ function style(s) {
   need(paras.length === 3, `the text has ${paras.length} paragraphs, not three`);
   need(words(text.en) >= 60 && words(text.en) <= 150, `the text has ${words(text.en)} words, not 60 to 150`);
   if (photo) { need(/\. Photo: \S/.test(caption?.en || ''), 'the caption needs a sentence and then "Photo: name"'); need(!/^(photo|picture|image) of/i.test(alt.en), 'the alt text starts with "Photo of"'); }
-  const all = [title.en, summary.en, text.en, caption?.en, link?.label?.en].join(' ');
+  const all = [title.en, summary.en, text.en, caption?.en, link?.label?.en, film?.label?.en].join(' ');
   need(!/!|#\w|\p{Extended_Pictographic}/u.test(all), 'an exclamation mark, hashtag or emoji');
   const hype = all.match(/\b(amazing|incredible|prestigious|world-class|proud|delighted|thrilled)\b/i); need(!hype, `a praise word: ${hype?.[0]}`);
   const loose = all.match(/\b(yesterday|recently|last (week|month))\b/i); need(!loose, `a date that goes stale: ${loose?.[0]}`);
@@ -67,5 +67,6 @@ test('story text is escaped and only safe links become buttons', () => {
   assert.ok(!html({ title: { en: '<img onerror=x>' }, text: { en: '<script>x</script>' } }).match(/<script|<img/));
   assert.equal((html({}).match(/<p>/g) || []).length, 2);
   for (const url of ['javascript:alert(1)', '//evil.example', 'http://plain.example']) assert.ok(!html({ link: { url, label: { en: 'Go' } } }).includes('nw-link'), url);
+  assert.equal((html({ link: { url: 'https://example.org/', label: { en: 'Read' } }, film: { url: 'https://example.org/film', label: { en: 'Watch' } } }).match(/class="btn /g) || []).length, 2);
   assert.match(html({ link: { url: 'https://example.org/', label: { en: 'Go' } } }), /target="_blank" rel="noopener"/);
 });

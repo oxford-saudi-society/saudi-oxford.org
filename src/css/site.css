@@ -286,7 +286,7 @@ a[href^="mailto:"]{overflow-wrap:anywhere}p a[href^="mailto:"]{white-space:nowra
 .nw-story{padding-top:32px}.nw-story article{max-width:820px;margin-top:44px}
 .nw-story h1{font-size:clamp(34px,4.6vw,62px);margin:14px 0 22px}
 .nw-story figure{margin-top:36px}.nw-story figure img{width:100%;border-radius:var(--r-lg)}.nw-story figcaption{margin-top:10px;font-size:15px;color:var(--ink-3)}
-.nw-text{margin-top:34px;font-size:18.5px;line-height:1.7}.nw-text p + p{margin-top:20px}.nw-text .nw-link{margin-top:32px}
+.nw-text{margin-top:34px;font-size:18.5px;line-height:1.7}.nw-text p + p{margin-top:20px}.nw-text .nw-link{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
 html[dir="rtl"] :is(.nw-list :is(h2,h3),.nw-text){line-height:1.7}
 @media(max-width:860px){.nw-list li{grid-template-columns:minmax(0,1fr) 104px;gap:8px 18px;padding:24px 0}.nw-list .nw-meta{padding-top:0;grid-column:1/-1}.nw-list .plain .nw-copy{grid-column:1/-1}.nw-list .nw-pic{aspect-ratio:1}.nw-list .slot{padding:6px}.nw-list .slot span{display:none}}
 

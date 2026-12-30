@@ -1,0 +1,40 @@
+{
+  "slug": "dphil-antibiotic-resistance",
+  "date": "2026-11-19",
+  "title": {
+    "en": "Faisal M Alshref completes Oxford DPhil on antibiotic resistance",
+    "ar": "فيصل الشريف يكمل الدكتوراه في أكسفورد عن مقاومة المضادات الحيوية"
+  },
+  "summary": {
+    "en": "He studied how bacteria resist cefiderocol, a last-resort antibiotic, and is now an assistant professor at King Abdulaziz University.",
+    "ar": "درس كيف تقاوم البكتيريا سيفيديروكول، وهو مضاد حيوي يُستخدم ملاذًا أخيرًا، ويعمل اليوم أستاذًا مساعدًا في جامعة الملك عبدالعزيز."
+  },
+  "text": {
+    "en": "Congratulations to Faisal M Alshref on completing his DPhil at the Ineos Oxford Institute, in Professor Christopher Schofield’s group. He studied why some bacteria survive cefiderocol, known as a “Trojan horse” antibiotic because it uses their need for iron to get inside them. The project connected researchers in the UK, Germany and Saudi Arabia.\n\nHis route was not a straight one. He spent several years studying medicine before he chose research, then took degrees in the United States and Australia. A film by Saudi Arabia’s Center for Government Communication tells how the pandemic halted his plans and how he found his way back.\n\nFaisal is now an assistant professor in biochemistry at King Abdulaziz University and still works with his Oxford colleagues. He is also building a start-up to make antibodies and early detection kits for infectious diseases.",
+    "ar": "نبارك لفيصل الشريف إكماله الدكتوراه في معهد إنيوس أكسفورد، ضمن مجموعة البروفيسور كريستوفر سكوفيلد. درس فيصل لماذا تنجو بعض أنواع البكتيريا من سيفيديروكول، وهو مضاد حيوي يُعرف بأسلوب «حصان طروادة» لأنه يستغل حاجة البكتيريا إلى الحديد ليدخل إليها. وجمع المشروع باحثين من بريطانيا وألمانيا والسعودية.\n\nلم يكن طريقه مستقيمًا؛ فقد أمضى عدة سنوات في دراسة الطب قبل أن يختار البحث العلمي، ثم درس في الولايات المتحدة وأستراليا. ويروي فيلم لمركز التواصل الحكومي كيف أوقفت الجائحة خططه وكيف عاد إلى طريقه.\n\nويعمل فيصل اليوم أستاذًا مساعدًا في الكيمياء الحيوية بجامعة الملك عبدالعزيز، وما زال يتعاون مع زملائه في أكسفورد. كما يؤسس شركة ناشئة لإنتاج أجسام مضادة وأدوات كشف مبكر عن الأمراض المعدية."
+  },
+  "photo": "/assets/news/2026-11-dphil-antibiotics.webp",
+  "alt": {
+    "en": "Faisal M Alshref in a white thobe and a red and white headscarf",
+    "ar": "فيصل الشريف بثوب أبيض وشماغ أحمر"
+  },
+  "caption": {
+    "en": "Faisal M Alshref completed his DPhil at the Ineos Oxford Institute. Photo: Faisal M Alshref",
+    "ar": "أكمل فيصل الشريف الدكتوراه في معهد إنيوس أكسفورد. الصورة: فيصل الشريف"
+  },
+  "link": {
+    "url": "https://www.ineosoxford.ox.ac.uk/news/tracing-iron-sensing-and-antibiotic-resistance",
+    "label": {
+      "en": "Read the Institute’s article",
+      "ar": "اقرأ مقال المعهد"
+    }
+  },
+  "film": {
+    "url": "https://www.youtube.com/watch?v=fQ8qGjmoBqE",
+    "label": {
+      "en": "Watch the film (in Arabic)",
+      "ar": "شاهد الفيلم"
+    }
+  },
+  "published": true
+}

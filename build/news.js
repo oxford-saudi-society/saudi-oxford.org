@@ -55,12 +55,14 @@ const listHtml = (stories, lang, urlFor) => `<ul class="nw-list">${withExamples(
 /* home: the newest three */
 const homeHtml = (stories, lang, urlFor) => stories.length ? `<ul class="nw-list">${withExamples(stories).slice(0, 3).map((s) => row(s, lang, urlFor, 'h3')).join('')}</ul>` : '';
 
-function link(s, lang) {
-  const url = String((s.link && s.link.url) || '').trim(), label = L(s.link && s.link.label, lang);
+/* the buttons under a story: its source, and a film if there is one */
+function button(to, lang, look) {
+  const url = String((to && to.url) || '').trim(), label = L(to && to.label, lang);
   if (!label || !/^(https:\/\/|\/(?!\/))/.test(url)) return '';
   const inside = url.startsWith('/');
-  return `<p class="nw-link"><a class="btn btn-p" href="${esc(inside && lang === 'ar' ? '/ar' + url : url)}"${inside ? '' : ' target="_blank" rel="noopener"'}>${esc(label)}</a></p>`;
+  return `<a class="btn ${look}" href="${esc(inside && lang === 'ar' ? '/ar' + url : url)}"${inside ? '' : ' target="_blank" rel="noopener"'}>${esc(label)}</a>`;
 }
+const link = (s, lang) => { const all = button(s.link, lang, 'btn-p') + button(s.film, lang, 'btn-s'); return all ? `<p class="nw-link">${all}</p>` : ''; };
 function storyHtml(s, lang, urlFor, stories) {
   const u = U[lang], others = stories.filter((x) => x !== s).slice(0, 3);
   const paras = L(s.text, lang).split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);

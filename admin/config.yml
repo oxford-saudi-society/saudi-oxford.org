@@ -172,6 +172,13 @@ collections:
         fields:
           - { label: "Address (https://… or a page here, e.g. /events/)", name: "url", widget: "string", required: false }
           - { label: "Words on the button", name: "label", widget: "object", required: false, fields: [ { label: "English", name: "en", widget: "string", required: false }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }
+      - label: "Second button, for a film"
+        name: "film"
+        widget: "object"
+        required: false
+        fields:
+          - { label: "Address (https://…)", name: "url", widget: "string", required: false }
+          - { label: "Words on the button", name: "label", widget: "object", required: false, fields: [ { label: "English", name: "en", widget: "string", required: false }, { label: "Arabic", name: "ar", widget: "string", required: false } ] }
       - { label: "Published", name: "published", widget: "boolean", default: true }
 
   - name: "faq"
