@@ -310,6 +310,13 @@ for (const lang of LANGS) {
   }
 }
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n') + '\n</urlset>\n');
+/* The old addresses Google still listed on 30 December 2026, for Search Console only (not in robots.txt): it visits each one, sees that it
+   forwards here and drops it. Delete this list and its file once "site:stemmania.ai" finds nothing. */
+{
+  const pages = ['', 'about/', 'join/', 'faq/', 'privacy/', 'ideas/', 'community/', 'terms/', 'committees/', 'events/', ...['hilary-term-welcome-gathering', 'eid-al-adha-celebration', 'annual-gathering-and-dinner', 'eid-al-fitr-celebration', 'summer-sports-games-gathering', 'saudi-founding-day-ramadan-iftar', 'saudi-futures-research-ai-careers', 'winter-welcome-first-society-meeting'].map((e) => `events/${e}/`)];
+  const old = ['https://www.stemmania.ai/', ...pages.flatMap((p) => [`https://stemmania.ai/${p}`, `https://stemmania.ai/ar/${p}`])];
+  fs.writeFileSync(path.join(DIST, 'old-addresses.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + old.map((u) => `  <url><loc>${u}</loc></url>`).join('\n') + '\n</urlset>\n');
+}
 fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: ${BASE}/sitemap.xml\n`);
 /* Other society domains forward to the primary domain, keeping the path (oxsss.org/join/ → www.saudi-oxford.org/join/). Host rules go first. */
 const PRIMARY = (settings.domain || '').replace(/\/$/, '');
