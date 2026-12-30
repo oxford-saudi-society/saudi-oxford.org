@@ -58,10 +58,10 @@ const upcoming = (events, lang, urlFor) => events.filter((e) => e.start > new Da
 /* whose portrait space this is, for a picture sent through the members' form; see memberPictures in site.js */
 const who = (m) => ` data-who="${esc(m.name)}"`;
 
-/* the sitting committee: who manages the Society, who supports them, and the volunteers */
-const MANAGEMENT = ['president', 'vice-president', 'secretary', 'treasurer', 'senior-member'];
-const manages = (m) => MANAGEMENT.includes(m.role);
-const committeeGroups = (members, lang) => [[lang === 'ar' ? 'اللجنة الإدارية' : 'Management Committee', members.filter(manages)], [lang === 'ar' ? 'اللجنة المساندة' : 'Supporting Committee', members.filter((m) => !manages(m) && m.role !== 'volunteer')], [lang === 'ar' ? 'المتطوعون' : 'Volunteers', members.filter((m) => m.role === 'volunteer')]];
+/* the sitting committee: the management committee is everyone who serves on it; volunteers are listed apart */
+const LEADS = ['president', 'vice-president', 'secretary', 'treasurer'];
+const leads = (m) => LEADS.includes(m.role), volunteers = (m) => m.role === 'volunteer';
+const committeeGroups = (members, lang) => [[lang === 'ar' ? 'اللجنة الإدارية' : 'Management Committee', members.filter((m) => !volunteers(m))], [lang === 'ar' ? 'المتطوعون' : 'Volunteers', members.filter(volunteers)]];
 
 /* about: the committee, each with a portrait (a silhouette until there is a photo); partners are named underneath once there are any */
 function team(term, lang, roleOf, partnerList) {
@@ -91,4 +91,4 @@ function directory(people, group, lang, linkedinUrl) {
 /* who took each photograph and under which licence */
 const photoCredits = (list, lang) => list.map((p) => `<li><b>${esc(L(p.title, lang))}</b><span><bdi>${esc(p.by)}</bdi> · ${p.licenceUrl ? `<a href="${esc(p.licenceUrl)}" target="_blank" rel="license noopener"><bdi>${esc(p.licence)}</bdi></a>` : esc(lang === 'ar' && p.licence === 'Public domain' ? 'ملكية عامة' : L(p.licence, lang))} · <a href="${esc(p.source)}" target="_blank" rel="noopener">${lang === 'ar' ? 'المصدر' : 'Source'}</a></span></li>`).join('');
 
-module.exports = { SHOW, pastLead, pastCards, pastTalks, shots, BUST, slot, gallery, partners, welcome, upcoming, manages, committeeGroups, team, who, GROUPS, directory, photoCredits, num };
+module.exports = { SHOW, pastLead, pastCards, pastTalks, shots, BUST, slot, gallery, partners, welcome, upcoming, leads, committeeGroups, team, who, GROUPS, directory, photoCredits, num };
