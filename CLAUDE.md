@@ -145,7 +145,7 @@ The three paragraphs:
 
 ## Names, dates and numbers
 
-- **Names** are spelled as the person wrote them in the members' form or told us. Full name first, then the first name for students and members, and title with surname for academics: "Professor Sahner".
+- **Names** are spelled as the person wrote them in the members' form or told us, and the same way on every page. Full name first, then the first name for students and members, and title with surname for academics: "Professor Sahner".
 - **In the headline:** one person by full name. More than one as "Two members", with every name in the summary.
 - **Say who they are at Oxford** in the first paragraph: degree or job, and college or department. If it is not known, ask. Do not guess.
 - **He, she or they:** use what the person told us. Otherwise use the name.
