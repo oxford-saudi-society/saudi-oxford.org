@@ -132,6 +132,7 @@ Every story has the same parts, in this order. No part is skipped except where i
 | **Photo** | one, 4:3, following the photo standards above. A portrait will do when there is none of the person at work. Leave it out if there is no suitable one |
 | **Caption** | one sentence saying what is happening, then the credit: "Photo: *name*". For our own: "Photo: Oxford Saudi Society" |
 | **Text** | exactly three short paragraphs, 60 to 150 words in all |
+| **Links in the text** | three at most, on the words that name the thing: `[Ineos Oxford Institute](https://…)`. Each opens the exact page, not a home page. Never "click here" |
 | **Button** | a link to the source, if there is one: "Read the Institute's announcement". A second one only for a film: "Watch the film" |
 
 The three paragraphs:

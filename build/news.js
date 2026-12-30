@@ -55,6 +55,8 @@ const listHtml = (stories, lang, urlFor) => `<ul class="nw-list">${withExamples(
 /* home: the newest three */
 const homeHtml = (stories, lang, urlFor) => stories.length ? `<ul class="nw-list">${withExamples(stories).slice(0, 3).map((s) => row(s, lang, urlFor, 'h3')).join('')}</ul>` : '';
 
+/* a paragraph is plain text, except for links written as [words](https://… or /page/) */
+const para = (p, lang) => esc(p).replace(/\[([^\[\]]+)\]\((https:\/\/[^\s()]+|\/(?!\/)[^\s()]*)\)/g, (_, words, url) => url.startsWith('/') ? `<a href="${lang === 'ar' ? '/ar' : ''}${url}">${words}</a>` : `<a href="${url}" target="_blank" rel="noopener">${words}</a>`);
 /* the buttons under a story: its source, and a film if there is one */
 function button(to, lang, look) {
   const url = String((to && to.url) || '').trim(), label = L(to && to.label, lang);
@@ -70,7 +72,7 @@ function storyHtml(s, lang, urlFor, stories) {
     <nav class="crumbs" aria-label="${u.crumb}"><a href="${urlFor('home', lang)}">${u.home}</a><span>/</span><a href="${urlFor('news', lang)}">${u.news}</a><span>/</span><span aria-current="page">${esc(L(s.title, lang))}</span></nav>
     <article>${meta(s, lang)}<h1>${title(s, lang)}</h1><p class="lede">${esc(L(s.summary, lang))}</p>
       ${s.photo ? `<figure>${PIC.img(s.photo, L(s.alt, lang), '(max-width:900px) 100vw, 820px', 'fetchpriority="high"')}${L(s.caption, lang) ? `<figcaption>${esc(L(s.caption, lang))}</figcaption>` : ''}</figure>` : ''}
-      <div class="nw-text">${paras.map((p) => `<p>${esc(p)}</p>`).join('')}${link(s, lang)}</div></article>
+      <div class="nw-text">${paras.map((p) => `<p>${para(p, lang)}</p>`).join('')}${link(s, lang)}</div></article>
   </div></section>
   ${others.length ? `<section class="band tint"><div class="wrap"><div class="sec-row"><h2 class="wide-h">${u.more}</h2><a class="more" href="${urlFor('news', lang)}">${u.every}</a></div><ul class="nw-list">${others.map((x) => row(x, lang, urlFor, 'h3')).join('')}</ul></div></section>` : ''}`;
 }
