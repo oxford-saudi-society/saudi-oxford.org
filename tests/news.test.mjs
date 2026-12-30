@@ -20,6 +20,31 @@ test('every story file is complete, named after its link and has its photo', () 
   }
 });
 
+// the measurable part of the news standards in CLAUDE.md
+function style(s) {
+  const out = [], words = (t) => String(t || '').trim().split(/\s+/).filter(Boolean).length, { title, summary, text, caption, alt, photo, link } = s;
+  const need = (ok, what) => { if (!ok) out.push(what); };
+  need(words(title.en) >= 5 && words(title.en) <= 10, `the headline has ${words(title.en)} words, not 5 to 10`);
+  need(!/[.!]$/.test(title.en.trim()), 'the headline ends with a full stop or exclamation mark');
+  need(words(summary.en) <= 30 && /[^.]\.$/.test(summary.en.trim()), `the summary has ${words(summary.en)} words, not one sentence of 30 at most`);
+  const paras = text.en.split(/\n\s*\n/).filter((p) => p.trim());
+  need(paras.length === 3, `the text has ${paras.length} paragraphs, not three`);
+  need(words(text.en) >= 60 && words(text.en) <= 150, `the text has ${words(text.en)} words, not 60 to 150`);
+  if (photo) { need(/\. Photo: \S/.test(caption?.en || ''), 'the caption needs a sentence and then "Photo: name"'); need(!/^(photo|picture|image) of/i.test(alt.en), 'the alt text starts with "Photo of"'); }
+  const all = [title.en, summary.en, text.en, caption?.en, link?.label?.en].join(' ');
+  need(!/!|#\w|\p{Extended_Pictographic}/u.test(all), 'an exclamation mark, hashtag or emoji');
+  const hype = all.match(/\b(amazing|incredible|prestigious|world-class|proud|delighted|thrilled)\b/i); need(!hype, `a praise word: ${hype?.[0]}`);
+  const loose = all.match(/\b(yesterday|recently|last (week|month))\b/i); need(!loose, `a date that goes stale: ${loose?.[0]}`);
+  return out;
+}
+test('every story follows the news standards in CLAUDE.md', () => {
+  const dir = path.join(src, 'content/news'), all = fs.readdirSync(dir).filter((x) => x.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
+  for (const s of all) assert.deepEqual(style(s), [], s.slug);
+  const good = all.find((s) => s.slug === 'iet-hudswell-scholarship'); assert.ok(good, 'CLAUDE.md names this story as the model');
+  const spoiled = { title: { en: 'Amazing news!' }, summary: { en: 'word '.repeat(31) }, text: { en: 'We met recently.' }, caption: { en: 'A room' } };
+  for (const [k, v] of Object.entries(spoiled)) assert.ok(style({ ...good, [k]: v }).length, `a bad ${k} is noticed`);
+});
+
 test('incomplete, repeated and unpublished stories are left out; the rest come newest first', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'news-')), warn = console.warn, said = [];
   const put = (f, o) => fs.writeFileSync(path.join(dir, f), typeof o === 'string' ? o : JSON.stringify(o));

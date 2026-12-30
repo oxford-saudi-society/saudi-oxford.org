@@ -60,7 +60,7 @@ Go to **https://www.saudi-oxford.org/admin/** and sign in with GitHub. The main 
 |---|---|---|
 | **Settings** | fees, Stripe links, bank details, society email, social links, founded year, privacy notice date | "Fees are confirmed" → tick *Fees confirmed* and the [brackets] disappear |
 | **Events** | the Events page and the "Next event" box on the home page | each term: add the programme, set *Order*, untick *Published* when it's over |
-| **News** | the News page and a page per story | one or two short stories a month; ask the student first, and have a second person read it |
+| **News** | the News page and a page per story | one or two short stories a month, all in the same style (CLAUDE.md, *News standards*); ask the student first, and have a second person read it |
 | **Community directory** | public profiles | add a person **only with their consent** (tick the consent box); upload a square photo |
 | **Committees** | the About page grid and the Committees history page | each new year: *New committee year* → term `2027–28` → tick *This is the current committee* → add names |
 | **Photos, partners & welcome** | the Photos page, partner logos, the President's welcome | after an event: add photos, **only with consent** |
