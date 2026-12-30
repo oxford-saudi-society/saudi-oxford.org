@@ -25,8 +25,8 @@
   },
   {
     "id": "welfare",
-    "en": "Members & Welfare Officer",
-    "ar": "مسؤول الأعضاء والرعاية",
+    "en": "Welfare Officer",
+    "ar": "مسؤول الرعاية",
     "cat": "exec"
   },
   {
@@ -79,8 +79,14 @@
   },
   {
     "id": "applicant-support",
-    "en": "Applicant Support Officer",
-    "ar": "مسؤول دعم المتقدمين",
+    "en": "Support Officer",
+    "ar": "مسؤول الدعم",
+    "cat": "other"
+  },
+  {
+    "id": "membership",
+    "en": "Membership Officer",
+    "ar": "مسؤول العضوية",
     "cat": "other"
   },
   {
